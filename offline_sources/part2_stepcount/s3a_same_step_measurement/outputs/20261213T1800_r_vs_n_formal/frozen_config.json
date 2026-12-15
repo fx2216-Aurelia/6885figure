@@ -1,0 +1,127 @@
+{
+  "status": "confirmed_frozen_running",
+  "experiment": "S3A full episode R versus N paired evaluation",
+  "run_id_reservation": "20261213T1640_r_vs_n_design",
+  "scope": "design only; no policy execution, inference, smoke, or formal evaluation",
+  "environment": {
+    "name": "StepCountJITAI S3A P_medium_noise",
+    "upstream_commit": "1a31610d701e2db1fa4e0ca5221f355c5b2b409e",
+    "sigma": 0.4,
+    "n_version": 0,
+    "horizon": 51,
+    "actions": {
+      "0": "wait",
+      "1": "generic",
+      "2": "context0_custom",
+      "3": "context1_custom"
+    },
+    "observation": [
+      "P",
+      "L",
+      "H",
+      "D",
+      "tau"
+    ],
+    "L": "1[P>0.5]",
+    "true_context_C_policy_visible": false,
+    "reward_and_termination": "unchanged S3A"
+  },
+  "models": {
+    "source": "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints",
+    "count": 5,
+    "checkpoint_names": [
+      "B_continuous_P_r0.zip",
+      "B_continuous_P_r1.zip",
+      "B_continuous_P_r2.zip",
+      "B_continuous_P_r3.zip",
+      "B_continuous_P_r4.zip"
+    ],
+    "frozen": true,
+    "retrain_or_update": false,
+    "observation_shape": [
+      5
+    ],
+    "action_count": 4
+  },
+  "groups": {
+    "N": {
+      "definition": "At every decision use the raw [P,L,H,D,tau] observation and deterministic frozen DQN action; no extra reading.",
+      "threshold": null,
+      "measurement_cap": 0
+    },
+    "R": {
+      "definition": "Compute raw action a0 from the unmodified observation. Only a0=2 or 3 is eligible. For a0=2, q_error=P; for a0=3, q_error=1-P. Read only when t>=1, episode reads<5, and q_error strictly exceeds the frozen model threshold. Update P using the existing Bayesian function and epsilon=1e-6; recalculate L and let the same frozen DQN choose the final action.",
+      "threshold_source": "part2_stepcount/s3a_same_step_measurement/outputs/20261213T1015_vr_full_episode/R_thresholds_frozen.json",
+      "thresholds_model_0_to_4": [
+        0.16,
+        0.13,
+        0.19,
+        0.14,
+        0.12
+      ],
+      "threshold_selection": "none; thresholds are copied without tuning",
+      "measurement_cap_per_step": 1,
+      "measurement_cap_per_episode": 5
+    }
+  },
+  "evaluation": {
+    "formal_episodes_per_model": 200,
+    "models": 5,
+    "paired_episodes": 1000,
+    "same_environment_seed_for_N_and_R": true,
+    "extra_read_rng": "independent, stable-indexed by model, episode, and decision step; allocated for every planned step even where N never consumes a read",
+    "policy_inference": "deterministic; exploration disabled; model frozen",
+    "smoke_pairs_per_model": 2,
+    "smoke_formal_summary_pipeline": true
+  },
+  "statistics": {
+    "primary": "R minus N raw full-episode cumulative simulation reward",
+    "aggregation": "mean paired episode difference within each model; report the five model-level differences, their mean and descriptive paired t 95% interval (df=4)",
+    "secondary_metrics": [
+      "measurements per episode",
+      "messages per episode",
+      "messages per 100 actual decisions",
+      "strict early-exit rate",
+      "mean episode length",
+      "customized-message match rate with numerator and denominator",
+      "three R correction counts/rates per 100 actual readings with denominators"
+    ],
+    "retain_all_models_and_episodes": true
+  },
+  "seed_plan": {
+    "manifest": "seed_manifest_proposed.csv",
+    "base_segment": 2870000000,
+    "total": 52520,
+    "blocks": {
+      "smoke_environment": {
+        "base": 2870000000,
+        "count": 10,
+        "formula": "base+model*2+episode; model=0..4, episode=0..1"
+      },
+      "smoke_R_actual_read_by_step": {
+        "base": 2870100000,
+        "count": 510,
+        "formula": "base+(model*2+episode)*51+t"
+      },
+      "formal_environment": {
+        "base": 2871000000,
+        "count": 1000,
+        "formula": "base+model*200+episode"
+      },
+      "formal_R_actual_read_by_step": {
+        "base": 2872000000,
+        "count": 51000,
+        "formula": "base+(model*200+episode)*51+t"
+      }
+    },
+    "status": "proposed; historical overlap must be re-audited after approval before smoke"
+  },
+  "authorization": {
+    "design_only": false,
+    "implementation": true,
+    "smoke": true,
+    "formal": true,
+    "confirmation": "user confirmed R vs N"
+  },
+  "run_id": "20261213T1800_r_vs_n_formal"
+}

@@ -1,0 +1,175 @@
+{
+  "config_version": "part2-s2-v1",
+  "spec": "part2_stepcount/docs/S2_SPEC.md",
+  "upstream": {
+    "url": "https://github.com/reml-lab/StepCountJITAI",
+    "commit": "1a31610d701e2db1fa4e0ca5221f355c5b2b409e",
+    "path": "upstream/StepCountJITAI",
+    "sha256": {
+      "StepCountJITAI/envs.py": "9751725e120ed50b848f7b0dcfae436150ac60a58da70c35c3d3f11dd2621d2a",
+      "StepCountJITAI/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "requirements.txt": "c263c99270f54c6a82480038c54b3a2a96d8c6684d036421fa70119d699ec76e",
+      "README.md": "e0c915a0f09372036f603392eaea20cbc2c2afd003f2eee78628f00e3ba8da87",
+      "examples/StepCountJITAI_quickstart.ipynb": "a20dac7dce33c144a162d0312602353133a7c56415dc02b2bf162c636618fe44"
+    }
+  },
+  "env": {
+    "source": "S1 主配置 paper_appendix_c_deterministic（configs/s1.json），逐项相同",
+    "kwargs": {
+      "sigma": 0.4,
+      "chosen_obs_names": [
+        "C",
+        "H",
+        "D"
+      ],
+      "chosen_context_for_P": 1,
+      "seed": 0,
+      "max_episode_length": 50,
+      "n_context": 2,
+      "n_actions": 4,
+      "δh": 0.1,
+      "εh": 0.05,
+      "δd": 0.1,
+      "εd": 0.4,
+      "µs": [
+        0.1,
+        0.1
+      ],
+      "ρ1": 50.0,
+      "ρ2": 200.0,
+      "ρ3": 0.0,
+      "D_threshold": 0.99,
+      "b_add_time_inhomogeneous": false,
+      "b_display": false,
+      "b_gymnasium": true,
+      "n_version": 0
+    }
+  },
+  "s1_reference_run": "outputs/s1/20261203T133825",
+  "observation": {
+    "adapter_fields": [
+      "C",
+      "H",
+      "D",
+      "tau"
+    ],
+    "features": [
+      "C",
+      "H",
+      "D",
+      "tau",
+      "C*H"
+    ],
+    "tau": "(51 - steps_taken) / 51",
+    "note": "tau 与 C*H 是 S2 的实验选择"
+  },
+  "reward_scale": 100.0,
+  "methods": [
+    "no_reminder",
+    "random",
+    "ts_greedy",
+    "dqn_greedy"
+  ],
+  "ts": {
+    "prior_precision_lambda": 1.0,
+    "noise_sigma": 0.5,
+    "intercept": true,
+    "tie_break": "lowest action index"
+  },
+  "dqn": {
+    "library": "stable-baselines3==2.4.1",
+    "policy": "MlpPolicy",
+    "net_arch": [
+      64,
+      64
+    ],
+    "gamma": 1.0,
+    "learning_rate": 0.0005,
+    "buffer_size": 100000,
+    "learning_starts": 1000,
+    "batch_size": 64,
+    "train_freq": 4,
+    "gradient_steps": 1,
+    "target_update_interval": 1000,
+    "tau": 1.0,
+    "exploration_fraction": 0.3,
+    "exploration_initial_eps": 1.0,
+    "exploration_final_eps": 0.05,
+    "max_grad_norm": 10,
+    "device": "cpu",
+    "torch_threads": 1
+  },
+  "formal": {
+    "train_steps": 100000,
+    "n_repeats": 10,
+    "n_eval_episodes": 30,
+    "seeds": {
+      "train_env": {
+        "base": 1000,
+        "per_repeat": 1
+      },
+      "ts_policy": {
+        "base": 2000,
+        "per_repeat": 1
+      },
+      "dqn": {
+        "base": 3000,
+        "per_repeat": 1
+      },
+      "random_policy": {
+        "base": 4000,
+        "per_repeat": 1
+      },
+      "eval_env": {
+        "base": 500000,
+        "per_repeat": 100,
+        "per_episode": 1
+      }
+    }
+  },
+  "dev": {
+    "train_steps": 20000,
+    "n_repeats": 1,
+    "n_eval_episodes": 5,
+    "seeds": {
+      "train_env": {
+        "base": 9000,
+        "per_repeat": 1
+      },
+      "ts_policy": {
+        "base": 9100,
+        "per_repeat": 1
+      },
+      "dqn": {
+        "base": 9200,
+        "per_repeat": 1
+      },
+      "random_policy": {
+        "base": 9300,
+        "per_repeat": 1
+      },
+      "eval_env": {
+        "base": 950000,
+        "per_repeat": 100,
+        "per_episode": 1
+      }
+    }
+  },
+  "primary_comparison": [
+    "dqn_greedy",
+    "ts_greedy"
+  ],
+  "example_trajectories": {
+    "rule": "每种方法取重复 0 的第 0 个评估 episode（运行前固定，不看结果挑选）",
+    "repeat": 0,
+    "episode": 0
+  },
+  "h_bins": [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0000001
+  ]
+}

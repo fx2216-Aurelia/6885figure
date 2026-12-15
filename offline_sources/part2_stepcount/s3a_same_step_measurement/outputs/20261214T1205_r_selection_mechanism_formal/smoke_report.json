@@ -1,0 +1,126 @@
+{
+  "status": "passed",
+  "checks": {
+    "seed_audit_passed": true,
+    "model_roles_separate": true,
+    "gate_proposal_logged": 2,
+    "fixed_controller_action_logged": 2,
+    "skip_branch_can_send": true,
+    "selector_same_k_and_C_tie_rule": true,
+    "original_rng_snapshot_restore_exact": true,
+    "same_future_branch_streams_paired": true,
+    "future_rng_tuples_independent": true,
+    "read_count_one_on_measure_branch": true,
+    "skip_branch_has_no_measurement": true
+  },
+  "seed_audit_sha256": "7981755783e56175bc4dfad5805cb1284a983b99162fac6925ef23a2524109dd",
+  "reference_episode": {
+    "repeat": 0,
+    "pool": 0,
+    "episode": 0,
+    "target_t": 10,
+    "scene_seed": 2643270553,
+    "status": "reached",
+    "target_reached": true,
+    "reference_steps": 51,
+    "reference_return_raw": 2982.102236669169,
+    "termination_reasons": "finite_horizon",
+    "snapshot_id": "r0-p0-e0-t10"
+  },
+  "target_actions": {
+    "gate_proposed": 2,
+    "fixed95_controller_executed": 2,
+    "same": true
+  },
+  "restore_audit": {
+    "repeat": 0,
+    "episode": 0,
+    "t": 10,
+    "exact": true,
+    "raw_obs_exact": true,
+    "B_obs_exact": true,
+    "action_match": true,
+    "reward_match": true,
+    "raw_next_obs_match": true,
+    "C_P_match": true,
+    "termination_match": true,
+    "rng0_rng1_match": true
+  },
+  "selector_smoke": {
+    "repeat": 0,
+    "pool": 0,
+    "candidate_count": 5,
+    "custom_candidate_count": 3,
+    "k": 3,
+    "A_any_snapshot_random": [
+      "s1",
+      "s2",
+      "s4"
+    ],
+    "B_custom_random": [
+      "s3",
+      "s2",
+      "s4"
+    ],
+    "C_custom_risk_ranked": [
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "A_permutation": [
+      "s1",
+      "s2",
+      "s4",
+      "s3",
+      "s0"
+    ],
+    "B_permutation": [
+      "s3",
+      "s2",
+      "s4"
+    ],
+    "A_seed": 3484184673,
+    "B_seed": 3912975087,
+    "ranked_candidates": [
+      {
+        "snapshot_id": "s2",
+        "gate_action": 2,
+        "gate_risk": 0.8
+      },
+      {
+        "snapshot_id": "s3",
+        "gate_action": 3,
+        "gate_risk": 0.8
+      },
+      {
+        "snapshot_id": "s4",
+        "gate_action": 2,
+        "gate_risk": 0.2
+      }
+    ]
+  },
+  "future_seed_tuples": [
+    [
+      752025442,
+      3635526581,
+      177041260
+    ],
+    [
+      2771390746,
+      1809195509,
+      2813007690
+    ]
+  ],
+  "paired_future_returns": [
+    [
+      2010.5473418734957,
+      2010.5473418734957
+    ],
+    [
+      1824.6214328949106,
+      1824.6214328949106
+    ]
+  ],
+  "seconds": 3.308531625,
+  "scope": "smoke only; frozen inference, no training"
+}

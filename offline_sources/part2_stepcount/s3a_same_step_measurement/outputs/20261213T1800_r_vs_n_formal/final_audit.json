@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "checks": {
+    "seed_audit_passed": true,
+    "smoke_passed": true,
+    "smoke_C_P_passed": true,
+    "formal_C_P_passed": true,
+    "formal_C_P_comparisons": 49739,
+    "formal_episode_rows_2000": true,
+    "paired_episode_rows_1000": true,
+    "step_reward_and_measurements_reconcile": true,
+    "all_five_checkpoints_retained": true,
+    "thresholds_match_frozen_source": true,
+    "protected_files_unchanged": true,
+    "no_training_or_updates": true
+  },
+  "primary_R_minus_N": {
+    "n": 5,
+    "mean": 110.43959930193932,
+    "sd": 37.96674072216315,
+    "ci95_low": 63.297664218092464,
+    "ci95_high": 157.5815343857862,
+    "df": 4
+  },
+  "per_model_R_minus_N": [
+    134.04493311299163,
+    87.74236420510039,
+    159.07547277901844,
+    62.207364275823146,
+    109.127862136763
+  ]
+}

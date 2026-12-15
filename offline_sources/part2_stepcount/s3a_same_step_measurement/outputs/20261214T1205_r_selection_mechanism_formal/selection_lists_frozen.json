@@ -1,0 +1,4104 @@
+{
+  "selection_lists": [
+    {
+      "repeat": 0,
+      "pool": 0,
+      "candidate_count": 29,
+      "custom_candidate_count": 20,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r0-p0-e26-t40",
+        "r0-p0-e4-t10",
+        "r0-p0-e2-t10"
+      ],
+      "B_custom_random": [
+        "r0-p0-e25-t40",
+        "r0-p0-e14-t25",
+        "r0-p0-e19-t25"
+      ],
+      "C_custom_risk_ranked": [
+        "r0-p0-e9-t10",
+        "r0-p0-e12-t25",
+        "r0-p0-e24-t40"
+      ],
+      "A_permutation": [
+        "r0-p0-e26-t40",
+        "r0-p0-e4-t10",
+        "r0-p0-e2-t10",
+        "r0-p0-e22-t40",
+        "r0-p0-e12-t25",
+        "r0-p0-e17-t25",
+        "r0-p0-e28-t40",
+        "r0-p0-e11-t25",
+        "r0-p0-e9-t10",
+        "r0-p0-e10-t25",
+        "r0-p0-e7-t10",
+        "r0-p0-e0-t10",
+        "r0-p0-e1-t10",
+        "r0-p0-e16-t25",
+        "r0-p0-e23-t40",
+        "r0-p0-e19-t25",
+        "r0-p0-e3-t10",
+        "r0-p0-e25-t40",
+        "r0-p0-e5-t10",
+        "r0-p0-e24-t40",
+        "r0-p0-e29-t40",
+        "r0-p0-e15-t25",
+        "r0-p0-e6-t10",
+        "r0-p0-e14-t25",
+        "r0-p0-e18-t25",
+        "r0-p0-e21-t40",
+        "r0-p0-e27-t40",
+        "r0-p0-e8-t10",
+        "r0-p0-e13-t25"
+      ],
+      "B_permutation": [
+        "r0-p0-e25-t40",
+        "r0-p0-e14-t25",
+        "r0-p0-e19-t25",
+        "r0-p0-e4-t10",
+        "r0-p0-e0-t10",
+        "r0-p0-e21-t40",
+        "r0-p0-e13-t25",
+        "r0-p0-e24-t40",
+        "r0-p0-e22-t40",
+        "r0-p0-e6-t10",
+        "r0-p0-e17-t25",
+        "r0-p0-e12-t25",
+        "r0-p0-e3-t10",
+        "r0-p0-e8-t10",
+        "r0-p0-e15-t25",
+        "r0-p0-e18-t25",
+        "r0-p0-e29-t40",
+        "r0-p0-e11-t25",
+        "r0-p0-e5-t10",
+        "r0-p0-e9-t10"
+      ],
+      "A_seed": 2774572919,
+      "B_seed": 3884902922,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r0-p0-e9-t10",
+          "gate_action": 3,
+          "gate_risk": 0.05232911680656471
+        },
+        {
+          "snapshot_id": "r0-p0-e12-t25",
+          "gate_action": 2,
+          "gate_risk": 0.05139878762005999
+        },
+        {
+          "snapshot_id": "r0-p0-e24-t40",
+          "gate_action": 2,
+          "gate_risk": 0.04780519223773156
+        },
+        {
+          "snapshot_id": "r0-p0-e19-t25",
+          "gate_action": 3,
+          "gate_risk": 0.03413373242251483
+        },
+        {
+          "snapshot_id": "r0-p0-e22-t40",
+          "gate_action": 2,
+          "gate_risk": 0.029539885591709857
+        },
+        {
+          "snapshot_id": "r0-p0-e11-t25",
+          "gate_action": 2,
+          "gate_risk": 0.02887528922930299
+        },
+        {
+          "snapshot_id": "r0-p0-e13-t25",
+          "gate_action": 3,
+          "gate_risk": 0.027689377866095155
+        },
+        {
+          "snapshot_id": "r0-p0-e8-t10",
+          "gate_action": 2,
+          "gate_risk": 0.02628479740229753
+        },
+        {
+          "snapshot_id": "r0-p0-e25-t40",
+          "gate_action": 3,
+          "gate_risk": 0.01643636072220489
+        },
+        {
+          "snapshot_id": "r0-p0-e18-t25",
+          "gate_action": 2,
+          "gate_risk": 0.012964778030200463
+        },
+        {
+          "snapshot_id": "r0-p0-e21-t40",
+          "gate_action": 2,
+          "gate_risk": 0.010595935989630295
+        },
+        {
+          "snapshot_id": "r0-p0-e29-t40",
+          "gate_action": 3,
+          "gate_risk": 0.00920613105417123
+        },
+        {
+          "snapshot_id": "r0-p0-e4-t10",
+          "gate_action": 3,
+          "gate_risk": 0.00690953440948916
+        },
+        {
+          "snapshot_id": "r0-p0-e5-t10",
+          "gate_action": 2,
+          "gate_risk": 0.006274036096017325
+        },
+        {
+          "snapshot_id": "r0-p0-e0-t10",
+          "gate_action": 2,
+          "gate_risk": 0.004641747454898405
+        },
+        {
+          "snapshot_id": "r0-p0-e17-t25",
+          "gate_action": 3,
+          "gate_risk": 0.0019835216378060183
+        },
+        {
+          "snapshot_id": "r0-p0-e14-t25",
+          "gate_action": 2,
+          "gate_risk": 0.0013092131323917582
+        },
+        {
+          "snapshot_id": "r0-p0-e6-t10",
+          "gate_action": 2,
+          "gate_risk": 0.0001847423497242692
+        },
+        {
+          "snapshot_id": "r0-p0-e3-t10",
+          "gate_action": 2,
+          "gate_risk": 0.00012870590628305789
+        },
+        {
+          "snapshot_id": "r0-p0-e15-t25",
+          "gate_action": 3,
+          "gate_risk": 7.904685198190098e-05
+        }
+      ]
+    },
+    {
+      "repeat": 0,
+      "pool": 1,
+      "candidate_count": 29,
+      "custom_candidate_count": 21,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r0-p1-e29-t40",
+        "r0-p1-e0-t10",
+        "r0-p1-e26-t40"
+      ],
+      "B_custom_random": [
+        "r0-p1-e26-t40",
+        "r0-p1-e17-t25",
+        "r0-p1-e1-t10"
+      ],
+      "C_custom_risk_ranked": [
+        "r0-p1-e17-t25",
+        "r0-p1-e7-t10",
+        "r0-p1-e29-t40"
+      ],
+      "A_permutation": [
+        "r0-p1-e29-t40",
+        "r0-p1-e0-t10",
+        "r0-p1-e26-t40",
+        "r0-p1-e24-t40",
+        "r0-p1-e14-t25",
+        "r0-p1-e12-t25",
+        "r0-p1-e4-t10",
+        "r0-p1-e18-t25",
+        "r0-p1-e13-t25",
+        "r0-p1-e25-t40",
+        "r0-p1-e21-t40",
+        "r0-p1-e19-t25",
+        "r0-p1-e3-t10",
+        "r0-p1-e10-t25",
+        "r0-p1-e15-t25",
+        "r0-p1-e17-t25",
+        "r0-p1-e28-t40",
+        "r0-p1-e2-t10",
+        "r0-p1-e23-t40",
+        "r0-p1-e8-t10",
+        "r0-p1-e16-t25",
+        "r0-p1-e11-t25",
+        "r0-p1-e22-t40",
+        "r0-p1-e7-t10",
+        "r0-p1-e27-t40",
+        "r0-p1-e6-t10",
+        "r0-p1-e9-t10",
+        "r0-p1-e1-t10",
+        "r0-p1-e5-t10"
+      ],
+      "B_permutation": [
+        "r0-p1-e26-t40",
+        "r0-p1-e17-t25",
+        "r0-p1-e1-t10",
+        "r0-p1-e6-t10",
+        "r0-p1-e22-t40",
+        "r0-p1-e16-t25",
+        "r0-p1-e18-t25",
+        "r0-p1-e10-t25",
+        "r0-p1-e19-t25",
+        "r0-p1-e3-t10",
+        "r0-p1-e9-t10",
+        "r0-p1-e2-t10",
+        "r0-p1-e8-t10",
+        "r0-p1-e29-t40",
+        "r0-p1-e12-t25",
+        "r0-p1-e5-t10",
+        "r0-p1-e11-t25",
+        "r0-p1-e0-t10",
+        "r0-p1-e4-t10",
+        "r0-p1-e7-t10",
+        "r0-p1-e25-t40"
+      ],
+      "A_seed": 2249986583,
+      "B_seed": 2609731596,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r0-p1-e17-t25",
+          "gate_action": 2,
+          "gate_risk": 0.15964649281329124
+        },
+        {
+          "snapshot_id": "r0-p1-e7-t10",
+          "gate_action": 2,
+          "gate_risk": 0.1440238611844289
+        },
+        {
+          "snapshot_id": "r0-p1-e29-t40",
+          "gate_action": 3,
+          "gate_risk": 0.08473928936002173
+        },
+        {
+          "snapshot_id": "r0-p1-e11-t25",
+          "gate_action": 2,
+          "gate_risk": 0.06488450801861213
+        },
+        {
+          "snapshot_id": "r0-p1-e16-t25",
+          "gate_action": 2,
+          "gate_risk": 0.04349656016583308
+        },
+        {
+          "snapshot_id": "r0-p1-e8-t10",
+          "gate_action": 3,
+          "gate_risk": 0.03920651906395678
+        },
+        {
+          "snapshot_id": "r0-p1-e22-t40",
+          "gate_action": 3,
+          "gate_risk": 0.028953710523428322
+        },
+        {
+          "snapshot_id": "r0-p1-e1-t10",
+          "gate_action": 2,
+          "gate_risk": 0.024867527984383905
+        },
+        {
+          "snapshot_id": "r0-p1-e6-t10",
+          "gate_action": 2,
+          "gate_risk": 0.023777457823052767
+        },
+        {
+          "snapshot_id": "r0-p1-e0-t10",
+          "gate_action": 2,
+          "gate_risk": 0.017457428081869994
+        },
+        {
+          "snapshot_id": "r0-p1-e18-t25",
+          "gate_action": 2,
+          "gate_risk": 0.014592067361220673
+        },
+        {
+          "snapshot_id": "r0-p1-e3-t10",
+          "gate_action": 2,
+          "gate_risk": 0.008549925790712214
+        },
+        {
+          "snapshot_id": "r0-p1-e26-t40",
+          "gate_action": 2,
+          "gate_risk": 0.006285041782871637
+        },
+        {
+          "snapshot_id": "r0-p1-e2-t10",
+          "gate_action": 2,
+          "gate_risk": 0.005433985373941077
+        },
+        {
+          "snapshot_id": "r0-p1-e4-t10",
+          "gate_action": 2,
+          "gate_risk": 0.004275525972105253
+        },
+        {
+          "snapshot_id": "r0-p1-e19-t25",
+          "gate_action": 2,
+          "gate_risk": 0.004033502390563736
+        },
+        {
+          "snapshot_id": "r0-p1-e12-t25",
+          "gate_action": 3,
+          "gate_risk": 0.003783636690985026
+        },
+        {
+          "snapshot_id": "r0-p1-e25-t40",
+          "gate_action": 3,
+          "gate_risk": 0.00327591759659851
+        },
+        {
+          "snapshot_id": "r0-p1-e5-t10",
+          "gate_action": 2,
+          "gate_risk": 0.00014956507209188413
+        },
+        {
+          "snapshot_id": "r0-p1-e9-t10",
+          "gate_action": 3,
+          "gate_risk": 0.00013117242063565016
+        },
+        {
+          "snapshot_id": "r0-p1-e10-t25",
+          "gate_action": 3,
+          "gate_risk": 6.630534658558229e-05
+        }
+      ]
+    },
+    {
+      "repeat": 0,
+      "pool": 2,
+      "candidate_count": 29,
+      "custom_candidate_count": 19,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r0-p2-e22-t40",
+        "r0-p2-e12-t25",
+        "r0-p2-e26-t40"
+      ],
+      "B_custom_random": [
+        "r0-p2-e3-t10",
+        "r0-p2-e10-t25",
+        "r0-p2-e9-t10"
+      ],
+      "C_custom_risk_ranked": [
+        "r0-p2-e7-t10",
+        "r0-p2-e28-t40",
+        "r0-p2-e0-t10"
+      ],
+      "A_permutation": [
+        "r0-p2-e22-t40",
+        "r0-p2-e12-t25",
+        "r0-p2-e26-t40",
+        "r0-p2-e16-t25",
+        "r0-p2-e20-t40",
+        "r0-p2-e7-t10",
+        "r0-p2-e28-t40",
+        "r0-p2-e2-t10",
+        "r0-p2-e15-t25",
+        "r0-p2-e24-t40",
+        "r0-p2-e11-t25",
+        "r0-p2-e21-t40",
+        "r0-p2-e19-t25",
+        "r0-p2-e0-t10",
+        "r0-p2-e4-t10",
+        "r0-p2-e8-t10",
+        "r0-p2-e25-t40",
+        "r0-p2-e3-t10",
+        "r0-p2-e14-t25",
+        "r0-p2-e23-t40",
+        "r0-p2-e6-t10",
+        "r0-p2-e9-t10",
+        "r0-p2-e29-t40",
+        "r0-p2-e1-t10",
+        "r0-p2-e18-t25",
+        "r0-p2-e5-t10",
+        "r0-p2-e13-t25",
+        "r0-p2-e10-t25",
+        "r0-p2-e17-t25"
+      ],
+      "B_permutation": [
+        "r0-p2-e3-t10",
+        "r0-p2-e10-t25",
+        "r0-p2-e9-t10",
+        "r0-p2-e6-t10",
+        "r0-p2-e21-t40",
+        "r0-p2-e28-t40",
+        "r0-p2-e1-t10",
+        "r0-p2-e13-t25",
+        "r0-p2-e23-t40",
+        "r0-p2-e5-t10",
+        "r0-p2-e2-t10",
+        "r0-p2-e16-t25",
+        "r0-p2-e4-t10",
+        "r0-p2-e7-t10",
+        "r0-p2-e12-t25",
+        "r0-p2-e22-t40",
+        "r0-p2-e0-t10",
+        "r0-p2-e19-t25",
+        "r0-p2-e8-t10"
+      ],
+      "A_seed": 2379467773,
+      "B_seed": 3701789149,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r0-p2-e7-t10",
+          "gate_action": 2,
+          "gate_risk": 0.10222657562979955
+        },
+        {
+          "snapshot_id": "r0-p2-e28-t40",
+          "gate_action": 3,
+          "gate_risk": 0.09114972975332547
+        },
+        {
+          "snapshot_id": "r0-p2-e0-t10",
+          "gate_action": 2,
+          "gate_risk": 0.07123495067802689
+        },
+        {
+          "snapshot_id": "r0-p2-e21-t40",
+          "gate_action": 3,
+          "gate_risk": 0.07003430096577667
+        },
+        {
+          "snapshot_id": "r0-p2-e5-t10",
+          "gate_action": 2,
+          "gate_risk": 0.059046744369626626
+        },
+        {
+          "snapshot_id": "r0-p2-e6-t10",
+          "gate_action": 2,
+          "gate_risk": 0.05539149783375341
+        },
+        {
+          "snapshot_id": "r0-p2-e4-t10",
+          "gate_action": 3,
+          "gate_risk": 0.04537157501863087
+        },
+        {
+          "snapshot_id": "r0-p2-e2-t10",
+          "gate_action": 2,
+          "gate_risk": 0.04471360000722915
+        },
+        {
+          "snapshot_id": "r0-p2-e12-t25",
+          "gate_action": 2,
+          "gate_risk": 0.04430260627785102
+        },
+        {
+          "snapshot_id": "r0-p2-e8-t10",
+          "gate_action": 3,
+          "gate_risk": 0.029255243144199916
+        },
+        {
+          "snapshot_id": "r0-p2-e22-t40",
+          "gate_action": 3,
+          "gate_risk": 0.027106365701671353
+        },
+        {
+          "snapshot_id": "r0-p2-e16-t25",
+          "gate_action": 2,
+          "gate_risk": 0.024685830264433425
+        },
+        {
+          "snapshot_id": "r0-p2-e3-t10",
+          "gate_action": 2,
+          "gate_risk": 0.008858484492624535
+        },
+        {
+          "snapshot_id": "r0-p2-e1-t10",
+          "gate_action": 2,
+          "gate_risk": 0.008378584720802416
+        },
+        {
+          "snapshot_id": "r0-p2-e9-t10",
+          "gate_action": 2,
+          "gate_risk": 0.007112210229796159
+        },
+        {
+          "snapshot_id": "r0-p2-e19-t25",
+          "gate_action": 2,
+          "gate_risk": 0.003402040669630601
+        },
+        {
+          "snapshot_id": "r0-p2-e13-t25",
+          "gate_action": 2,
+          "gate_risk": 0.0033376108676846715
+        },
+        {
+          "snapshot_id": "r0-p2-e23-t40",
+          "gate_action": 3,
+          "gate_risk": 0.002020268427256222
+        },
+        {
+          "snapshot_id": "r0-p2-e10-t25",
+          "gate_action": 2,
+          "gate_risk": 0.0015664504809668508
+        }
+      ]
+    },
+    {
+      "repeat": 0,
+      "pool": 3,
+      "candidate_count": 28,
+      "custom_candidate_count": 22,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r0-p3-e25-t40",
+        "r0-p3-e7-t10",
+        "r0-p3-e15-t25"
+      ],
+      "B_custom_random": [
+        "r0-p3-e3-t10",
+        "r0-p3-e13-t25",
+        "r0-p3-e16-t25"
+      ],
+      "C_custom_risk_ranked": [
+        "r0-p3-e7-t10",
+        "r0-p3-e15-t25",
+        "r0-p3-e16-t25"
+      ],
+      "A_permutation": [
+        "r0-p3-e25-t40",
+        "r0-p3-e7-t10",
+        "r0-p3-e15-t25",
+        "r0-p3-e26-t40",
+        "r0-p3-e6-t10",
+        "r0-p3-e13-t25",
+        "r0-p3-e12-t25",
+        "r0-p3-e16-t25",
+        "r0-p3-e1-t10",
+        "r0-p3-e2-t10",
+        "r0-p3-e19-t25",
+        "r0-p3-e28-t40",
+        "r0-p3-e20-t40",
+        "r0-p3-e24-t40",
+        "r0-p3-e10-t25",
+        "r0-p3-e22-t40",
+        "r0-p3-e3-t10",
+        "r0-p3-e17-t25",
+        "r0-p3-e14-t25",
+        "r0-p3-e27-t40",
+        "r0-p3-e0-t10",
+        "r0-p3-e5-t10",
+        "r0-p3-e9-t10",
+        "r0-p3-e18-t25",
+        "r0-p3-e11-t25",
+        "r0-p3-e4-t10",
+        "r0-p3-e8-t10",
+        "r0-p3-e21-t40"
+      ],
+      "B_permutation": [
+        "r0-p3-e3-t10",
+        "r0-p3-e13-t25",
+        "r0-p3-e16-t25",
+        "r0-p3-e9-t10",
+        "r0-p3-e5-t10",
+        "r0-p3-e7-t10",
+        "r0-p3-e12-t25",
+        "r0-p3-e10-t25",
+        "r0-p3-e22-t40",
+        "r0-p3-e4-t10",
+        "r0-p3-e25-t40",
+        "r0-p3-e15-t25",
+        "r0-p3-e19-t25",
+        "r0-p3-e6-t10",
+        "r0-p3-e2-t10",
+        "r0-p3-e0-t10",
+        "r0-p3-e1-t10",
+        "r0-p3-e20-t40",
+        "r0-p3-e18-t25",
+        "r0-p3-e28-t40",
+        "r0-p3-e8-t10",
+        "r0-p3-e24-t40"
+      ],
+      "A_seed": 265259407,
+      "B_seed": 3890662455,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r0-p3-e7-t10",
+          "gate_action": 2,
+          "gate_risk": 0.3256804372819992
+        },
+        {
+          "snapshot_id": "r0-p3-e15-t25",
+          "gate_action": 3,
+          "gate_risk": 0.20149103418244851
+        },
+        {
+          "snapshot_id": "r0-p3-e16-t25",
+          "gate_action": 2,
+          "gate_risk": 0.1632084735949771
+        },
+        {
+          "snapshot_id": "r0-p3-e0-t10",
+          "gate_action": 2,
+          "gate_risk": 0.1136047614747477
+        },
+        {
+          "snapshot_id": "r0-p3-e19-t25",
+          "gate_action": 3,
+          "gate_risk": 0.11049918842773732
+        },
+        {
+          "snapshot_id": "r0-p3-e28-t40",
+          "gate_action": 3,
+          "gate_risk": 0.09369070133055346
+        },
+        {
+          "snapshot_id": "r0-p3-e9-t10",
+          "gate_action": 2,
+          "gate_risk": 0.05604340625069308
+        },
+        {
+          "snapshot_id": "r0-p3-e8-t10",
+          "gate_action": 3,
+          "gate_risk": 0.027173551912510918
+        },
+        {
+          "snapshot_id": "r0-p3-e4-t10",
+          "gate_action": 3,
+          "gate_risk": 0.023615923772804193
+        },
+        {
+          "snapshot_id": "r0-p3-e10-t25",
+          "gate_action": 3,
+          "gate_risk": 0.02085720859419704
+        },
+        {
+          "snapshot_id": "r0-p3-e20-t40",
+          "gate_action": 3,
+          "gate_risk": 0.01760512053593044
+        },
+        {
+          "snapshot_id": "r0-p3-e2-t10",
+          "gate_action": 3,
+          "gate_risk": 0.016762821230600244
+        },
+        {
+          "snapshot_id": "r0-p3-e24-t40",
+          "gate_action": 3,
+          "gate_risk": 0.011189768355890028
+        },
+        {
+          "snapshot_id": "r0-p3-e12-t25",
+          "gate_action": 3,
+          "gate_risk": 0.008037179615700163
+        },
+        {
+          "snapshot_id": "r0-p3-e25-t40",
+          "gate_action": 3,
+          "gate_risk": 0.006127102184893096
+        },
+        {
+          "snapshot_id": "r0-p3-e22-t40",
+          "gate_action": 3,
+          "gate_risk": 0.004386187307661493
+        },
+        {
+          "snapshot_id": "r0-p3-e1-t10",
+          "gate_action": 3,
+          "gate_risk": 0.003129471588271482
+        },
+        {
+          "snapshot_id": "r0-p3-e3-t10",
+          "gate_action": 3,
+          "gate_risk": 0.0027401493276597577
+        },
+        {
+          "snapshot_id": "r0-p3-e18-t25",
+          "gate_action": 2,
+          "gate_risk": 0.002137824938009534
+        },
+        {
+          "snapshot_id": "r0-p3-e6-t10",
+          "gate_action": 2,
+          "gate_risk": 0.0011930071787799262
+        },
+        {
+          "snapshot_id": "r0-p3-e13-t25",
+          "gate_action": 3,
+          "gate_risk": 0.0009729757955300178
+        },
+        {
+          "snapshot_id": "r0-p3-e5-t10",
+          "gate_action": 3,
+          "gate_risk": 0.00042539945195063655
+        }
+      ]
+    },
+    {
+      "repeat": 0,
+      "pool": 4,
+      "candidate_count": 30,
+      "custom_candidate_count": 14,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r0-p4-e22-t40",
+        "r0-p4-e25-t40",
+        "r0-p4-e0-t10"
+      ],
+      "B_custom_random": [
+        "r0-p4-e10-t25",
+        "r0-p4-e19-t25",
+        "r0-p4-e25-t40"
+      ],
+      "C_custom_risk_ranked": [
+        "r0-p4-e6-t10",
+        "r0-p4-e10-t25",
+        "r0-p4-e15-t25"
+      ],
+      "A_permutation": [
+        "r0-p4-e22-t40",
+        "r0-p4-e25-t40",
+        "r0-p4-e0-t10",
+        "r0-p4-e8-t10",
+        "r0-p4-e13-t25",
+        "r0-p4-e23-t40",
+        "r0-p4-e16-t25",
+        "r0-p4-e24-t40",
+        "r0-p4-e29-t40",
+        "r0-p4-e17-t25",
+        "r0-p4-e6-t10",
+        "r0-p4-e11-t25",
+        "r0-p4-e3-t10",
+        "r0-p4-e10-t25",
+        "r0-p4-e12-t25",
+        "r0-p4-e28-t40",
+        "r0-p4-e9-t10",
+        "r0-p4-e15-t25",
+        "r0-p4-e4-t10",
+        "r0-p4-e14-t25",
+        "r0-p4-e27-t40",
+        "r0-p4-e19-t25",
+        "r0-p4-e1-t10",
+        "r0-p4-e18-t25",
+        "r0-p4-e20-t40",
+        "r0-p4-e7-t10",
+        "r0-p4-e5-t10",
+        "r0-p4-e2-t10",
+        "r0-p4-e26-t40",
+        "r0-p4-e21-t40"
+      ],
+      "B_permutation": [
+        "r0-p4-e10-t25",
+        "r0-p4-e19-t25",
+        "r0-p4-e25-t40",
+        "r0-p4-e15-t25",
+        "r0-p4-e13-t25",
+        "r0-p4-e17-t25",
+        "r0-p4-e21-t40",
+        "r0-p4-e8-t10",
+        "r0-p4-e24-t40",
+        "r0-p4-e22-t40",
+        "r0-p4-e14-t25",
+        "r0-p4-e6-t10",
+        "r0-p4-e2-t10",
+        "r0-p4-e4-t10"
+      ],
+      "A_seed": 4271533797,
+      "B_seed": 4218524164,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r0-p4-e6-t10",
+          "gate_action": 2,
+          "gate_risk": 0.27825426135939507
+        },
+        {
+          "snapshot_id": "r0-p4-e10-t25",
+          "gate_action": 3,
+          "gate_risk": 0.07836827418583225
+        },
+        {
+          "snapshot_id": "r0-p4-e15-t25",
+          "gate_action": 3,
+          "gate_risk": 0.07586781356191774
+        },
+        {
+          "snapshot_id": "r0-p4-e19-t25",
+          "gate_action": 3,
+          "gate_risk": 0.06784514713354894
+        },
+        {
+          "snapshot_id": "r0-p4-e13-t25",
+          "gate_action": 3,
+          "gate_risk": 0.06255170061692195
+        },
+        {
+          "snapshot_id": "r0-p4-e17-t25",
+          "gate_action": 3,
+          "gate_risk": 0.03881120524921011
+        },
+        {
+          "snapshot_id": "r0-p4-e8-t10",
+          "gate_action": 2,
+          "gate_risk": 0.02740381907379582
+        },
+        {
+          "snapshot_id": "r0-p4-e21-t40",
+          "gate_action": 2,
+          "gate_risk": 0.017332492329086648
+        },
+        {
+          "snapshot_id": "r0-p4-e4-t10",
+          "gate_action": 3,
+          "gate_risk": 0.008741819639458193
+        },
+        {
+          "snapshot_id": "r0-p4-e24-t40",
+          "gate_action": 3,
+          "gate_risk": 0.005970766508267222
+        },
+        {
+          "snapshot_id": "r0-p4-e22-t40",
+          "gate_action": 2,
+          "gate_risk": 0.004517583710099879
+        },
+        {
+          "snapshot_id": "r0-p4-e2-t10",
+          "gate_action": 3,
+          "gate_risk": 0.0035888648996228456
+        },
+        {
+          "snapshot_id": "r0-p4-e14-t25",
+          "gate_action": 2,
+          "gate_risk": 0.0005273653451038966
+        },
+        {
+          "snapshot_id": "r0-p4-e25-t40",
+          "gate_action": 2,
+          "gate_risk": 0.00014928863574278865
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "pool": 0,
+      "candidate_count": 29,
+      "custom_candidate_count": 15,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r1-p0-e23-t40",
+        "r1-p0-e28-t40",
+        "r1-p0-e11-t25"
+      ],
+      "B_custom_random": [
+        "r1-p0-e11-t25",
+        "r1-p0-e27-t40",
+        "r1-p0-e23-t40"
+      ],
+      "C_custom_risk_ranked": [
+        "r1-p0-e26-t40",
+        "r1-p0-e11-t25",
+        "r1-p0-e20-t40"
+      ],
+      "A_permutation": [
+        "r1-p0-e23-t40",
+        "r1-p0-e28-t40",
+        "r1-p0-e11-t25",
+        "r1-p0-e21-t40",
+        "r1-p0-e6-t10",
+        "r1-p0-e14-t25",
+        "r1-p0-e10-t25",
+        "r1-p0-e17-t25",
+        "r1-p0-e20-t40",
+        "r1-p0-e22-t40",
+        "r1-p0-e8-t10",
+        "r1-p0-e18-t25",
+        "r1-p0-e0-t10",
+        "r1-p0-e3-t10",
+        "r1-p0-e2-t10",
+        "r1-p0-e7-t10",
+        "r1-p0-e26-t40",
+        "r1-p0-e19-t25",
+        "r1-p0-e13-t25",
+        "r1-p0-e27-t40",
+        "r1-p0-e5-t10",
+        "r1-p0-e24-t40",
+        "r1-p0-e15-t25",
+        "r1-p0-e12-t25",
+        "r1-p0-e29-t40",
+        "r1-p0-e9-t10",
+        "r1-p0-e25-t40",
+        "r1-p0-e16-t25",
+        "r1-p0-e1-t10"
+      ],
+      "B_permutation": [
+        "r1-p0-e11-t25",
+        "r1-p0-e27-t40",
+        "r1-p0-e23-t40",
+        "r1-p0-e20-t40",
+        "r1-p0-e6-t10",
+        "r1-p0-e12-t25",
+        "r1-p0-e9-t10",
+        "r1-p0-e26-t40",
+        "r1-p0-e15-t25",
+        "r1-p0-e7-t10",
+        "r1-p0-e28-t40",
+        "r1-p0-e16-t25",
+        "r1-p0-e25-t40",
+        "r1-p0-e3-t10",
+        "r1-p0-e10-t25"
+      ],
+      "A_seed": 3897262432,
+      "B_seed": 838531182,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r1-p0-e26-t40",
+          "gate_action": 3,
+          "gate_risk": 0.1346226163332196
+        },
+        {
+          "snapshot_id": "r1-p0-e11-t25",
+          "gate_action": 2,
+          "gate_risk": 0.12617862626795284
+        },
+        {
+          "snapshot_id": "r1-p0-e20-t40",
+          "gate_action": 2,
+          "gate_risk": 0.07660307152384394
+        },
+        {
+          "snapshot_id": "r1-p0-e23-t40",
+          "gate_action": 2,
+          "gate_risk": 0.057992075298395944
+        },
+        {
+          "snapshot_id": "r1-p0-e15-t25",
+          "gate_action": 3,
+          "gate_risk": 0.05192204509025666
+        },
+        {
+          "snapshot_id": "r1-p0-e7-t10",
+          "gate_action": 2,
+          "gate_risk": 0.04745589297028631
+        },
+        {
+          "snapshot_id": "r1-p0-e28-t40",
+          "gate_action": 3,
+          "gate_risk": 0.034064672125721396
+        },
+        {
+          "snapshot_id": "r1-p0-e27-t40",
+          "gate_action": 2,
+          "gate_risk": 0.02461229713690872
+        },
+        {
+          "snapshot_id": "r1-p0-e12-t25",
+          "gate_action": 3,
+          "gate_risk": 0.011380855961595104
+        },
+        {
+          "snapshot_id": "r1-p0-e10-t25",
+          "gate_action": 3,
+          "gate_risk": 0.0076672798730473835
+        },
+        {
+          "snapshot_id": "r1-p0-e6-t10",
+          "gate_action": 2,
+          "gate_risk": 0.005752324225594815
+        },
+        {
+          "snapshot_id": "r1-p0-e16-t25",
+          "gate_action": 3,
+          "gate_risk": 0.0029482476623226006
+        },
+        {
+          "snapshot_id": "r1-p0-e9-t10",
+          "gate_action": 3,
+          "gate_risk": 0.0028835656474648363
+        },
+        {
+          "snapshot_id": "r1-p0-e25-t40",
+          "gate_action": 3,
+          "gate_risk": 0.0027771477433816694
+        },
+        {
+          "snapshot_id": "r1-p0-e3-t10",
+          "gate_action": 3,
+          "gate_risk": 0.0026000034792739157
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "pool": 1,
+      "candidate_count": 30,
+      "custom_candidate_count": 15,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r1-p1-e19-t25",
+        "r1-p1-e27-t40",
+        "r1-p1-e2-t10"
+      ],
+      "B_custom_random": [
+        "r1-p1-e17-t25",
+        "r1-p1-e22-t40",
+        "r1-p1-e1-t10"
+      ],
+      "C_custom_risk_ranked": [
+        "r1-p1-e14-t25",
+        "r1-p1-e20-t40",
+        "r1-p1-e1-t10"
+      ],
+      "A_permutation": [
+        "r1-p1-e19-t25",
+        "r1-p1-e27-t40",
+        "r1-p1-e2-t10",
+        "r1-p1-e28-t40",
+        "r1-p1-e12-t25",
+        "r1-p1-e15-t25",
+        "r1-p1-e9-t10",
+        "r1-p1-e25-t40",
+        "r1-p1-e5-t10",
+        "r1-p1-e7-t10",
+        "r1-p1-e29-t40",
+        "r1-p1-e4-t10",
+        "r1-p1-e1-t10",
+        "r1-p1-e26-t40",
+        "r1-p1-e17-t25",
+        "r1-p1-e3-t10",
+        "r1-p1-e16-t25",
+        "r1-p1-e18-t25",
+        "r1-p1-e24-t40",
+        "r1-p1-e8-t10",
+        "r1-p1-e10-t25",
+        "r1-p1-e13-t25",
+        "r1-p1-e23-t40",
+        "r1-p1-e20-t40",
+        "r1-p1-e14-t25",
+        "r1-p1-e6-t10",
+        "r1-p1-e11-t25",
+        "r1-p1-e21-t40",
+        "r1-p1-e22-t40",
+        "r1-p1-e0-t10"
+      ],
+      "B_permutation": [
+        "r1-p1-e17-t25",
+        "r1-p1-e22-t40",
+        "r1-p1-e1-t10",
+        "r1-p1-e6-t10",
+        "r1-p1-e9-t10",
+        "r1-p1-e20-t40",
+        "r1-p1-e3-t10",
+        "r1-p1-e14-t25",
+        "r1-p1-e13-t25",
+        "r1-p1-e2-t10",
+        "r1-p1-e24-t40",
+        "r1-p1-e25-t40",
+        "r1-p1-e8-t10",
+        "r1-p1-e28-t40",
+        "r1-p1-e0-t10"
+      ],
+      "A_seed": 1289919849,
+      "B_seed": 188640172,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r1-p1-e14-t25",
+          "gate_action": 2,
+          "gate_risk": 0.12687700395221904
+        },
+        {
+          "snapshot_id": "r1-p1-e20-t40",
+          "gate_action": 3,
+          "gate_risk": 0.08643945766394878
+        },
+        {
+          "snapshot_id": "r1-p1-e1-t10",
+          "gate_action": 2,
+          "gate_risk": 0.06300540190747847
+        },
+        {
+          "snapshot_id": "r1-p1-e17-t25",
+          "gate_action": 2,
+          "gate_risk": 0.023522112446624117
+        },
+        {
+          "snapshot_id": "r1-p1-e24-t40",
+          "gate_action": 2,
+          "gate_risk": 0.016208244903647594
+        },
+        {
+          "snapshot_id": "r1-p1-e2-t10",
+          "gate_action": 2,
+          "gate_risk": 0.01098793185092086
+        },
+        {
+          "snapshot_id": "r1-p1-e0-t10",
+          "gate_action": 2,
+          "gate_risk": 0.009827419760083856
+        },
+        {
+          "snapshot_id": "r1-p1-e22-t40",
+          "gate_action": 2,
+          "gate_risk": 0.00590399921672693
+        },
+        {
+          "snapshot_id": "r1-p1-e8-t10",
+          "gate_action": 2,
+          "gate_risk": 0.0056193525538447905
+        },
+        {
+          "snapshot_id": "r1-p1-e9-t10",
+          "gate_action": 2,
+          "gate_risk": 0.0026247554183105636
+        },
+        {
+          "snapshot_id": "r1-p1-e6-t10",
+          "gate_action": 3,
+          "gate_risk": 0.001474420707296975
+        },
+        {
+          "snapshot_id": "r1-p1-e3-t10",
+          "gate_action": 3,
+          "gate_risk": 0.0013705633623025681
+        },
+        {
+          "snapshot_id": "r1-p1-e13-t25",
+          "gate_action": 2,
+          "gate_risk": 0.0010537249655712985
+        },
+        {
+          "snapshot_id": "r1-p1-e25-t40",
+          "gate_action": 2,
+          "gate_risk": 0.0002492314317319798
+        },
+        {
+          "snapshot_id": "r1-p1-e28-t40",
+          "gate_action": 2,
+          "gate_risk": 3.2614677566200266e-05
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "pool": 2,
+      "candidate_count": 28,
+      "custom_candidate_count": 13,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r1-p2-e20-t40",
+        "r1-p2-e28-t40",
+        "r1-p2-e16-t25"
+      ],
+      "B_custom_random": [
+        "r1-p2-e14-t25",
+        "r1-p2-e15-t25",
+        "r1-p2-e6-t10"
+      ],
+      "C_custom_risk_ranked": [
+        "r1-p2-e19-t25",
+        "r1-p2-e28-t40",
+        "r1-p2-e14-t25"
+      ],
+      "A_permutation": [
+        "r1-p2-e20-t40",
+        "r1-p2-e28-t40",
+        "r1-p2-e16-t25",
+        "r1-p2-e22-t40",
+        "r1-p2-e26-t40",
+        "r1-p2-e24-t40",
+        "r1-p2-e1-t10",
+        "r1-p2-e10-t25",
+        "r1-p2-e7-t10",
+        "r1-p2-e23-t40",
+        "r1-p2-e3-t10",
+        "r1-p2-e11-t25",
+        "r1-p2-e17-t25",
+        "r1-p2-e18-t25",
+        "r1-p2-e9-t10",
+        "r1-p2-e15-t25",
+        "r1-p2-e5-t10",
+        "r1-p2-e6-t10",
+        "r1-p2-e12-t25",
+        "r1-p2-e19-t25",
+        "r1-p2-e2-t10",
+        "r1-p2-e0-t10",
+        "r1-p2-e29-t40",
+        "r1-p2-e13-t25",
+        "r1-p2-e4-t10",
+        "r1-p2-e14-t25",
+        "r1-p2-e25-t40",
+        "r1-p2-e27-t40"
+      ],
+      "B_permutation": [
+        "r1-p2-e14-t25",
+        "r1-p2-e15-t25",
+        "r1-p2-e6-t10",
+        "r1-p2-e19-t25",
+        "r1-p2-e11-t25",
+        "r1-p2-e22-t40",
+        "r1-p2-e2-t10",
+        "r1-p2-e25-t40",
+        "r1-p2-e12-t25",
+        "r1-p2-e3-t10",
+        "r1-p2-e0-t10",
+        "r1-p2-e28-t40",
+        "r1-p2-e5-t10"
+      ],
+      "A_seed": 2618463374,
+      "B_seed": 293673038,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r1-p2-e19-t25",
+          "gate_action": 3,
+          "gate_risk": 0.19601287264733336
+        },
+        {
+          "snapshot_id": "r1-p2-e28-t40",
+          "gate_action": 2,
+          "gate_risk": 0.12692743656638106
+        },
+        {
+          "snapshot_id": "r1-p2-e14-t25",
+          "gate_action": 2,
+          "gate_risk": 0.1081045647354959
+        },
+        {
+          "snapshot_id": "r1-p2-e2-t10",
+          "gate_action": 2,
+          "gate_risk": 0.07079432383149664
+        },
+        {
+          "snapshot_id": "r1-p2-e12-t25",
+          "gate_action": 3,
+          "gate_risk": 0.056610256651914215
+        },
+        {
+          "snapshot_id": "r1-p2-e3-t10",
+          "gate_action": 2,
+          "gate_risk": 0.043834581892755534
+        },
+        {
+          "snapshot_id": "r1-p2-e11-t25",
+          "gate_action": 3,
+          "gate_risk": 0.03368045939211006
+        },
+        {
+          "snapshot_id": "r1-p2-e5-t10",
+          "gate_action": 2,
+          "gate_risk": 0.0316687089724533
+        },
+        {
+          "snapshot_id": "r1-p2-e22-t40",
+          "gate_action": 2,
+          "gate_risk": 0.016820916314995382
+        },
+        {
+          "snapshot_id": "r1-p2-e25-t40",
+          "gate_action": 2,
+          "gate_risk": 0.015416020020178228
+        },
+        {
+          "snapshot_id": "r1-p2-e6-t10",
+          "gate_action": 3,
+          "gate_risk": 0.005057582445296638
+        },
+        {
+          "snapshot_id": "r1-p2-e0-t10",
+          "gate_action": 3,
+          "gate_risk": 0.0003511562209284058
+        },
+        {
+          "snapshot_id": "r1-p2-e15-t25",
+          "gate_action": 3,
+          "gate_risk": 0.0001247973025242377
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "pool": 3,
+      "candidate_count": 30,
+      "custom_candidate_count": 17,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r1-p3-e25-t40",
+        "r1-p3-e5-t10",
+        "r1-p3-e27-t40"
+      ],
+      "B_custom_random": [
+        "r1-p3-e28-t40",
+        "r1-p3-e18-t25",
+        "r1-p3-e19-t25"
+      ],
+      "C_custom_risk_ranked": [
+        "r1-p3-e29-t40",
+        "r1-p3-e21-t40",
+        "r1-p3-e6-t10"
+      ],
+      "A_permutation": [
+        "r1-p3-e25-t40",
+        "r1-p3-e5-t10",
+        "r1-p3-e27-t40",
+        "r1-p3-e14-t25",
+        "r1-p3-e0-t10",
+        "r1-p3-e26-t40",
+        "r1-p3-e15-t25",
+        "r1-p3-e21-t40",
+        "r1-p3-e18-t25",
+        "r1-p3-e16-t25",
+        "r1-p3-e3-t10",
+        "r1-p3-e13-t25",
+        "r1-p3-e10-t25",
+        "r1-p3-e1-t10",
+        "r1-p3-e11-t25",
+        "r1-p3-e20-t40",
+        "r1-p3-e29-t40",
+        "r1-p3-e23-t40",
+        "r1-p3-e28-t40",
+        "r1-p3-e7-t10",
+        "r1-p3-e22-t40",
+        "r1-p3-e19-t25",
+        "r1-p3-e24-t40",
+        "r1-p3-e6-t10",
+        "r1-p3-e17-t25",
+        "r1-p3-e12-t25",
+        "r1-p3-e9-t10",
+        "r1-p3-e2-t10",
+        "r1-p3-e4-t10",
+        "r1-p3-e8-t10"
+      ],
+      "B_permutation": [
+        "r1-p3-e28-t40",
+        "r1-p3-e18-t25",
+        "r1-p3-e19-t25",
+        "r1-p3-e9-t10",
+        "r1-p3-e12-t25",
+        "r1-p3-e4-t10",
+        "r1-p3-e29-t40",
+        "r1-p3-e20-t40",
+        "r1-p3-e7-t10",
+        "r1-p3-e8-t10",
+        "r1-p3-e24-t40",
+        "r1-p3-e21-t40",
+        "r1-p3-e10-t25",
+        "r1-p3-e1-t10",
+        "r1-p3-e6-t10",
+        "r1-p3-e5-t10",
+        "r1-p3-e27-t40"
+      ],
+      "A_seed": 1552438867,
+      "B_seed": 1244994621,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r1-p3-e29-t40",
+          "gate_action": 3,
+          "gate_risk": 0.46478839512856585
+        },
+        {
+          "snapshot_id": "r1-p3-e21-t40",
+          "gate_action": 3,
+          "gate_risk": 0.06873981938990814
+        },
+        {
+          "snapshot_id": "r1-p3-e6-t10",
+          "gate_action": 3,
+          "gate_risk": 0.06591175755995982
+        },
+        {
+          "snapshot_id": "r1-p3-e10-t25",
+          "gate_action": 2,
+          "gate_risk": 0.0527048134942816
+        },
+        {
+          "snapshot_id": "r1-p3-e24-t40",
+          "gate_action": 2,
+          "gate_risk": 0.05196447580337934
+        },
+        {
+          "snapshot_id": "r1-p3-e7-t10",
+          "gate_action": 2,
+          "gate_risk": 0.02076079335431919
+        },
+        {
+          "snapshot_id": "r1-p3-e27-t40",
+          "gate_action": 2,
+          "gate_risk": 0.012618634170016501
+        },
+        {
+          "snapshot_id": "r1-p3-e20-t40",
+          "gate_action": 3,
+          "gate_risk": 0.009970558817144037
+        },
+        {
+          "snapshot_id": "r1-p3-e28-t40",
+          "gate_action": 3,
+          "gate_risk": 0.009923874642229213
+        },
+        {
+          "snapshot_id": "r1-p3-e18-t25",
+          "gate_action": 3,
+          "gate_risk": 0.00806665339416146
+        },
+        {
+          "snapshot_id": "r1-p3-e12-t25",
+          "gate_action": 2,
+          "gate_risk": 0.006874994919566132
+        },
+        {
+          "snapshot_id": "r1-p3-e5-t10",
+          "gate_action": 2,
+          "gate_risk": 0.006189904887985464
+        },
+        {
+          "snapshot_id": "r1-p3-e9-t10",
+          "gate_action": 3,
+          "gate_risk": 0.005448265670097152
+        },
+        {
+          "snapshot_id": "r1-p3-e8-t10",
+          "gate_action": 2,
+          "gate_risk": 0.0044834384645783005
+        },
+        {
+          "snapshot_id": "r1-p3-e19-t25",
+          "gate_action": 2,
+          "gate_risk": 0.003163801697444648
+        },
+        {
+          "snapshot_id": "r1-p3-e1-t10",
+          "gate_action": 3,
+          "gate_risk": 0.0012308896189607843
+        },
+        {
+          "snapshot_id": "r1-p3-e4-t10",
+          "gate_action": 3,
+          "gate_risk": 0.0003146423386617414
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "pool": 4,
+      "candidate_count": 30,
+      "custom_candidate_count": 16,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r1-p4-e18-t25",
+        "r1-p4-e8-t10",
+        "r1-p4-e27-t40"
+      ],
+      "B_custom_random": [
+        "r1-p4-e13-t25",
+        "r1-p4-e16-t25",
+        "r1-p4-e4-t10"
+      ],
+      "C_custom_risk_ranked": [
+        "r1-p4-e21-t40",
+        "r1-p4-e22-t40",
+        "r1-p4-e23-t40"
+      ],
+      "A_permutation": [
+        "r1-p4-e18-t25",
+        "r1-p4-e8-t10",
+        "r1-p4-e27-t40",
+        "r1-p4-e19-t25",
+        "r1-p4-e14-t25",
+        "r1-p4-e17-t25",
+        "r1-p4-e22-t40",
+        "r1-p4-e29-t40",
+        "r1-p4-e12-t25",
+        "r1-p4-e10-t25",
+        "r1-p4-e5-t10",
+        "r1-p4-e13-t25",
+        "r1-p4-e4-t10",
+        "r1-p4-e25-t40",
+        "r1-p4-e7-t10",
+        "r1-p4-e23-t40",
+        "r1-p4-e28-t40",
+        "r1-p4-e24-t40",
+        "r1-p4-e11-t25",
+        "r1-p4-e20-t40",
+        "r1-p4-e15-t25",
+        "r1-p4-e3-t10",
+        "r1-p4-e0-t10",
+        "r1-p4-e9-t10",
+        "r1-p4-e16-t25",
+        "r1-p4-e6-t10",
+        "r1-p4-e2-t10",
+        "r1-p4-e26-t40",
+        "r1-p4-e21-t40",
+        "r1-p4-e1-t10"
+      ],
+      "B_permutation": [
+        "r1-p4-e13-t25",
+        "r1-p4-e16-t25",
+        "r1-p4-e4-t10",
+        "r1-p4-e7-t10",
+        "r1-p4-e17-t25",
+        "r1-p4-e12-t25",
+        "r1-p4-e9-t10",
+        "r1-p4-e18-t25",
+        "r1-p4-e15-t25",
+        "r1-p4-e23-t40",
+        "r1-p4-e6-t10",
+        "r1-p4-e27-t40",
+        "r1-p4-e29-t40",
+        "r1-p4-e2-t10",
+        "r1-p4-e22-t40",
+        "r1-p4-e21-t40"
+      ],
+      "A_seed": 967772149,
+      "B_seed": 1980367333,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r1-p4-e21-t40",
+          "gate_action": 2,
+          "gate_risk": 0.2610784246771024
+        },
+        {
+          "snapshot_id": "r1-p4-e22-t40",
+          "gate_action": 2,
+          "gate_risk": 0.09316347443638821
+        },
+        {
+          "snapshot_id": "r1-p4-e23-t40",
+          "gate_action": 2,
+          "gate_risk": 0.07870441752516076
+        },
+        {
+          "snapshot_id": "r1-p4-e2-t10",
+          "gate_action": 2,
+          "gate_risk": 0.029060017177160526
+        },
+        {
+          "snapshot_id": "r1-p4-e7-t10",
+          "gate_action": 3,
+          "gate_risk": 0.017477663741912397
+        },
+        {
+          "snapshot_id": "r1-p4-e12-t25",
+          "gate_action": 3,
+          "gate_risk": 0.016800015475021524
+        },
+        {
+          "snapshot_id": "r1-p4-e15-t25",
+          "gate_action": 3,
+          "gate_risk": 0.014405399002947128
+        },
+        {
+          "snapshot_id": "r1-p4-e13-t25",
+          "gate_action": 3,
+          "gate_risk": 0.007965707541605083
+        },
+        {
+          "snapshot_id": "r1-p4-e4-t10",
+          "gate_action": 2,
+          "gate_risk": 0.007335078166174234
+        },
+        {
+          "snapshot_id": "r1-p4-e9-t10",
+          "gate_action": 2,
+          "gate_risk": 0.007046393089264341
+        },
+        {
+          "snapshot_id": "r1-p4-e18-t25",
+          "gate_action": 3,
+          "gate_risk": 0.004111557960266077
+        },
+        {
+          "snapshot_id": "r1-p4-e29-t40",
+          "gate_action": 2,
+          "gate_risk": 0.0034576653248856552
+        },
+        {
+          "snapshot_id": "r1-p4-e27-t40",
+          "gate_action": 3,
+          "gate_risk": 0.0027877279439907365
+        },
+        {
+          "snapshot_id": "r1-p4-e16-t25",
+          "gate_action": 3,
+          "gate_risk": 0.0027046626307734023
+        },
+        {
+          "snapshot_id": "r1-p4-e6-t10",
+          "gate_action": 2,
+          "gate_risk": 0.0024411733983081543
+        },
+        {
+          "snapshot_id": "r1-p4-e17-t25",
+          "gate_action": 3,
+          "gate_risk": 0.0021225646199743986
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "pool": 0,
+      "candidate_count": 29,
+      "custom_candidate_count": 10,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r2-p0-e12-t25",
+        "r2-p0-e19-t25",
+        "r2-p0-e28-t40"
+      ],
+      "B_custom_random": [
+        "r2-p0-e29-t40",
+        "r2-p0-e23-t40",
+        "r2-p0-e12-t25"
+      ],
+      "C_custom_risk_ranked": [
+        "r2-p0-e23-t40",
+        "r2-p0-e6-t10",
+        "r2-p0-e4-t10"
+      ],
+      "A_permutation": [
+        "r2-p0-e12-t25",
+        "r2-p0-e19-t25",
+        "r2-p0-e28-t40",
+        "r2-p0-e1-t10",
+        "r2-p0-e6-t10",
+        "r2-p0-e27-t40",
+        "r2-p0-e9-t10",
+        "r2-p0-e23-t40",
+        "r2-p0-e5-t10",
+        "r2-p0-e25-t40",
+        "r2-p0-e22-t40",
+        "r2-p0-e13-t25",
+        "r2-p0-e26-t40",
+        "r2-p0-e8-t10",
+        "r2-p0-e20-t40",
+        "r2-p0-e15-t25",
+        "r2-p0-e0-t10",
+        "r2-p0-e17-t25",
+        "r2-p0-e29-t40",
+        "r2-p0-e2-t10",
+        "r2-p0-e21-t40",
+        "r2-p0-e7-t10",
+        "r2-p0-e10-t25",
+        "r2-p0-e16-t25",
+        "r2-p0-e11-t25",
+        "r2-p0-e3-t10",
+        "r2-p0-e14-t25",
+        "r2-p0-e4-t10",
+        "r2-p0-e18-t25"
+      ],
+      "B_permutation": [
+        "r2-p0-e29-t40",
+        "r2-p0-e23-t40",
+        "r2-p0-e12-t25",
+        "r2-p0-e14-t25",
+        "r2-p0-e17-t25",
+        "r2-p0-e18-t25",
+        "r2-p0-e11-t25",
+        "r2-p0-e4-t10",
+        "r2-p0-e5-t10",
+        "r2-p0-e6-t10"
+      ],
+      "A_seed": 3195625893,
+      "B_seed": 540993015,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r2-p0-e23-t40",
+          "gate_action": 3,
+          "gate_risk": 0.17575794015766255
+        },
+        {
+          "snapshot_id": "r2-p0-e6-t10",
+          "gate_action": 3,
+          "gate_risk": 0.03483533608734313
+        },
+        {
+          "snapshot_id": "r2-p0-e4-t10",
+          "gate_action": 3,
+          "gate_risk": 0.029178205465692386
+        },
+        {
+          "snapshot_id": "r2-p0-e17-t25",
+          "gate_action": 2,
+          "gate_risk": 0.01883773081349669
+        },
+        {
+          "snapshot_id": "r2-p0-e18-t25",
+          "gate_action": 3,
+          "gate_risk": 0.005709107250562395
+        },
+        {
+          "snapshot_id": "r2-p0-e11-t25",
+          "gate_action": 3,
+          "gate_risk": 0.002928759655218882
+        },
+        {
+          "snapshot_id": "r2-p0-e14-t25",
+          "gate_action": 3,
+          "gate_risk": 0.0011937582388564794
+        },
+        {
+          "snapshot_id": "r2-p0-e29-t40",
+          "gate_action": 2,
+          "gate_risk": 0.00021477284303472266
+        },
+        {
+          "snapshot_id": "r2-p0-e12-t25",
+          "gate_action": 3,
+          "gate_risk": 5.555815871605141e-05
+        },
+        {
+          "snapshot_id": "r2-p0-e5-t10",
+          "gate_action": 2,
+          "gate_risk": 3.1524969391117837e-06
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "pool": 1,
+      "candidate_count": 30,
+      "custom_candidate_count": 20,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r2-p1-e14-t25",
+        "r2-p1-e13-t25",
+        "r2-p1-e10-t25"
+      ],
+      "B_custom_random": [
+        "r2-p1-e27-t40",
+        "r2-p1-e17-t25",
+        "r2-p1-e4-t10"
+      ],
+      "C_custom_risk_ranked": [
+        "r2-p1-e6-t10",
+        "r2-p1-e1-t10",
+        "r2-p1-e4-t10"
+      ],
+      "A_permutation": [
+        "r2-p1-e14-t25",
+        "r2-p1-e13-t25",
+        "r2-p1-e10-t25",
+        "r2-p1-e21-t40",
+        "r2-p1-e23-t40",
+        "r2-p1-e26-t40",
+        "r2-p1-e29-t40",
+        "r2-p1-e27-t40",
+        "r2-p1-e0-t10",
+        "r2-p1-e8-t10",
+        "r2-p1-e2-t10",
+        "r2-p1-e28-t40",
+        "r2-p1-e16-t25",
+        "r2-p1-e19-t25",
+        "r2-p1-e3-t10",
+        "r2-p1-e11-t25",
+        "r2-p1-e20-t40",
+        "r2-p1-e24-t40",
+        "r2-p1-e18-t25",
+        "r2-p1-e25-t40",
+        "r2-p1-e7-t10",
+        "r2-p1-e12-t25",
+        "r2-p1-e22-t40",
+        "r2-p1-e9-t10",
+        "r2-p1-e17-t25",
+        "r2-p1-e5-t10",
+        "r2-p1-e6-t10",
+        "r2-p1-e15-t25",
+        "r2-p1-e4-t10",
+        "r2-p1-e1-t10"
+      ],
+      "B_permutation": [
+        "r2-p1-e27-t40",
+        "r2-p1-e17-t25",
+        "r2-p1-e4-t10",
+        "r2-p1-e13-t25",
+        "r2-p1-e11-t25",
+        "r2-p1-e6-t10",
+        "r2-p1-e16-t25",
+        "r2-p1-e24-t40",
+        "r2-p1-e1-t10",
+        "r2-p1-e19-t25",
+        "r2-p1-e7-t10",
+        "r2-p1-e23-t40",
+        "r2-p1-e15-t25",
+        "r2-p1-e28-t40",
+        "r2-p1-e2-t10",
+        "r2-p1-e25-t40",
+        "r2-p1-e0-t10",
+        "r2-p1-e12-t25",
+        "r2-p1-e26-t40",
+        "r2-p1-e21-t40"
+      ],
+      "A_seed": 2068704214,
+      "B_seed": 1413862457,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r2-p1-e6-t10",
+          "gate_action": 3,
+          "gate_risk": 0.32420168460807375
+        },
+        {
+          "snapshot_id": "r2-p1-e1-t10",
+          "gate_action": 2,
+          "gate_risk": 0.2960432006587986
+        },
+        {
+          "snapshot_id": "r2-p1-e4-t10",
+          "gate_action": 2,
+          "gate_risk": 0.17363305739097964
+        },
+        {
+          "snapshot_id": "r2-p1-e12-t25",
+          "gate_action": 2,
+          "gate_risk": 0.083363040247008
+        },
+        {
+          "snapshot_id": "r2-p1-e24-t40",
+          "gate_action": 2,
+          "gate_risk": 0.07184895189551661
+        },
+        {
+          "snapshot_id": "r2-p1-e2-t10",
+          "gate_action": 3,
+          "gate_risk": 0.07060960282115514
+        },
+        {
+          "snapshot_id": "r2-p1-e26-t40",
+          "gate_action": 3,
+          "gate_risk": 0.05551846822121698
+        },
+        {
+          "snapshot_id": "r2-p1-e11-t25",
+          "gate_action": 3,
+          "gate_risk": 0.05043985497415715
+        },
+        {
+          "snapshot_id": "r2-p1-e15-t25",
+          "gate_action": 3,
+          "gate_risk": 0.04780911588792691
+        },
+        {
+          "snapshot_id": "r2-p1-e19-t25",
+          "gate_action": 3,
+          "gate_risk": 0.03912784815956283
+        },
+        {
+          "snapshot_id": "r2-p1-e23-t40",
+          "gate_action": 3,
+          "gate_risk": 0.028975770972412995
+        },
+        {
+          "snapshot_id": "r2-p1-e28-t40",
+          "gate_action": 2,
+          "gate_risk": 0.023760156385193507
+        },
+        {
+          "snapshot_id": "r2-p1-e13-t25",
+          "gate_action": 2,
+          "gate_risk": 0.019489913995117687
+        },
+        {
+          "snapshot_id": "r2-p1-e17-t25",
+          "gate_action": 2,
+          "gate_risk": 0.00909554271656412
+        },
+        {
+          "snapshot_id": "r2-p1-e27-t40",
+          "gate_action": 2,
+          "gate_risk": 0.006823538752635228
+        },
+        {
+          "snapshot_id": "r2-p1-e0-t10",
+          "gate_action": 3,
+          "gate_risk": 0.005560443998085529
+        },
+        {
+          "snapshot_id": "r2-p1-e7-t10",
+          "gate_action": 3,
+          "gate_risk": 0.005161291644596333
+        },
+        {
+          "snapshot_id": "r2-p1-e16-t25",
+          "gate_action": 3,
+          "gate_risk": 0.004249484783936941
+        },
+        {
+          "snapshot_id": "r2-p1-e21-t40",
+          "gate_action": 3,
+          "gate_risk": 0.003513935476740171
+        },
+        {
+          "snapshot_id": "r2-p1-e25-t40",
+          "gate_action": 3,
+          "gate_risk": 0.0010216709014669867
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "pool": 2,
+      "candidate_count": 29,
+      "custom_candidate_count": 24,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r2-p2-e1-t10",
+        "r2-p2-e3-t10",
+        "r2-p2-e23-t40"
+      ],
+      "B_custom_random": [
+        "r2-p2-e29-t40",
+        "r2-p2-e23-t40",
+        "r2-p2-e24-t40"
+      ],
+      "C_custom_risk_ranked": [
+        "r2-p2-e22-t40",
+        "r2-p2-e17-t25",
+        "r2-p2-e12-t25"
+      ],
+      "A_permutation": [
+        "r2-p2-e1-t10",
+        "r2-p2-e3-t10",
+        "r2-p2-e23-t40",
+        "r2-p2-e25-t40",
+        "r2-p2-e20-t40",
+        "r2-p2-e22-t40",
+        "r2-p2-e11-t25",
+        "r2-p2-e24-t40",
+        "r2-p2-e14-t25",
+        "r2-p2-e26-t40",
+        "r2-p2-e9-t10",
+        "r2-p2-e2-t10",
+        "r2-p2-e21-t40",
+        "r2-p2-e19-t25",
+        "r2-p2-e29-t40",
+        "r2-p2-e6-t10",
+        "r2-p2-e4-t10",
+        "r2-p2-e13-t25",
+        "r2-p2-e10-t25",
+        "r2-p2-e5-t10",
+        "r2-p2-e12-t25",
+        "r2-p2-e15-t25",
+        "r2-p2-e18-t25",
+        "r2-p2-e0-t10",
+        "r2-p2-e28-t40",
+        "r2-p2-e7-t10",
+        "r2-p2-e8-t10",
+        "r2-p2-e16-t25",
+        "r2-p2-e17-t25"
+      ],
+      "B_permutation": [
+        "r2-p2-e29-t40",
+        "r2-p2-e23-t40",
+        "r2-p2-e24-t40",
+        "r2-p2-e28-t40",
+        "r2-p2-e0-t10",
+        "r2-p2-e26-t40",
+        "r2-p2-e7-t10",
+        "r2-p2-e22-t40",
+        "r2-p2-e19-t25",
+        "r2-p2-e6-t10",
+        "r2-p2-e2-t10",
+        "r2-p2-e13-t25",
+        "r2-p2-e17-t25",
+        "r2-p2-e14-t25",
+        "r2-p2-e18-t25",
+        "r2-p2-e21-t40",
+        "r2-p2-e10-t25",
+        "r2-p2-e8-t10",
+        "r2-p2-e20-t40",
+        "r2-p2-e11-t25",
+        "r2-p2-e25-t40",
+        "r2-p2-e12-t25",
+        "r2-p2-e15-t25",
+        "r2-p2-e4-t10"
+      ],
+      "A_seed": 3340677214,
+      "B_seed": 4082832079,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r2-p2-e22-t40",
+          "gate_action": 3,
+          "gate_risk": 0.3142860716305935
+        },
+        {
+          "snapshot_id": "r2-p2-e17-t25",
+          "gate_action": 3,
+          "gate_risk": 0.25007588859166063
+        },
+        {
+          "snapshot_id": "r2-p2-e12-t25",
+          "gate_action": 3,
+          "gate_risk": 0.20387273693831343
+        },
+        {
+          "snapshot_id": "r2-p2-e29-t40",
+          "gate_action": 3,
+          "gate_risk": 0.19169116779469875
+        },
+        {
+          "snapshot_id": "r2-p2-e6-t10",
+          "gate_action": 2,
+          "gate_risk": 0.14041582901930333
+        },
+        {
+          "snapshot_id": "r2-p2-e8-t10",
+          "gate_action": 2,
+          "gate_risk": 0.12472871186029484
+        },
+        {
+          "snapshot_id": "r2-p2-e14-t25",
+          "gate_action": 2,
+          "gate_risk": 0.06189578824552586
+        },
+        {
+          "snapshot_id": "r2-p2-e25-t40",
+          "gate_action": 2,
+          "gate_risk": 0.04835139728910556
+        },
+        {
+          "snapshot_id": "r2-p2-e24-t40",
+          "gate_action": 2,
+          "gate_risk": 0.043137325171175495
+        },
+        {
+          "snapshot_id": "r2-p2-e20-t40",
+          "gate_action": 3,
+          "gate_risk": 0.03846148842171804
+        },
+        {
+          "snapshot_id": "r2-p2-e28-t40",
+          "gate_action": 2,
+          "gate_risk": 0.03598710562182844
+        },
+        {
+          "snapshot_id": "r2-p2-e23-t40",
+          "gate_action": 2,
+          "gate_risk": 0.03158593102069299
+        },
+        {
+          "snapshot_id": "r2-p2-e26-t40",
+          "gate_action": 2,
+          "gate_risk": 0.03126482422362457
+        },
+        {
+          "snapshot_id": "r2-p2-e15-t25",
+          "gate_action": 2,
+          "gate_risk": 0.0281047350026279
+        },
+        {
+          "snapshot_id": "r2-p2-e11-t25",
+          "gate_action": 3,
+          "gate_risk": 0.021158648290764637
+        },
+        {
+          "snapshot_id": "r2-p2-e2-t10",
+          "gate_action": 3,
+          "gate_risk": 0.013818371266295593
+        },
+        {
+          "snapshot_id": "r2-p2-e13-t25",
+          "gate_action": 2,
+          "gate_risk": 0.009628838885804765
+        },
+        {
+          "snapshot_id": "r2-p2-e0-t10",
+          "gate_action": 2,
+          "gate_risk": 0.008060291902720737
+        },
+        {
+          "snapshot_id": "r2-p2-e7-t10",
+          "gate_action": 2,
+          "gate_risk": 0.00775219706373134
+        },
+        {
+          "snapshot_id": "r2-p2-e10-t25",
+          "gate_action": 2,
+          "gate_risk": 0.005872696500527193
+        },
+        {
+          "snapshot_id": "r2-p2-e4-t10",
+          "gate_action": 2,
+          "gate_risk": 0.0011182242816782778
+        },
+        {
+          "snapshot_id": "r2-p2-e18-t25",
+          "gate_action": 3,
+          "gate_risk": 0.0003151423569938139
+        },
+        {
+          "snapshot_id": "r2-p2-e21-t40",
+          "gate_action": 2,
+          "gate_risk": 0.0002854619037005979
+        },
+        {
+          "snapshot_id": "r2-p2-e19-t25",
+          "gate_action": 2,
+          "gate_risk": 0.00021204224664809473
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "pool": 3,
+      "candidate_count": 29,
+      "custom_candidate_count": 24,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r2-p3-e9-t10",
+        "r2-p3-e0-t10",
+        "r2-p3-e11-t25"
+      ],
+      "B_custom_random": [
+        "r2-p3-e23-t40",
+        "r2-p3-e24-t40",
+        "r2-p3-e21-t40"
+      ],
+      "C_custom_risk_ranked": [
+        "r2-p3-e24-t40",
+        "r2-p3-e21-t40",
+        "r2-p3-e10-t25"
+      ],
+      "A_permutation": [
+        "r2-p3-e9-t10",
+        "r2-p3-e0-t10",
+        "r2-p3-e11-t25",
+        "r2-p3-e21-t40",
+        "r2-p3-e23-t40",
+        "r2-p3-e15-t25",
+        "r2-p3-e7-t10",
+        "r2-p3-e20-t40",
+        "r2-p3-e10-t25",
+        "r2-p3-e19-t25",
+        "r2-p3-e6-t10",
+        "r2-p3-e13-t25",
+        "r2-p3-e29-t40",
+        "r2-p3-e24-t40",
+        "r2-p3-e4-t10",
+        "r2-p3-e27-t40",
+        "r2-p3-e25-t40",
+        "r2-p3-e1-t10",
+        "r2-p3-e5-t10",
+        "r2-p3-e12-t25",
+        "r2-p3-e3-t10",
+        "r2-p3-e8-t10",
+        "r2-p3-e22-t40",
+        "r2-p3-e2-t10",
+        "r2-p3-e17-t25",
+        "r2-p3-e26-t40",
+        "r2-p3-e18-t25",
+        "r2-p3-e16-t25",
+        "r2-p3-e14-t25"
+      ],
+      "B_permutation": [
+        "r2-p3-e23-t40",
+        "r2-p3-e24-t40",
+        "r2-p3-e21-t40",
+        "r2-p3-e10-t25",
+        "r2-p3-e5-t10",
+        "r2-p3-e27-t40",
+        "r2-p3-e4-t10",
+        "r2-p3-e29-t40",
+        "r2-p3-e3-t10",
+        "r2-p3-e18-t25",
+        "r2-p3-e8-t10",
+        "r2-p3-e26-t40",
+        "r2-p3-e7-t10",
+        "r2-p3-e1-t10",
+        "r2-p3-e11-t25",
+        "r2-p3-e17-t25",
+        "r2-p3-e15-t25",
+        "r2-p3-e0-t10",
+        "r2-p3-e6-t10",
+        "r2-p3-e25-t40",
+        "r2-p3-e16-t25",
+        "r2-p3-e22-t40",
+        "r2-p3-e19-t25",
+        "r2-p3-e12-t25"
+      ],
+      "A_seed": 1627330274,
+      "B_seed": 2806635519,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r2-p3-e24-t40",
+          "gate_action": 3,
+          "gate_risk": 0.47629732046399686
+        },
+        {
+          "snapshot_id": "r2-p3-e21-t40",
+          "gate_action": 3,
+          "gate_risk": 0.2870706943484399
+        },
+        {
+          "snapshot_id": "r2-p3-e10-t25",
+          "gate_action": 3,
+          "gate_risk": 0.13709428295515425
+        },
+        {
+          "snapshot_id": "r2-p3-e6-t10",
+          "gate_action": 3,
+          "gate_risk": 0.12884021223544118
+        },
+        {
+          "snapshot_id": "r2-p3-e16-t25",
+          "gate_action": 2,
+          "gate_risk": 0.08111452298475767
+        },
+        {
+          "snapshot_id": "r2-p3-e18-t25",
+          "gate_action": 3,
+          "gate_risk": 0.05216179644047447
+        },
+        {
+          "snapshot_id": "r2-p3-e27-t40",
+          "gate_action": 2,
+          "gate_risk": 0.051486282854668886
+        },
+        {
+          "snapshot_id": "r2-p3-e23-t40",
+          "gate_action": 3,
+          "gate_risk": 0.04374545630524029
+        },
+        {
+          "snapshot_id": "r2-p3-e4-t10",
+          "gate_action": 3,
+          "gate_risk": 0.04273420279348772
+        },
+        {
+          "snapshot_id": "r2-p3-e22-t40",
+          "gate_action": 3,
+          "gate_risk": 0.036469419624744814
+        },
+        {
+          "snapshot_id": "r2-p3-e5-t10",
+          "gate_action": 3,
+          "gate_risk": 0.03348909823123347
+        },
+        {
+          "snapshot_id": "r2-p3-e15-t25",
+          "gate_action": 3,
+          "gate_risk": 0.01720625863593417
+        },
+        {
+          "snapshot_id": "r2-p3-e26-t40",
+          "gate_action": 2,
+          "gate_risk": 0.01366755463661329
+        },
+        {
+          "snapshot_id": "r2-p3-e1-t10",
+          "gate_action": 2,
+          "gate_risk": 0.013579803025531755
+        },
+        {
+          "snapshot_id": "r2-p3-e7-t10",
+          "gate_action": 3,
+          "gate_risk": 0.010766218257523663
+        },
+        {
+          "snapshot_id": "r2-p3-e19-t25",
+          "gate_action": 2,
+          "gate_risk": 0.010378563697479587
+        },
+        {
+          "snapshot_id": "r2-p3-e0-t10",
+          "gate_action": 3,
+          "gate_risk": 0.009611335329356097
+        },
+        {
+          "snapshot_id": "r2-p3-e8-t10",
+          "gate_action": 2,
+          "gate_risk": 0.007655292647015559
+        },
+        {
+          "snapshot_id": "r2-p3-e3-t10",
+          "gate_action": 2,
+          "gate_risk": 0.006513665318127861
+        },
+        {
+          "snapshot_id": "r2-p3-e17-t25",
+          "gate_action": 3,
+          "gate_risk": 0.0022038783488641522
+        },
+        {
+          "snapshot_id": "r2-p3-e11-t25",
+          "gate_action": 2,
+          "gate_risk": 0.001841279687485043
+        },
+        {
+          "snapshot_id": "r2-p3-e12-t25",
+          "gate_action": 2,
+          "gate_risk": 0.0015941688689523191
+        },
+        {
+          "snapshot_id": "r2-p3-e29-t40",
+          "gate_action": 3,
+          "gate_risk": 0.0005045889513074497
+        },
+        {
+          "snapshot_id": "r2-p3-e25-t40",
+          "gate_action": 2,
+          "gate_risk": 0.00021026139025074765
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "pool": 4,
+      "candidate_count": 29,
+      "custom_candidate_count": 23,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r2-p4-e17-t25",
+        "r2-p4-e27-t40",
+        "r2-p4-e19-t25"
+      ],
+      "B_custom_random": [
+        "r2-p4-e10-t25",
+        "r2-p4-e2-t10",
+        "r2-p4-e23-t40"
+      ],
+      "C_custom_risk_ranked": [
+        "r2-p4-e20-t40",
+        "r2-p4-e9-t10",
+        "r2-p4-e1-t10"
+      ],
+      "A_permutation": [
+        "r2-p4-e17-t25",
+        "r2-p4-e27-t40",
+        "r2-p4-e19-t25",
+        "r2-p4-e20-t40",
+        "r2-p4-e2-t10",
+        "r2-p4-e12-t25",
+        "r2-p4-e0-t10",
+        "r2-p4-e15-t25",
+        "r2-p4-e4-t10",
+        "r2-p4-e14-t25",
+        "r2-p4-e26-t40",
+        "r2-p4-e3-t10",
+        "r2-p4-e6-t10",
+        "r2-p4-e29-t40",
+        "r2-p4-e5-t10",
+        "r2-p4-e11-t25",
+        "r2-p4-e24-t40",
+        "r2-p4-e10-t25",
+        "r2-p4-e7-t10",
+        "r2-p4-e8-t10",
+        "r2-p4-e23-t40",
+        "r2-p4-e22-t40",
+        "r2-p4-e9-t10",
+        "r2-p4-e21-t40",
+        "r2-p4-e25-t40",
+        "r2-p4-e18-t25",
+        "r2-p4-e16-t25",
+        "r2-p4-e28-t40",
+        "r2-p4-e1-t10"
+      ],
+      "B_permutation": [
+        "r2-p4-e10-t25",
+        "r2-p4-e2-t10",
+        "r2-p4-e23-t40",
+        "r2-p4-e14-t25",
+        "r2-p4-e27-t40",
+        "r2-p4-e18-t25",
+        "r2-p4-e0-t10",
+        "r2-p4-e20-t40",
+        "r2-p4-e17-t25",
+        "r2-p4-e1-t10",
+        "r2-p4-e21-t40",
+        "r2-p4-e9-t10",
+        "r2-p4-e28-t40",
+        "r2-p4-e24-t40",
+        "r2-p4-e16-t25",
+        "r2-p4-e8-t10",
+        "r2-p4-e19-t25",
+        "r2-p4-e15-t25",
+        "r2-p4-e25-t40",
+        "r2-p4-e26-t40",
+        "r2-p4-e6-t10",
+        "r2-p4-e12-t25",
+        "r2-p4-e22-t40"
+      ],
+      "A_seed": 3599344892,
+      "B_seed": 3317707118,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r2-p4-e20-t40",
+          "gate_action": 3,
+          "gate_risk": 0.41818736659598643
+        },
+        {
+          "snapshot_id": "r2-p4-e9-t10",
+          "gate_action": 3,
+          "gate_risk": 0.3538166313624448
+        },
+        {
+          "snapshot_id": "r2-p4-e1-t10",
+          "gate_action": 3,
+          "gate_risk": 0.35116920859601175
+        },
+        {
+          "snapshot_id": "r2-p4-e14-t25",
+          "gate_action": 3,
+          "gate_risk": 0.2657277263823402
+        },
+        {
+          "snapshot_id": "r2-p4-e21-t40",
+          "gate_action": 3,
+          "gate_risk": 0.23826973189700762
+        },
+        {
+          "snapshot_id": "r2-p4-e0-t10",
+          "gate_action": 3,
+          "gate_risk": 0.09700710087874975
+        },
+        {
+          "snapshot_id": "r2-p4-e16-t25",
+          "gate_action": 3,
+          "gate_risk": 0.07854440140478924
+        },
+        {
+          "snapshot_id": "r2-p4-e2-t10",
+          "gate_action": 3,
+          "gate_risk": 0.07745964954796825
+        },
+        {
+          "snapshot_id": "r2-p4-e24-t40",
+          "gate_action": 3,
+          "gate_risk": 0.07135415506425191
+        },
+        {
+          "snapshot_id": "r2-p4-e10-t25",
+          "gate_action": 3,
+          "gate_risk": 0.049735869875195515
+        },
+        {
+          "snapshot_id": "r2-p4-e25-t40",
+          "gate_action": 3,
+          "gate_risk": 0.041088787855077746
+        },
+        {
+          "snapshot_id": "r2-p4-e18-t25",
+          "gate_action": 2,
+          "gate_risk": 0.03194257178612899
+        },
+        {
+          "snapshot_id": "r2-p4-e19-t25",
+          "gate_action": 3,
+          "gate_risk": 0.024954332067284923
+        },
+        {
+          "snapshot_id": "r2-p4-e6-t10",
+          "gate_action": 2,
+          "gate_risk": 0.020313709527707228
+        },
+        {
+          "snapshot_id": "r2-p4-e27-t40",
+          "gate_action": 2,
+          "gate_risk": 0.019323577391371662
+        },
+        {
+          "snapshot_id": "r2-p4-e23-t40",
+          "gate_action": 2,
+          "gate_risk": 0.015144093101727173
+        },
+        {
+          "snapshot_id": "r2-p4-e28-t40",
+          "gate_action": 2,
+          "gate_risk": 0.013132193873229572
+        },
+        {
+          "snapshot_id": "r2-p4-e22-t40",
+          "gate_action": 2,
+          "gate_risk": 0.010105893665025572
+        },
+        {
+          "snapshot_id": "r2-p4-e17-t25",
+          "gate_action": 3,
+          "gate_risk": 0.0031258977071586536
+        },
+        {
+          "snapshot_id": "r2-p4-e26-t40",
+          "gate_action": 2,
+          "gate_risk": 0.002519593138876298
+        },
+        {
+          "snapshot_id": "r2-p4-e8-t10",
+          "gate_action": 3,
+          "gate_risk": 0.0011252577527183227
+        },
+        {
+          "snapshot_id": "r2-p4-e15-t25",
+          "gate_action": 3,
+          "gate_risk": 0.0007423746712159618
+        },
+        {
+          "snapshot_id": "r2-p4-e12-t25",
+          "gate_action": 3,
+          "gate_risk": 4.4692799509249426e-05
+        }
+      ]
+    },
+    {
+      "repeat": 3,
+      "pool": 0,
+      "candidate_count": 30,
+      "custom_candidate_count": 21,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r3-p0-e10-t25",
+        "r3-p0-e12-t25",
+        "r3-p0-e14-t25"
+      ],
+      "B_custom_random": [
+        "r3-p0-e0-t10",
+        "r3-p0-e24-t40",
+        "r3-p0-e25-t40"
+      ],
+      "C_custom_risk_ranked": [
+        "r3-p0-e20-t40",
+        "r3-p0-e27-t40",
+        "r3-p0-e28-t40"
+      ],
+      "A_permutation": [
+        "r3-p0-e10-t25",
+        "r3-p0-e12-t25",
+        "r3-p0-e14-t25",
+        "r3-p0-e18-t25",
+        "r3-p0-e9-t10",
+        "r3-p0-e5-t10",
+        "r3-p0-e24-t40",
+        "r3-p0-e11-t25",
+        "r3-p0-e1-t10",
+        "r3-p0-e20-t40",
+        "r3-p0-e22-t40",
+        "r3-p0-e23-t40",
+        "r3-p0-e17-t25",
+        "r3-p0-e6-t10",
+        "r3-p0-e16-t25",
+        "r3-p0-e8-t10",
+        "r3-p0-e28-t40",
+        "r3-p0-e29-t40",
+        "r3-p0-e3-t10",
+        "r3-p0-e2-t10",
+        "r3-p0-e0-t10",
+        "r3-p0-e13-t25",
+        "r3-p0-e19-t25",
+        "r3-p0-e7-t10",
+        "r3-p0-e26-t40",
+        "r3-p0-e15-t25",
+        "r3-p0-e25-t40",
+        "r3-p0-e21-t40",
+        "r3-p0-e4-t10",
+        "r3-p0-e27-t40"
+      ],
+      "B_permutation": [
+        "r3-p0-e0-t10",
+        "r3-p0-e24-t40",
+        "r3-p0-e25-t40",
+        "r3-p0-e21-t40",
+        "r3-p0-e10-t25",
+        "r3-p0-e22-t40",
+        "r3-p0-e15-t25",
+        "r3-p0-e27-t40",
+        "r3-p0-e20-t40",
+        "r3-p0-e29-t40",
+        "r3-p0-e16-t25",
+        "r3-p0-e17-t25",
+        "r3-p0-e7-t10",
+        "r3-p0-e28-t40",
+        "r3-p0-e12-t25",
+        "r3-p0-e11-t25",
+        "r3-p0-e13-t25",
+        "r3-p0-e19-t25",
+        "r3-p0-e23-t40",
+        "r3-p0-e14-t25",
+        "r3-p0-e18-t25"
+      ],
+      "A_seed": 2687466224,
+      "B_seed": 4176766990,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r3-p0-e20-t40",
+          "gate_action": 2,
+          "gate_risk": 0.29637557363697004
+        },
+        {
+          "snapshot_id": "r3-p0-e27-t40",
+          "gate_action": 3,
+          "gate_risk": 0.12567885869622175
+        },
+        {
+          "snapshot_id": "r3-p0-e28-t40",
+          "gate_action": 2,
+          "gate_risk": 0.12261990845374274
+        },
+        {
+          "snapshot_id": "r3-p0-e16-t25",
+          "gate_action": 3,
+          "gate_risk": 0.10561481906339698
+        },
+        {
+          "snapshot_id": "r3-p0-e12-t25",
+          "gate_action": 3,
+          "gate_risk": 0.07061060844756406
+        },
+        {
+          "snapshot_id": "r3-p0-e14-t25",
+          "gate_action": 2,
+          "gate_risk": 0.057503316830822306
+        },
+        {
+          "snapshot_id": "r3-p0-e18-t25",
+          "gate_action": 2,
+          "gate_risk": 0.04365285840887129
+        },
+        {
+          "snapshot_id": "r3-p0-e13-t25",
+          "gate_action": 3,
+          "gate_risk": 0.02843151329527338
+        },
+        {
+          "snapshot_id": "r3-p0-e17-t25",
+          "gate_action": 3,
+          "gate_risk": 0.02817532765027042
+        },
+        {
+          "snapshot_id": "r3-p0-e19-t25",
+          "gate_action": 3,
+          "gate_risk": 0.024669643261198138
+        },
+        {
+          "snapshot_id": "r3-p0-e0-t10",
+          "gate_action": 3,
+          "gate_risk": 0.01696916189053277
+        },
+        {
+          "snapshot_id": "r3-p0-e11-t25",
+          "gate_action": 2,
+          "gate_risk": 0.015902014153464754
+        },
+        {
+          "snapshot_id": "r3-p0-e7-t10",
+          "gate_action": 2,
+          "gate_risk": 0.01309762413112313
+        },
+        {
+          "snapshot_id": "r3-p0-e22-t40",
+          "gate_action": 2,
+          "gate_risk": 0.007724232626621645
+        },
+        {
+          "snapshot_id": "r3-p0-e23-t40",
+          "gate_action": 3,
+          "gate_risk": 0.004881159618207231
+        },
+        {
+          "snapshot_id": "r3-p0-e25-t40",
+          "gate_action": 2,
+          "gate_risk": 0.00443495014544739
+        },
+        {
+          "snapshot_id": "r3-p0-e29-t40",
+          "gate_action": 3,
+          "gate_risk": 0.004306629947400387
+        },
+        {
+          "snapshot_id": "r3-p0-e24-t40",
+          "gate_action": 2,
+          "gate_risk": 0.003088758357311905
+        },
+        {
+          "snapshot_id": "r3-p0-e21-t40",
+          "gate_action": 3,
+          "gate_risk": 0.001886443823575168
+        },
+        {
+          "snapshot_id": "r3-p0-e15-t25",
+          "gate_action": 3,
+          "gate_risk": 0.001858028664693534
+        },
+        {
+          "snapshot_id": "r3-p0-e10-t25",
+          "gate_action": 3,
+          "gate_risk": 0.00034272395973578007
+        }
+      ]
+    },
+    {
+      "repeat": 3,
+      "pool": 1,
+      "candidate_count": 30,
+      "custom_candidate_count": 24,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r3-p1-e11-t25",
+        "r3-p1-e22-t40",
+        "r3-p1-e13-t25"
+      ],
+      "B_custom_random": [
+        "r3-p1-e5-t10",
+        "r3-p1-e0-t10",
+        "r3-p1-e10-t25"
+      ],
+      "C_custom_risk_ranked": [
+        "r3-p1-e25-t40",
+        "r3-p1-e27-t40",
+        "r3-p1-e21-t40"
+      ],
+      "A_permutation": [
+        "r3-p1-e11-t25",
+        "r3-p1-e22-t40",
+        "r3-p1-e13-t25",
+        "r3-p1-e10-t25",
+        "r3-p1-e16-t25",
+        "r3-p1-e2-t10",
+        "r3-p1-e3-t10",
+        "r3-p1-e25-t40",
+        "r3-p1-e1-t10",
+        "r3-p1-e24-t40",
+        "r3-p1-e0-t10",
+        "r3-p1-e26-t40",
+        "r3-p1-e19-t25",
+        "r3-p1-e12-t25",
+        "r3-p1-e29-t40",
+        "r3-p1-e17-t25",
+        "r3-p1-e18-t25",
+        "r3-p1-e7-t10",
+        "r3-p1-e14-t25",
+        "r3-p1-e28-t40",
+        "r3-p1-e27-t40",
+        "r3-p1-e8-t10",
+        "r3-p1-e5-t10",
+        "r3-p1-e21-t40",
+        "r3-p1-e20-t40",
+        "r3-p1-e6-t10",
+        "r3-p1-e23-t40",
+        "r3-p1-e15-t25",
+        "r3-p1-e9-t10",
+        "r3-p1-e4-t10"
+      ],
+      "B_permutation": [
+        "r3-p1-e5-t10",
+        "r3-p1-e0-t10",
+        "r3-p1-e10-t25",
+        "r3-p1-e14-t25",
+        "r3-p1-e17-t25",
+        "r3-p1-e3-t10",
+        "r3-p1-e15-t25",
+        "r3-p1-e24-t40",
+        "r3-p1-e25-t40",
+        "r3-p1-e9-t10",
+        "r3-p1-e21-t40",
+        "r3-p1-e8-t10",
+        "r3-p1-e6-t10",
+        "r3-p1-e23-t40",
+        "r3-p1-e19-t25",
+        "r3-p1-e26-t40",
+        "r3-p1-e27-t40",
+        "r3-p1-e1-t10",
+        "r3-p1-e7-t10",
+        "r3-p1-e4-t10",
+        "r3-p1-e18-t25",
+        "r3-p1-e16-t25",
+        "r3-p1-e20-t40",
+        "r3-p1-e28-t40"
+      ],
+      "A_seed": 3195539564,
+      "B_seed": 3440579471,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r3-p1-e25-t40",
+          "gate_action": 3,
+          "gate_risk": 0.3260796526338924
+        },
+        {
+          "snapshot_id": "r3-p1-e27-t40",
+          "gate_action": 3,
+          "gate_risk": 0.24652165715920815
+        },
+        {
+          "snapshot_id": "r3-p1-e21-t40",
+          "gate_action": 2,
+          "gate_risk": 0.16653440140832992
+        },
+        {
+          "snapshot_id": "r3-p1-e23-t40",
+          "gate_action": 3,
+          "gate_risk": 0.11134623433118895
+        },
+        {
+          "snapshot_id": "r3-p1-e24-t40",
+          "gate_action": 2,
+          "gate_risk": 0.09808962428854212
+        },
+        {
+          "snapshot_id": "r3-p1-e3-t10",
+          "gate_action": 3,
+          "gate_risk": 0.07544704084245246
+        },
+        {
+          "snapshot_id": "r3-p1-e17-t25",
+          "gate_action": 2,
+          "gate_risk": 0.056819920112903044
+        },
+        {
+          "snapshot_id": "r3-p1-e6-t10",
+          "gate_action": 3,
+          "gate_risk": 0.03827346684678368
+        },
+        {
+          "snapshot_id": "r3-p1-e9-t10",
+          "gate_action": 3,
+          "gate_risk": 0.03676295101765836
+        },
+        {
+          "snapshot_id": "r3-p1-e20-t40",
+          "gate_action": 2,
+          "gate_risk": 0.030751439877340282
+        },
+        {
+          "snapshot_id": "r3-p1-e10-t25",
+          "gate_action": 3,
+          "gate_risk": 0.02834320373263921
+        },
+        {
+          "snapshot_id": "r3-p1-e26-t40",
+          "gate_action": 3,
+          "gate_risk": 0.026132104263099865
+        },
+        {
+          "snapshot_id": "r3-p1-e1-t10",
+          "gate_action": 3,
+          "gate_risk": 0.026022188362339382
+        },
+        {
+          "snapshot_id": "r3-p1-e4-t10",
+          "gate_action": 3,
+          "gate_risk": 0.022197431123706535
+        },
+        {
+          "snapshot_id": "r3-p1-e15-t25",
+          "gate_action": 2,
+          "gate_risk": 0.022024111547463785
+        },
+        {
+          "snapshot_id": "r3-p1-e0-t10",
+          "gate_action": 2,
+          "gate_risk": 0.020454839767427412
+        },
+        {
+          "snapshot_id": "r3-p1-e18-t25",
+          "gate_action": 2,
+          "gate_risk": 0.01858630229827142
+        },
+        {
+          "snapshot_id": "r3-p1-e28-t40",
+          "gate_action": 3,
+          "gate_risk": 0.01568237144358897
+        },
+        {
+          "snapshot_id": "r3-p1-e7-t10",
+          "gate_action": 3,
+          "gate_risk": 0.014306891776543429
+        },
+        {
+          "snapshot_id": "r3-p1-e5-t10",
+          "gate_action": 3,
+          "gate_risk": 0.009382852456863433
+        },
+        {
+          "snapshot_id": "r3-p1-e14-t25",
+          "gate_action": 2,
+          "gate_risk": 0.009322813479258566
+        },
+        {
+          "snapshot_id": "r3-p1-e19-t25",
+          "gate_action": 2,
+          "gate_risk": 0.008304871457333985
+        },
+        {
+          "snapshot_id": "r3-p1-e16-t25",
+          "gate_action": 2,
+          "gate_risk": 0.0056705394034303955
+        },
+        {
+          "snapshot_id": "r3-p1-e8-t10",
+          "gate_action": 3,
+          "gate_risk": 0.004126161123445327
+        }
+      ]
+    },
+    {
+      "repeat": 3,
+      "pool": 2,
+      "candidate_count": 27,
+      "custom_candidate_count": 19,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r3-p2-e1-t10",
+        "r3-p2-e21-t40",
+        "r3-p2-e13-t25"
+      ],
+      "B_custom_random": [
+        "r3-p2-e12-t25",
+        "r3-p2-e22-t40",
+        "r3-p2-e26-t40"
+      ],
+      "C_custom_risk_ranked": [
+        "r3-p2-e25-t40",
+        "r3-p2-e28-t40",
+        "r3-p2-e0-t10"
+      ],
+      "A_permutation": [
+        "r3-p2-e1-t10",
+        "r3-p2-e21-t40",
+        "r3-p2-e13-t25",
+        "r3-p2-e19-t25",
+        "r3-p2-e12-t25",
+        "r3-p2-e28-t40",
+        "r3-p2-e16-t25",
+        "r3-p2-e17-t25",
+        "r3-p2-e6-t10",
+        "r3-p2-e3-t10",
+        "r3-p2-e26-t40",
+        "r3-p2-e25-t40",
+        "r3-p2-e24-t40",
+        "r3-p2-e9-t10",
+        "r3-p2-e14-t25",
+        "r3-p2-e15-t25",
+        "r3-p2-e7-t10",
+        "r3-p2-e0-t10",
+        "r3-p2-e27-t40",
+        "r3-p2-e11-t25",
+        "r3-p2-e22-t40",
+        "r3-p2-e29-t40",
+        "r3-p2-e5-t10",
+        "r3-p2-e23-t40",
+        "r3-p2-e4-t10",
+        "r3-p2-e8-t10",
+        "r3-p2-e2-t10"
+      ],
+      "B_permutation": [
+        "r3-p2-e12-t25",
+        "r3-p2-e22-t40",
+        "r3-p2-e26-t40",
+        "r3-p2-e15-t25",
+        "r3-p2-e28-t40",
+        "r3-p2-e27-t40",
+        "r3-p2-e14-t25",
+        "r3-p2-e29-t40",
+        "r3-p2-e8-t10",
+        "r3-p2-e9-t10",
+        "r3-p2-e13-t25",
+        "r3-p2-e17-t25",
+        "r3-p2-e24-t40",
+        "r3-p2-e0-t10",
+        "r3-p2-e21-t40",
+        "r3-p2-e23-t40",
+        "r3-p2-e16-t25",
+        "r3-p2-e25-t40",
+        "r3-p2-e2-t10"
+      ],
+      "A_seed": 4273064377,
+      "B_seed": 3471291966,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r3-p2-e25-t40",
+          "gate_action": 3,
+          "gate_risk": 0.19758011879420245
+        },
+        {
+          "snapshot_id": "r3-p2-e28-t40",
+          "gate_action": 2,
+          "gate_risk": 0.1458225033874618
+        },
+        {
+          "snapshot_id": "r3-p2-e0-t10",
+          "gate_action": 3,
+          "gate_risk": 0.1175755657631602
+        },
+        {
+          "snapshot_id": "r3-p2-e21-t40",
+          "gate_action": 3,
+          "gate_risk": 0.11654816378679167
+        },
+        {
+          "snapshot_id": "r3-p2-e9-t10",
+          "gate_action": 3,
+          "gate_risk": 0.06601907609332125
+        },
+        {
+          "snapshot_id": "r3-p2-e26-t40",
+          "gate_action": 2,
+          "gate_risk": 0.0642384745344487
+        },
+        {
+          "snapshot_id": "r3-p2-e2-t10",
+          "gate_action": 3,
+          "gate_risk": 0.054842703063929465
+        },
+        {
+          "snapshot_id": "r3-p2-e15-t25",
+          "gate_action": 3,
+          "gate_risk": 0.04340268864687036
+        },
+        {
+          "snapshot_id": "r3-p2-e17-t25",
+          "gate_action": 3,
+          "gate_risk": 0.026076520047930152
+        },
+        {
+          "snapshot_id": "r3-p2-e27-t40",
+          "gate_action": 3,
+          "gate_risk": 0.024682494710041247
+        },
+        {
+          "snapshot_id": "r3-p2-e8-t10",
+          "gate_action": 3,
+          "gate_risk": 0.016093715928679142
+        },
+        {
+          "snapshot_id": "r3-p2-e13-t25",
+          "gate_action": 2,
+          "gate_risk": 0.01563443414074758
+        },
+        {
+          "snapshot_id": "r3-p2-e23-t40",
+          "gate_action": 3,
+          "gate_risk": 0.010770900594827881
+        },
+        {
+          "snapshot_id": "r3-p2-e16-t25",
+          "gate_action": 3,
+          "gate_risk": 0.009310844105997362
+        },
+        {
+          "snapshot_id": "r3-p2-e24-t40",
+          "gate_action": 2,
+          "gate_risk": 0.006898830360698678
+        },
+        {
+          "snapshot_id": "r3-p2-e14-t25",
+          "gate_action": 3,
+          "gate_risk": 0.005780101814711891
+        },
+        {
+          "snapshot_id": "r3-p2-e29-t40",
+          "gate_action": 2,
+          "gate_risk": 0.004586882554723944
+        },
+        {
+          "snapshot_id": "r3-p2-e22-t40",
+          "gate_action": 2,
+          "gate_risk": 0.003272675736960707
+        },
+        {
+          "snapshot_id": "r3-p2-e12-t25",
+          "gate_action": 2,
+          "gate_risk": 0.0015114909584191575
+        }
+      ]
+    },
+    {
+      "repeat": 3,
+      "pool": 3,
+      "candidate_count": 30,
+      "custom_candidate_count": 21,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r3-p3-e20-t40",
+        "r3-p3-e7-t10",
+        "r3-p3-e11-t25"
+      ],
+      "B_custom_random": [
+        "r3-p3-e22-t40",
+        "r3-p3-e15-t25",
+        "r3-p3-e10-t25"
+      ],
+      "C_custom_risk_ranked": [
+        "r3-p3-e7-t10",
+        "r3-p3-e10-t25",
+        "r3-p3-e22-t40"
+      ],
+      "A_permutation": [
+        "r3-p3-e20-t40",
+        "r3-p3-e7-t10",
+        "r3-p3-e11-t25",
+        "r3-p3-e13-t25",
+        "r3-p3-e28-t40",
+        "r3-p3-e18-t25",
+        "r3-p3-e4-t10",
+        "r3-p3-e6-t10",
+        "r3-p3-e21-t40",
+        "r3-p3-e25-t40",
+        "r3-p3-e23-t40",
+        "r3-p3-e17-t25",
+        "r3-p3-e8-t10",
+        "r3-p3-e9-t10",
+        "r3-p3-e16-t25",
+        "r3-p3-e10-t25",
+        "r3-p3-e14-t25",
+        "r3-p3-e12-t25",
+        "r3-p3-e27-t40",
+        "r3-p3-e24-t40",
+        "r3-p3-e3-t10",
+        "r3-p3-e0-t10",
+        "r3-p3-e29-t40",
+        "r3-p3-e26-t40",
+        "r3-p3-e1-t10",
+        "r3-p3-e5-t10",
+        "r3-p3-e22-t40",
+        "r3-p3-e2-t10",
+        "r3-p3-e19-t25",
+        "r3-p3-e15-t25"
+      ],
+      "B_permutation": [
+        "r3-p3-e22-t40",
+        "r3-p3-e15-t25",
+        "r3-p3-e10-t25",
+        "r3-p3-e21-t40",
+        "r3-p3-e9-t10",
+        "r3-p3-e17-t25",
+        "r3-p3-e12-t25",
+        "r3-p3-e2-t10",
+        "r3-p3-e14-t25",
+        "r3-p3-e29-t40",
+        "r3-p3-e5-t10",
+        "r3-p3-e28-t40",
+        "r3-p3-e4-t10",
+        "r3-p3-e24-t40",
+        "r3-p3-e20-t40",
+        "r3-p3-e23-t40",
+        "r3-p3-e16-t25",
+        "r3-p3-e7-t10",
+        "r3-p3-e6-t10",
+        "r3-p3-e13-t25",
+        "r3-p3-e25-t40"
+      ],
+      "A_seed": 2106579531,
+      "B_seed": 2495397029,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r3-p3-e7-t10",
+          "gate_action": 3,
+          "gate_risk": 0.11450368372818753
+        },
+        {
+          "snapshot_id": "r3-p3-e10-t25",
+          "gate_action": 2,
+          "gate_risk": 0.10035293841672065
+        },
+        {
+          "snapshot_id": "r3-p3-e22-t40",
+          "gate_action": 2,
+          "gate_risk": 0.09962885338482705
+        },
+        {
+          "snapshot_id": "r3-p3-e15-t25",
+          "gate_action": 3,
+          "gate_risk": 0.0856220899101725
+        },
+        {
+          "snapshot_id": "r3-p3-e20-t40",
+          "gate_action": 2,
+          "gate_risk": 0.06631701863748425
+        },
+        {
+          "snapshot_id": "r3-p3-e24-t40",
+          "gate_action": 2,
+          "gate_risk": 0.05513535795764186
+        },
+        {
+          "snapshot_id": "r3-p3-e29-t40",
+          "gate_action": 3,
+          "gate_risk": 0.05426118664907009
+        },
+        {
+          "snapshot_id": "r3-p3-e16-t25",
+          "gate_action": 2,
+          "gate_risk": 0.051986350373144856
+        },
+        {
+          "snapshot_id": "r3-p3-e25-t40",
+          "gate_action": 2,
+          "gate_risk": 0.050393158520554225
+        },
+        {
+          "snapshot_id": "r3-p3-e23-t40",
+          "gate_action": 3,
+          "gate_risk": 0.045084011903941956
+        },
+        {
+          "snapshot_id": "r3-p3-e2-t10",
+          "gate_action": 3,
+          "gate_risk": 0.037568188618236076
+        },
+        {
+          "snapshot_id": "r3-p3-e13-t25",
+          "gate_action": 3,
+          "gate_risk": 0.019739653352843334
+        },
+        {
+          "snapshot_id": "r3-p3-e6-t10",
+          "gate_action": 3,
+          "gate_risk": 0.009727756277443489
+        },
+        {
+          "snapshot_id": "r3-p3-e14-t25",
+          "gate_action": 3,
+          "gate_risk": 0.009692919795687871
+        },
+        {
+          "snapshot_id": "r3-p3-e4-t10",
+          "gate_action": 2,
+          "gate_risk": 0.004372953144966494
+        },
+        {
+          "snapshot_id": "r3-p3-e28-t40",
+          "gate_action": 3,
+          "gate_risk": 0.004303028928179242
+        },
+        {
+          "snapshot_id": "r3-p3-e12-t25",
+          "gate_action": 2,
+          "gate_risk": 0.002834709028128016
+        },
+        {
+          "snapshot_id": "r3-p3-e17-t25",
+          "gate_action": 2,
+          "gate_risk": 0.0025476841555608547
+        },
+        {
+          "snapshot_id": "r3-p3-e9-t10",
+          "gate_action": 3,
+          "gate_risk": 0.0013111900576264768
+        },
+        {
+          "snapshot_id": "r3-p3-e21-t40",
+          "gate_action": 2,
+          "gate_risk": 0.0008372149098275305
+        },
+        {
+          "snapshot_id": "r3-p3-e5-t10",
+          "gate_action": 3,
+          "gate_risk": 0.0006733794079933908
+        }
+      ]
+    },
+    {
+      "repeat": 3,
+      "pool": 4,
+      "candidate_count": 29,
+      "custom_candidate_count": 22,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r3-p4-e22-t40",
+        "r3-p4-e7-t10",
+        "r3-p4-e2-t10"
+      ],
+      "B_custom_random": [
+        "r3-p4-e12-t25",
+        "r3-p4-e24-t40",
+        "r3-p4-e27-t40"
+      ],
+      "C_custom_risk_ranked": [
+        "r3-p4-e22-t40",
+        "r3-p4-e28-t40",
+        "r3-p4-e19-t25"
+      ],
+      "A_permutation": [
+        "r3-p4-e22-t40",
+        "r3-p4-e7-t10",
+        "r3-p4-e2-t10",
+        "r3-p4-e1-t10",
+        "r3-p4-e27-t40",
+        "r3-p4-e23-t40",
+        "r3-p4-e29-t40",
+        "r3-p4-e11-t25",
+        "r3-p4-e5-t10",
+        "r3-p4-e4-t10",
+        "r3-p4-e9-t10",
+        "r3-p4-e19-t25",
+        "r3-p4-e15-t25",
+        "r3-p4-e20-t40",
+        "r3-p4-e26-t40",
+        "r3-p4-e28-t40",
+        "r3-p4-e21-t40",
+        "r3-p4-e16-t25",
+        "r3-p4-e12-t25",
+        "r3-p4-e3-t10",
+        "r3-p4-e13-t25",
+        "r3-p4-e10-t25",
+        "r3-p4-e0-t10",
+        "r3-p4-e6-t10",
+        "r3-p4-e18-t25",
+        "r3-p4-e14-t25",
+        "r3-p4-e25-t40",
+        "r3-p4-e8-t10",
+        "r3-p4-e24-t40"
+      ],
+      "B_permutation": [
+        "r3-p4-e12-t25",
+        "r3-p4-e24-t40",
+        "r3-p4-e27-t40",
+        "r3-p4-e6-t10",
+        "r3-p4-e19-t25",
+        "r3-p4-e15-t25",
+        "r3-p4-e29-t40",
+        "r3-p4-e1-t10",
+        "r3-p4-e7-t10",
+        "r3-p4-e23-t40",
+        "r3-p4-e11-t25",
+        "r3-p4-e18-t25",
+        "r3-p4-e22-t40",
+        "r3-p4-e26-t40",
+        "r3-p4-e0-t10",
+        "r3-p4-e3-t10",
+        "r3-p4-e16-t25",
+        "r3-p4-e25-t40",
+        "r3-p4-e10-t25",
+        "r3-p4-e14-t25",
+        "r3-p4-e28-t40",
+        "r3-p4-e21-t40"
+      ],
+      "A_seed": 2228190220,
+      "B_seed": 1514402484,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r3-p4-e22-t40",
+          "gate_action": 2,
+          "gate_risk": 0.33630646692777133
+        },
+        {
+          "snapshot_id": "r3-p4-e28-t40",
+          "gate_action": 2,
+          "gate_risk": 0.2256478221040431
+        },
+        {
+          "snapshot_id": "r3-p4-e19-t25",
+          "gate_action": 3,
+          "gate_risk": 0.12829726634752392
+        },
+        {
+          "snapshot_id": "r3-p4-e1-t10",
+          "gate_action": 3,
+          "gate_risk": 0.09702666068538957
+        },
+        {
+          "snapshot_id": "r3-p4-e21-t40",
+          "gate_action": 3,
+          "gate_risk": 0.09523786511602861
+        },
+        {
+          "snapshot_id": "r3-p4-e18-t25",
+          "gate_action": 3,
+          "gate_risk": 0.08596309754003817
+        },
+        {
+          "snapshot_id": "r3-p4-e11-t25",
+          "gate_action": 2,
+          "gate_risk": 0.06620839557933204
+        },
+        {
+          "snapshot_id": "r3-p4-e7-t10",
+          "gate_action": 2,
+          "gate_risk": 0.06495341561515247
+        },
+        {
+          "snapshot_id": "r3-p4-e10-t25",
+          "gate_action": 3,
+          "gate_risk": 0.0646539180941198
+        },
+        {
+          "snapshot_id": "r3-p4-e3-t10",
+          "gate_action": 3,
+          "gate_risk": 0.02946284871515903
+        },
+        {
+          "snapshot_id": "r3-p4-e29-t40",
+          "gate_action": 2,
+          "gate_risk": 0.024273530284331823
+        },
+        {
+          "snapshot_id": "r3-p4-e15-t25",
+          "gate_action": 3,
+          "gate_risk": 0.02275404630739286
+        },
+        {
+          "snapshot_id": "r3-p4-e0-t10",
+          "gate_action": 3,
+          "gate_risk": 0.021731215172741236
+        },
+        {
+          "snapshot_id": "r3-p4-e12-t25",
+          "gate_action": 2,
+          "gate_risk": 0.018073400910385982
+        },
+        {
+          "snapshot_id": "r3-p4-e24-t40",
+          "gate_action": 2,
+          "gate_risk": 0.011403523611433358
+        },
+        {
+          "snapshot_id": "r3-p4-e6-t10",
+          "gate_action": 3,
+          "gate_risk": 0.007435475779629552
+        },
+        {
+          "snapshot_id": "r3-p4-e25-t40",
+          "gate_action": 3,
+          "gate_risk": 0.0062817726855376455
+        },
+        {
+          "snapshot_id": "r3-p4-e23-t40",
+          "gate_action": 3,
+          "gate_risk": 0.004823545262824247
+        },
+        {
+          "snapshot_id": "r3-p4-e16-t25",
+          "gate_action": 3,
+          "gate_risk": 0.0043588100757320225
+        },
+        {
+          "snapshot_id": "r3-p4-e26-t40",
+          "gate_action": 2,
+          "gate_risk": 0.0036500206218631087
+        },
+        {
+          "snapshot_id": "r3-p4-e14-t25",
+          "gate_action": 2,
+          "gate_risk": 0.002210757424248682
+        },
+        {
+          "snapshot_id": "r3-p4-e27-t40",
+          "gate_action": 3,
+          "gate_risk": 0.0016161439144964929
+        }
+      ]
+    },
+    {
+      "repeat": 4,
+      "pool": 0,
+      "candidate_count": 29,
+      "custom_candidate_count": 9,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r4-p0-e16-t25",
+        "r4-p0-e27-t40",
+        "r4-p0-e23-t40"
+      ],
+      "B_custom_random": [
+        "r4-p0-e12-t25",
+        "r4-p0-e27-t40",
+        "r4-p0-e21-t40"
+      ],
+      "C_custom_risk_ranked": [
+        "r4-p0-e15-t25",
+        "r4-p0-e27-t40",
+        "r4-p0-e7-t10"
+      ],
+      "A_permutation": [
+        "r4-p0-e16-t25",
+        "r4-p0-e27-t40",
+        "r4-p0-e23-t40",
+        "r4-p0-e18-t25",
+        "r4-p0-e21-t40",
+        "r4-p0-e14-t25",
+        "r4-p0-e10-t25",
+        "r4-p0-e6-t10",
+        "r4-p0-e26-t40",
+        "r4-p0-e29-t40",
+        "r4-p0-e25-t40",
+        "r4-p0-e4-t10",
+        "r4-p0-e9-t10",
+        "r4-p0-e3-t10",
+        "r4-p0-e11-t25",
+        "r4-p0-e15-t25",
+        "r4-p0-e24-t40",
+        "r4-p0-e19-t25",
+        "r4-p0-e8-t10",
+        "r4-p0-e2-t10",
+        "r4-p0-e28-t40",
+        "r4-p0-e22-t40",
+        "r4-p0-e12-t25",
+        "r4-p0-e5-t10",
+        "r4-p0-e1-t10",
+        "r4-p0-e7-t10",
+        "r4-p0-e0-t10",
+        "r4-p0-e17-t25",
+        "r4-p0-e20-t40"
+      ],
+      "B_permutation": [
+        "r4-p0-e12-t25",
+        "r4-p0-e27-t40",
+        "r4-p0-e21-t40",
+        "r4-p0-e15-t25",
+        "r4-p0-e23-t40",
+        "r4-p0-e17-t25",
+        "r4-p0-e18-t25",
+        "r4-p0-e26-t40",
+        "r4-p0-e7-t10"
+      ],
+      "A_seed": 696269307,
+      "B_seed": 2907265591,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r4-p0-e15-t25",
+          "gate_action": 2,
+          "gate_risk": 0.09937143303608542
+        },
+        {
+          "snapshot_id": "r4-p0-e27-t40",
+          "gate_action": 2,
+          "gate_risk": 0.05384956268928735
+        },
+        {
+          "snapshot_id": "r4-p0-e7-t10",
+          "gate_action": 2,
+          "gate_risk": 0.021302180892535195
+        },
+        {
+          "snapshot_id": "r4-p0-e18-t25",
+          "gate_action": 3,
+          "gate_risk": 0.02052170878550652
+        },
+        {
+          "snapshot_id": "r4-p0-e12-t25",
+          "gate_action": 2,
+          "gate_risk": 0.020296498372559563
+        },
+        {
+          "snapshot_id": "r4-p0-e23-t40",
+          "gate_action": 2,
+          "gate_risk": 0.013557427908371982
+        },
+        {
+          "snapshot_id": "r4-p0-e26-t40",
+          "gate_action": 2,
+          "gate_risk": 0.0064727615002026975
+        },
+        {
+          "snapshot_id": "r4-p0-e17-t25",
+          "gate_action": 2,
+          "gate_risk": 0.004182974860162672
+        },
+        {
+          "snapshot_id": "r4-p0-e21-t40",
+          "gate_action": 3,
+          "gate_risk": 6.751146791528218e-05
+        }
+      ]
+    },
+    {
+      "repeat": 4,
+      "pool": 1,
+      "candidate_count": 28,
+      "custom_candidate_count": 12,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r4-p1-e17-t25",
+        "r4-p1-e0-t10",
+        "r4-p1-e2-t10"
+      ],
+      "B_custom_random": [
+        "r4-p1-e6-t10",
+        "r4-p1-e1-t10",
+        "r4-p1-e17-t25"
+      ],
+      "C_custom_risk_ranked": [
+        "r4-p1-e8-t10",
+        "r4-p1-e22-t40",
+        "r4-p1-e26-t40"
+      ],
+      "A_permutation": [
+        "r4-p1-e17-t25",
+        "r4-p1-e0-t10",
+        "r4-p1-e2-t10",
+        "r4-p1-e1-t10",
+        "r4-p1-e10-t25",
+        "r4-p1-e11-t25",
+        "r4-p1-e15-t25",
+        "r4-p1-e21-t40",
+        "r4-p1-e5-t10",
+        "r4-p1-e24-t40",
+        "r4-p1-e4-t10",
+        "r4-p1-e20-t40",
+        "r4-p1-e19-t25",
+        "r4-p1-e29-t40",
+        "r4-p1-e7-t10",
+        "r4-p1-e18-t25",
+        "r4-p1-e8-t10",
+        "r4-p1-e26-t40",
+        "r4-p1-e6-t10",
+        "r4-p1-e9-t10",
+        "r4-p1-e22-t40",
+        "r4-p1-e14-t25",
+        "r4-p1-e25-t40",
+        "r4-p1-e3-t10",
+        "r4-p1-e27-t40",
+        "r4-p1-e28-t40",
+        "r4-p1-e13-t25",
+        "r4-p1-e16-t25"
+      ],
+      "B_permutation": [
+        "r4-p1-e6-t10",
+        "r4-p1-e1-t10",
+        "r4-p1-e17-t25",
+        "r4-p1-e14-t25",
+        "r4-p1-e25-t40",
+        "r4-p1-e29-t40",
+        "r4-p1-e27-t40",
+        "r4-p1-e26-t40",
+        "r4-p1-e0-t10",
+        "r4-p1-e22-t40",
+        "r4-p1-e15-t25",
+        "r4-p1-e8-t10"
+      ],
+      "A_seed": 552227601,
+      "B_seed": 2921540261,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r4-p1-e8-t10",
+          "gate_action": 3,
+          "gate_risk": 0.07928671576986057
+        },
+        {
+          "snapshot_id": "r4-p1-e22-t40",
+          "gate_action": 3,
+          "gate_risk": 0.07716921989473147
+        },
+        {
+          "snapshot_id": "r4-p1-e26-t40",
+          "gate_action": 3,
+          "gate_risk": 0.04630677415614359
+        },
+        {
+          "snapshot_id": "r4-p1-e14-t25",
+          "gate_action": 2,
+          "gate_risk": 0.03588359492216171
+        },
+        {
+          "snapshot_id": "r4-p1-e17-t25",
+          "gate_action": 2,
+          "gate_risk": 0.021152674767221047
+        },
+        {
+          "snapshot_id": "r4-p1-e29-t40",
+          "gate_action": 2,
+          "gate_risk": 0.019343537357393886
+        },
+        {
+          "snapshot_id": "r4-p1-e27-t40",
+          "gate_action": 3,
+          "gate_risk": 0.017803985617048212
+        },
+        {
+          "snapshot_id": "r4-p1-e1-t10",
+          "gate_action": 3,
+          "gate_risk": 0.014504955574204725
+        },
+        {
+          "snapshot_id": "r4-p1-e0-t10",
+          "gate_action": 2,
+          "gate_risk": 0.01173180661816737
+        },
+        {
+          "snapshot_id": "r4-p1-e15-t25",
+          "gate_action": 2,
+          "gate_risk": 0.002267513933545999
+        },
+        {
+          "snapshot_id": "r4-p1-e6-t10",
+          "gate_action": 2,
+          "gate_risk": 0.000499050074170075
+        },
+        {
+          "snapshot_id": "r4-p1-e25-t40",
+          "gate_action": 3,
+          "gate_risk": 9.600453375724349e-05
+        }
+      ]
+    },
+    {
+      "repeat": 4,
+      "pool": 2,
+      "candidate_count": 28,
+      "custom_candidate_count": 13,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r4-p2-e26-t40",
+        "r4-p2-e15-t25",
+        "r4-p2-e29-t40"
+      ],
+      "B_custom_random": [
+        "r4-p2-e15-t25",
+        "r4-p2-e13-t25",
+        "r4-p2-e4-t10"
+      ],
+      "C_custom_risk_ranked": [
+        "r4-p2-e28-t40",
+        "r4-p2-e23-t40",
+        "r4-p2-e25-t40"
+      ],
+      "A_permutation": [
+        "r4-p2-e26-t40",
+        "r4-p2-e15-t25",
+        "r4-p2-e29-t40",
+        "r4-p2-e1-t10",
+        "r4-p2-e18-t25",
+        "r4-p2-e7-t10",
+        "r4-p2-e11-t25",
+        "r4-p2-e2-t10",
+        "r4-p2-e12-t25",
+        "r4-p2-e9-t10",
+        "r4-p2-e25-t40",
+        "r4-p2-e22-t40",
+        "r4-p2-e13-t25",
+        "r4-p2-e17-t25",
+        "r4-p2-e16-t25",
+        "r4-p2-e14-t25",
+        "r4-p2-e19-t25",
+        "r4-p2-e10-t25",
+        "r4-p2-e3-t10",
+        "r4-p2-e5-t10",
+        "r4-p2-e21-t40",
+        "r4-p2-e0-t10",
+        "r4-p2-e23-t40",
+        "r4-p2-e6-t10",
+        "r4-p2-e8-t10",
+        "r4-p2-e4-t10",
+        "r4-p2-e28-t40",
+        "r4-p2-e27-t40"
+      ],
+      "B_permutation": [
+        "r4-p2-e15-t25",
+        "r4-p2-e13-t25",
+        "r4-p2-e4-t10",
+        "r4-p2-e17-t25",
+        "r4-p2-e21-t40",
+        "r4-p2-e26-t40",
+        "r4-p2-e25-t40",
+        "r4-p2-e10-t25",
+        "r4-p2-e23-t40",
+        "r4-p2-e18-t25",
+        "r4-p2-e2-t10",
+        "r4-p2-e12-t25",
+        "r4-p2-e28-t40"
+      ],
+      "A_seed": 213775099,
+      "B_seed": 2457521390,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r4-p2-e28-t40",
+          "gate_action": 2,
+          "gate_risk": 0.1303655449093443
+        },
+        {
+          "snapshot_id": "r4-p2-e23-t40",
+          "gate_action": 2,
+          "gate_risk": 0.12322466724764278
+        },
+        {
+          "snapshot_id": "r4-p2-e25-t40",
+          "gate_action": 2,
+          "gate_risk": 0.10869156669006752
+        },
+        {
+          "snapshot_id": "r4-p2-e12-t25",
+          "gate_action": 3,
+          "gate_risk": 0.04220879530318722
+        },
+        {
+          "snapshot_id": "r4-p2-e2-t10",
+          "gate_action": 2,
+          "gate_risk": 0.02872932775566439
+        },
+        {
+          "snapshot_id": "r4-p2-e15-t25",
+          "gate_action": 3,
+          "gate_risk": 0.028704738367513527
+        },
+        {
+          "snapshot_id": "r4-p2-e4-t10",
+          "gate_action": 2,
+          "gate_risk": 0.01695468389730569
+        },
+        {
+          "snapshot_id": "r4-p2-e18-t25",
+          "gate_action": 3,
+          "gate_risk": 0.015417235849048083
+        },
+        {
+          "snapshot_id": "r4-p2-e21-t40",
+          "gate_action": 3,
+          "gate_risk": 0.01447973493599597
+        },
+        {
+          "snapshot_id": "r4-p2-e17-t25",
+          "gate_action": 3,
+          "gate_risk": 0.014139143787425312
+        },
+        {
+          "snapshot_id": "r4-p2-e26-t40",
+          "gate_action": 3,
+          "gate_risk": 0.0069612607992243225
+        },
+        {
+          "snapshot_id": "r4-p2-e10-t25",
+          "gate_action": 2,
+          "gate_risk": 0.001884841604935617
+        },
+        {
+          "snapshot_id": "r4-p2-e13-t25",
+          "gate_action": 3,
+          "gate_risk": 0.00026850337785144784
+        }
+      ]
+    },
+    {
+      "repeat": 4,
+      "pool": 3,
+      "candidate_count": 28,
+      "custom_candidate_count": 11,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r4-p3-e24-t40",
+        "r4-p3-e4-t10",
+        "r4-p3-e27-t40"
+      ],
+      "B_custom_random": [
+        "r4-p3-e10-t25",
+        "r4-p3-e8-t10",
+        "r4-p3-e23-t40"
+      ],
+      "C_custom_risk_ranked": [
+        "r4-p3-e10-t25",
+        "r4-p3-e20-t40",
+        "r4-p3-e17-t25"
+      ],
+      "A_permutation": [
+        "r4-p3-e24-t40",
+        "r4-p3-e4-t10",
+        "r4-p3-e27-t40",
+        "r4-p3-e28-t40",
+        "r4-p3-e23-t40",
+        "r4-p3-e12-t25",
+        "r4-p3-e25-t40",
+        "r4-p3-e19-t25",
+        "r4-p3-e2-t10",
+        "r4-p3-e16-t25",
+        "r4-p3-e29-t40",
+        "r4-p3-e22-t40",
+        "r4-p3-e9-t10",
+        "r4-p3-e14-t25",
+        "r4-p3-e1-t10",
+        "r4-p3-e18-t25",
+        "r4-p3-e26-t40",
+        "r4-p3-e11-t25",
+        "r4-p3-e5-t10",
+        "r4-p3-e0-t10",
+        "r4-p3-e8-t10",
+        "r4-p3-e17-t25",
+        "r4-p3-e6-t10",
+        "r4-p3-e20-t40",
+        "r4-p3-e3-t10",
+        "r4-p3-e10-t25",
+        "r4-p3-e13-t25",
+        "r4-p3-e7-t10"
+      ],
+      "B_permutation": [
+        "r4-p3-e10-t25",
+        "r4-p3-e8-t10",
+        "r4-p3-e23-t40",
+        "r4-p3-e19-t25",
+        "r4-p3-e20-t40",
+        "r4-p3-e13-t25",
+        "r4-p3-e27-t40",
+        "r4-p3-e7-t10",
+        "r4-p3-e18-t25",
+        "r4-p3-e17-t25",
+        "r4-p3-e28-t40"
+      ],
+      "A_seed": 1165291538,
+      "B_seed": 1305676818,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r4-p3-e10-t25",
+          "gate_action": 2,
+          "gate_risk": 0.1866536137356585
+        },
+        {
+          "snapshot_id": "r4-p3-e20-t40",
+          "gate_action": 2,
+          "gate_risk": 0.08597581758095824
+        },
+        {
+          "snapshot_id": "r4-p3-e17-t25",
+          "gate_action": 2,
+          "gate_risk": 0.08336633254534218
+        },
+        {
+          "snapshot_id": "r4-p3-e18-t25",
+          "gate_action": 2,
+          "gate_risk": 0.0772364412381506
+        },
+        {
+          "snapshot_id": "r4-p3-e13-t25",
+          "gate_action": 2,
+          "gate_risk": 0.02727859193332074
+        },
+        {
+          "snapshot_id": "r4-p3-e7-t10",
+          "gate_action": 3,
+          "gate_risk": 0.026279628438915514
+        },
+        {
+          "snapshot_id": "r4-p3-e23-t40",
+          "gate_action": 3,
+          "gate_risk": 0.0134942618964079
+        },
+        {
+          "snapshot_id": "r4-p3-e27-t40",
+          "gate_action": 3,
+          "gate_risk": 0.012482245945257264
+        },
+        {
+          "snapshot_id": "r4-p3-e8-t10",
+          "gate_action": 3,
+          "gate_risk": 0.011379909067487426
+        },
+        {
+          "snapshot_id": "r4-p3-e28-t40",
+          "gate_action": 2,
+          "gate_risk": 0.009759007553383393
+        },
+        {
+          "snapshot_id": "r4-p3-e19-t25",
+          "gate_action": 3,
+          "gate_risk": 0.0042489267683822884
+        }
+      ]
+    },
+    {
+      "repeat": 4,
+      "pool": 4,
+      "candidate_count": 30,
+      "custom_candidate_count": 11,
+      "k": 3,
+      "A_any_snapshot_random": [
+        "r4-p4-e28-t40",
+        "r4-p4-e26-t40",
+        "r4-p4-e14-t25"
+      ],
+      "B_custom_random": [
+        "r4-p4-e12-t25",
+        "r4-p4-e27-t40",
+        "r4-p4-e18-t25"
+      ],
+      "C_custom_risk_ranked": [
+        "r4-p4-e15-t25",
+        "r4-p4-e29-t40",
+        "r4-p4-e19-t25"
+      ],
+      "A_permutation": [
+        "r4-p4-e28-t40",
+        "r4-p4-e26-t40",
+        "r4-p4-e14-t25",
+        "r4-p4-e7-t10",
+        "r4-p4-e10-t25",
+        "r4-p4-e11-t25",
+        "r4-p4-e29-t40",
+        "r4-p4-e9-t10",
+        "r4-p4-e20-t40",
+        "r4-p4-e12-t25",
+        "r4-p4-e3-t10",
+        "r4-p4-e13-t25",
+        "r4-p4-e21-t40",
+        "r4-p4-e23-t40",
+        "r4-p4-e16-t25",
+        "r4-p4-e24-t40",
+        "r4-p4-e2-t10",
+        "r4-p4-e25-t40",
+        "r4-p4-e5-t10",
+        "r4-p4-e15-t25",
+        "r4-p4-e8-t10",
+        "r4-p4-e22-t40",
+        "r4-p4-e18-t25",
+        "r4-p4-e0-t10",
+        "r4-p4-e19-t25",
+        "r4-p4-e4-t10",
+        "r4-p4-e17-t25",
+        "r4-p4-e27-t40",
+        "r4-p4-e6-t10",
+        "r4-p4-e1-t10"
+      ],
+      "B_permutation": [
+        "r4-p4-e12-t25",
+        "r4-p4-e27-t40",
+        "r4-p4-e18-t25",
+        "r4-p4-e15-t25",
+        "r4-p4-e19-t25",
+        "r4-p4-e21-t40",
+        "r4-p4-e14-t25",
+        "r4-p4-e29-t40",
+        "r4-p4-e13-t25",
+        "r4-p4-e16-t25",
+        "r4-p4-e8-t10"
+      ],
+      "A_seed": 2156258623,
+      "B_seed": 3122992342,
+      "ranked_candidates": [
+        {
+          "snapshot_id": "r4-p4-e15-t25",
+          "gate_action": 2,
+          "gate_risk": 0.06785081412692229
+        },
+        {
+          "snapshot_id": "r4-p4-e29-t40",
+          "gate_action": 2,
+          "gate_risk": 0.04552653700240708
+        },
+        {
+          "snapshot_id": "r4-p4-e19-t25",
+          "gate_action": 3,
+          "gate_risk": 0.03542536575171373
+        },
+        {
+          "snapshot_id": "r4-p4-e18-t25",
+          "gate_action": 2,
+          "gate_risk": 0.008074450372798414
+        },
+        {
+          "snapshot_id": "r4-p4-e13-t25",
+          "gate_action": 3,
+          "gate_risk": 0.006058339524582457
+        },
+        {
+          "snapshot_id": "r4-p4-e12-t25",
+          "gate_action": 3,
+          "gate_risk": 0.0029153417847849195
+        },
+        {
+          "snapshot_id": "r4-p4-e21-t40",
+          "gate_action": 2,
+          "gate_risk": 0.0026441890265139906
+        },
+        {
+          "snapshot_id": "r4-p4-e8-t10",
+          "gate_action": 2,
+          "gate_risk": 0.0008376956999992077
+        },
+        {
+          "snapshot_id": "r4-p4-e14-t25",
+          "gate_action": 2,
+          "gate_risk": 0.0004105100116252452
+        },
+        {
+          "snapshot_id": "r4-p4-e16-t25",
+          "gate_action": 3,
+          "gate_risk": 0.0003513657110055801
+        },
+        {
+          "snapshot_id": "r4-p4-e27-t40",
+          "gate_action": 3,
+          "gate_risk": 0.0002137749898107888
+        }
+      ]
+    }
+  ],
+  "selection_rule": "all lists frozen before any extra read or branch reward; A/B independent random permutations; C risk descending, snapshot_id ascending",
+  "groups": [
+    "A_any_snapshot_random",
+    "B_custom_random",
+    "C_custom_risk_ranked"
+  ],
+  "sha256_input_manifest": "7981755783e56175bc4dfad5805cb1284a983b99162fac6925ef23a2524109dd"
+}

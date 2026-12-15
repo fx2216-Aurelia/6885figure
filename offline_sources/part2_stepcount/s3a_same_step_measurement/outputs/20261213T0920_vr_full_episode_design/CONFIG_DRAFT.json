@@ -1,0 +1,113 @@
+{
+  "status": "draft_waiting_confirmation_design_only",
+  "run_id_reservation": "20261213T0920_vr_full_episode_design",
+  "experiment": "S3A complete-episode V versus action-aware heuristic R",
+  "scope": "design only; no implementation, smoke, development evaluation, or formal evaluation authorized yet",
+  "environment": {
+    "name": "StepCountJITAI S3A P_medium_noise",
+    "upstream_commit": "1a31610d701e2db1fa4e0ca5221f355c5b2b409e",
+    "sigma": 0.4,
+    "n_version": 0,
+    "horizon": 51,
+    "actions": {"0": "wait", "1": "generic", "2": "context0_custom", "3": "context1_custom"},
+    "observation_order": ["P", "L", "H", "D", "tau"],
+    "label": "L=1[P>0.5]",
+    "reward_and_termination": "original S3A; unchanged",
+    "true_context_C_policy_visible": false
+  },
+  "models": {
+    "source_run": "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2",
+    "checkpoint_directory": "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints",
+    "count": 5,
+    "frozen": true,
+    "retrain": false,
+    "observation_shape": [5],
+    "action_count": 4,
+    "checkpoint_sha256": [
+      "bee647b5a1ef939876202f8aee0378e4562d41d5b9b39144a27e3ca8c059d467",
+      "2fafdd651ab18a06bcdbb3b09b2e4101a0790a562c68ced3e4d8b5fa42230219",
+      "f55cacddf9e64744ff70716552baf20e2a5858befa7e37195361cfc54a6c2274",
+      "b0a2e403ba26fdf3c0ba828e2bda86570f63793d630ebc0af8dcaf517081b16e",
+      "79f6df3960c620fc73556e56bc9ae6e8bafd1b9af85e07cfc0b0520898679a7f"
+    ]
+  },
+  "common_measurement_rules": {
+    "eligible_from_zero_based_t": 1,
+    "per_step_cap": 1,
+    "per_episode_cap": 5,
+    "measurement_does_not_advance_time_or_directly_cost_reward": true,
+    "actual_extra_read": "y2=C+Normal(0,0.4^2)",
+    "bayesian_update": "existing run_round1_same_step.update_probability; epsilon=1e-6",
+    "post_measurement_action": "same frozen DQN chooses among all four actions from updated [Pprime,Lprime,H,D,tau]",
+    "true_C_use": "environment read generation and offline diagnostics only"
+  },
+  "groups": {
+    "V": {
+      "definition": "existing expected_q_gain/model score(o), 32 hypothetical reads, full observation o=[P,L,H,D,tau]; measure only if score(o)>threshold",
+      "threshold_source": "20261213T0855_nfuv_matched_use_retry2/thresholds_frozen.json; reuse unchanged",
+      "thresholds_by_model": {"0": 0.1475, "1": 0.13, "2": 0.1575, "3": 0.1175, "4": 0.13},
+      "hypothetical_rng_independent_of_actual_and_environment": true
+    },
+    "R": {
+      "definition": "before reading, get deterministic raw-observation DQN action a0; if a0=2 use estimated error probability P; if a0=3 use 1-P; if a0 in {0,1}, do not measure; measure only if estimated error probability>theta_R",
+      "threshold_selection": "one threshold per model using development measurement counts only, matched to that model's V mean count",
+      "error_probability_threshold_comparison": "strict greater-than; equality means no measurement"
+    }
+  },
+  "development": {
+    "episodes_per_model": 100,
+    "R_coarse_threshold_grid": [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0],
+    "fine_search": {
+      "if_adjacent_coarse_use_counts_bracket_or_hit_V_target_and_differ": "search each entire adjacent interval at step 0.01, including endpoints",
+      "if_no_crossing_interval": "around the coarse threshold whose mean measurement count is closest to V target, search clipped center +/-0.05 at step 0.01",
+      "multiple_crossings": "search every qualifying interval"
+    },
+    "threshold_selection": "minimize absolute difference between R and V mean actual measurements on same 100 episodes; ties choose larger theta_R, then lower R use, then ascending numeric threshold",
+    "selection_uses_rewards_or_outcomes": false,
+    "no_candidate_exact_match": "choose the minimum use-gap candidate and record the residual; no model or episode is excluded",
+    "freeze_before_formal": true
+  },
+  "formal_test": {
+    "episodes_per_model": 200,
+    "groups": ["V", "R"],
+    "same_episode_environment_seed": true,
+    "shared_actual_read_noise_at_same_model_episode_t": true,
+    "common_random_numbers_verified_by_trace_not_seed_claim": true,
+    "thresholds_frozen_before_formal": true,
+    "no_formal_tuning_or_exclusions": true,
+    "usage_match_per_model": "abs(mean V measurements - mean R measurements) <= 0.25 per episode"
+  },
+  "metrics": {
+    "primary": "V-R paired mean raw cumulative simulated step reward; average 200 episode differences within checkpoint, then descriptive paired t 95% interval over 5 checkpoint differences (df=4)",
+    "per_group_per_model": [
+      "mean actual measurements per episode",
+      "mean messages per episode",
+      "strict early-exit rate (disengagement and steps<51)",
+      "Q score(o) call count for V",
+      "a0 action distribution at actual measurement decisions",
+      "wrong-custom-to-correct count / actual-measurement denominator and per-100 rate",
+      "wrong-custom-to-wait count / actual-measurement denominator and per-100 rate",
+      "correct-custom-to-wrong count / actual-measurement denominator and per-100 rate"
+    ],
+    "retain_all_checkpoints_and_episodes": true
+  },
+  "seeds": {
+    "manifest": "seed_manifest_proposed.csv",
+    "proposed_count": 154604,
+    "fresh_seed_blocks": {
+      "smoke_environment": {"base": 2700000000, "count": 1},
+      "smoke_actual_read_by_t": {"base": 2700100000, "count": 51},
+      "smoke_V_hypothetical_by_t": {"base": 2700200000, "count": 51},
+      "smoke_pairing_probe": {"base": 2700300000, "count": 1},
+      "development_environment": {"base": 2710000000, "count": 500, "formula": "base + model*100 + episode"},
+      "formal_environment": {"base": 2720000000, "count": 1000, "formula": "base + model*200 + episode"},
+      "development_actual_read_by_t": {"base": 2730000000, "count": 25500, "formula": "base + (model*100 + episode)*51 + t"},
+      "formal_actual_read_by_t": {"base": 2740000000, "count": 51000, "formula": "base + (model*200 + episode)*51 + t"},
+      "development_V_hypothetical_by_t": {"base": 2750000000, "count": 25500, "formula": "base + (model*100 + episode)*51 + t"},
+      "formal_V_hypothetical_by_t": {"base": 2760000000, "count": 51000, "formula": "base + (model*200 + episode)*51 + t"}
+    },
+    "status": "proposed; history overlap audit performed before any future run and must be repeated after confirmation"
+  },
+  "runtime_reference": {"python": "3.9.6", "numpy": "1.26.4", "torch": "2.5.1", "source": "prior run runtime_manifest.json"},
+  "authorization": {"design_only": true, "implementation": false, "smoke": false, "development": false, "formal": false, "wait_for_user_confirmation": true}
+}

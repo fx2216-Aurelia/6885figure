@@ -1,0 +1,69 @@
+{
+  "status": "read_only_source_audit_for_design",
+  "project_instructions": {
+    "AGENTS_md_found": false
+  },
+  "previous_cross_budget_run": "part2_stepcount/s3a_same_step_measurement/outputs/20261213T231613_cross_budget_aomdp_karine_retry1",
+  "reused_components": {
+    "actual_R_gate": {
+      "function": "run_unknown_rho_calibration.measure_gate",
+      "behavior": "t>=1, episode quota remains, gate proposal in {2,3}, strict estimated-risk > per-repeat threshold"
+    },
+    "cross_budget_R_action_roles": {
+      "candidate_gate_model": "B_continuous_P gate DQN per repeat",
+      "post-reading_controller": "Fixed95_train DQN per repeat"
+    },
+    "readout_condition": {
+      "true_rho": 0.4,
+      "assumed_fixed_rho": 0.95,
+      "sigma1": 0.4,
+      "sigma2": 0.4,
+      "eps_clip": 1e-06,
+      "actual_generation": "x2=C+rho_true*(x1-C)+sigma*sqrt(1-rho_true^2)*z",
+      "fixed_update": "conditional Gaussian likelihood ratio for x2|x1,C, assumed rho=.95"
+    },
+    "snapshot_restore": "run_first_action_divergence uses capture_snapshot/drop_restore and exact_restore_check with environment RNG state"
+  },
+  "upstream": {
+    "url": "https://github.com/reml-lab/StepCountJITAI",
+    "commit": "1a31610d701e2db1fa4e0ca5221f355c5b2b409e",
+    "path": "upstream/StepCountJITAI",
+    "sha256": {
+      "StepCountJITAI/envs.py": "9751725e120ed50b848f7b0dcfae436150ac60a58da70c35c3d3f11dd2621d2a",
+      "StepCountJITAI/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "requirements.txt": "c263c99270f54c6a82480038c54b3a2a96d8c6684d036421fa70119d699ec76e",
+      "README.md": "e0c915a0f09372036f603392eaea20cbc2c2afd003f2eee78628f00e3ba8da87",
+      "examples/StepCountJITAI_quickstart.ipynb": "a20dac7dce33c144a162d0312602353133a7c56415dc02b2bf162c636618fe44"
+    }
+  },
+  "source_sha256": {
+    "part2_stepcount/configs/s3a.json": "770a5873c66e2e3575c4853ce5d1190c9638666ae1352b05cd11f733947c4075",
+    "part2_stepcount/upstream/StepCountJITAI/StepCountJITAI/envs.py": "9751725e120ed50b848f7b0dcfae436150ac60a58da70c35c3d3f11dd2621d2a",
+    "part2_stepcount/src/s3_stepcount/adapter.py": "f1e7b5bcda89aba98a7c4e40f6728effe58c67de856e7fc9fb740623e63e0b24",
+    "part2_stepcount/src/s3_stepcount/views.py": "e933568eba3f306d3342c93a8deefba0716b31614c23bf7835837a7c5a5a6fc5",
+    "part2_stepcount/s3a_same_step_measurement/scripts/run_bayes_veto.py": "292239f4456e7f04d6417199cfba4590bd53bbb41caa7335a9e1427f524bedca",
+    "part2_stepcount/s3a_same_step_measurement/scripts/run_unknown_rho_calibration.py": "ce423da27982e99c28e61432f29e9c10bfaf302fc127974a2cfe0b84cd604728",
+    "part2_stepcount/s3a_same_step_measurement/scripts/run_first_action_divergence.py": "392346f8a599879eac83536177648b21e3bf31c6f562d1a3aed1403e7253497a",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261213T231613_cross_budget_aomdp_karine_retry1/experiment.py": "b718e9e736e9c62734db492d8092de6f18a090030a2d69d1846a9a6435255e2d",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261213T231613_cross_budget_aomdp_karine_retry1/CONFIG_FORMAL_FROZEN.json": "122a2da6a254bb90643c5bb9e300c2c134d392c4db54245e52b04795f0d0bb60",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261213T231613_cross_budget_aomdp_karine_retry1/REPORT.md": "4f1b17ae18118380ca50c0dfc9f519352d7356e047c9887e84a67c9f6a6ccd13",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261214T0405_bayes_fixed95_cross_training_retry3/frozen_config.json": "b2dd48b81931f1c1f93980c5773f948219121a9ed20acc7d74bc317415503ca6",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261214T0405_bayes_fixed95_cross_training_retry3/REPORT.md": "246c41bc540fe5d8b9c4919f96ee006d35fe65fc13dca1db9a5d8c4a72b01ba7",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261213T1015_vr_full_episode/R_thresholds_frozen.json": "8e189fbfde5d607cf91a263662488d00fd176a9da9201082ddd889df972bb168"
+  },
+  "fixed95_checkpoint_sha256": {
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261214T0405_bayes_fixed95_cross_training_retry3/checkpoints/Fixed95_train_r0.zip": "0f09c276b13857167f347e47b5c8432431ff4d18f8c509b81edfd40559399f01",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261214T0405_bayes_fixed95_cross_training_retry3/checkpoints/Fixed95_train_r1.zip": "9aa754fb3960258e7aebe1b00ce1bd9b68cc1b78ab73bdb79e5b5a33dbca1eb3",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261214T0405_bayes_fixed95_cross_training_retry3/checkpoints/Fixed95_train_r2.zip": "cdbe66a0a6db1cdde0a8d481a6c5c5b35ce4b9815511a71a1c1d47f296d48e74",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261214T0405_bayes_fixed95_cross_training_retry3/checkpoints/Fixed95_train_r3.zip": "a7924d8da4a78ec697a9af92630e8c55923d555014cb070d2f4d6d2bab916819",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261214T0405_bayes_fixed95_cross_training_retry3/checkpoints/Fixed95_train_r4.zip": "de0b5fb93cbcd0d4ffc1914c1d91eb4b0b9b57b524277a66cd074d869f24d2e8"
+  },
+  "gate_checkpoint_sha256": {
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r0.zip": "bee647b5a1ef939876202f8aee0378e4562d41d5b9b39144a27e3ca8c059d467",
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r1.zip": "2fafdd651ab18a06bcdbb3b09b2e4101a0790a562c68ced3e4d8b5fa42230219",
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r2.zip": "f55cacddf9e64744ff70716552baf20e2a5858befa7e37195361cfc54a6c2274",
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r3.zip": "b0a2e403ba26fdf3c0ba828e2bda86570f63793d630ebc0af8dcaf517081b16e",
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r4.zip": "79f6df3960c620fc73556e56bc9ae6e8bafd1b9af85e07cfc0b0520898679a7f"
+  },
+  "protect_note": "Hashes are a read-only baseline for design. No checkpoint was loaded and no source was changed."
+}

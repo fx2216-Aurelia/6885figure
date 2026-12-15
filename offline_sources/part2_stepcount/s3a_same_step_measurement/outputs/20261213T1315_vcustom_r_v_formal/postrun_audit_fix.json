@@ -1,0 +1,7 @@
+{
+  "purpose": "post-run audit optimization provenance",
+  "formal_run_runner_sha256": "be4a94d5f82ad7932b00a15acce6ed09c0625f30d1282db5d0f6b3c47e40853b",
+  "current_runner_sha256": "de9a291419a57ba464f62b0f0e94e128b67c24c6f02982d334b1523f508b477f",
+  "change": "After formal policy execution and outputs had been written, replaced only the nested O(episodes\u00d7steps) reward reconciliation with a linear keyed aggregation. Formal simulation was not rerun; recovery audit reads saved CSVs only.",
+  "recovery_audit_status": "passed"
+}

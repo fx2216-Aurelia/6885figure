@@ -1,0 +1,97 @@
+{
+  "primary": "R-N paired full-episode raw cumulative simulated reward",
+  "contrasts": {
+    "R-N": {
+      "per_model_return_difference": [
+        134.04493311299163,
+        87.74236420510039,
+        159.07547277901844,
+        62.207364275823146,
+        109.127862136763
+      ],
+      "return_ci95": {
+        "n": 5,
+        "mean": 110.43959930193932,
+        "sd": 37.96674072216315,
+        "ci95_low": 63.297664218092464,
+        "ci95_high": 157.5815343857862,
+        "df": 4
+      },
+      "mean_measurement_difference": 3.006,
+      "mean_message_difference": 32.24,
+      "mean_messages_per_100_decisions_difference": -0.118867860060341
+    }
+  },
+  "groups": {
+    "N": {
+      "episodes": 1000,
+      "mean_return": 2848.9019331974746,
+      "mean_measurements": 0.0,
+      "mean_messages": 31.699,
+      "messages_per_100_decisions": 63.69481785118653,
+      "mean_steps": 49.767,
+      "strict_early_exit_rate": 0.044,
+      "customized_correct": 30078,
+      "customized_total": 31699,
+      "customized_match_rate": 0.9488627401495315,
+      "total_decisions": 49767,
+      "measurement_count_distribution": {
+        "0": 1000,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "correction_counts": {
+        "correction_wrong_custom_to_correct": 0,
+        "correction_wrong_custom_to_wait": 0,
+        "correction_correct_custom_to_wrong": 0
+      },
+      "correction_per_100_actual_measurements": {
+        "correction_wrong_custom_to_correct": null,
+        "correction_wrong_custom_to_wait": null,
+        "correction_correct_custom_to_wrong": null
+      }
+    },
+    "R": {
+      "episodes": 1000,
+      "mean_return": 2959.341532499414,
+      "mean_measurements": 3.006,
+      "mean_messages": 32.24,
+      "messages_per_100_decisions": 63.57594999112619,
+      "mean_steps": 50.711,
+      "strict_early_exit_rate": 0.01,
+      "customized_correct": 31192,
+      "customized_total": 32240,
+      "customized_match_rate": 0.9674937965260546,
+      "total_decisions": 50711,
+      "measurement_count_distribution": {
+        "0": 36,
+        "1": 118,
+        "2": 225,
+        "3": 239,
+        "4": 189,
+        "5": 193
+      },
+      "correction_counts": {
+        "correction_wrong_custom_to_correct": 562,
+        "correction_wrong_custom_to_wait": 138,
+        "correction_correct_custom_to_wrong": 54
+      },
+      "correction_per_100_actual_measurements": {
+        "correction_wrong_custom_to_correct": 18.695941450432468,
+        "correction_wrong_custom_to_wait": 4.590818363273453,
+        "correction_correct_custom_to_wrong": 1.7964071856287425
+      }
+    }
+  },
+  "models": 5,
+  "paired_episode_count": 1000,
+  "episode_rows": 2000,
+  "step_rows": 100478,
+  "training": false,
+  "model_updates": 0,
+  "statistical_unit": "5 frozen checkpoints; average paired episodes within each model",
+  "models_within_0_25_measurement_match": null
+}

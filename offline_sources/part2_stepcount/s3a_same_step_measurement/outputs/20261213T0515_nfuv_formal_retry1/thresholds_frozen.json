@@ -1,0 +1,283 @@
+{
+  "status": "frozen_before_formal_test",
+  "thresholds": {
+    "0:U": {
+      "repeat": 0,
+      "method": "U",
+      "threshold": 0.1,
+      "selection_rule": "closest_use_then_return_ties_within_1e-12",
+      "dev_mean_return": 2861.041501848492,
+      "dev_mean_measurements": 2.675,
+      "dev_mean_messages": 32.575,
+      "target_measurements_per_episode": 3.0,
+      "target_band": [
+        2.75,
+        3.25
+      ],
+      "threshold_grid": [
+        0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5
+      ]
+    },
+    "0:V": {
+      "repeat": 0,
+      "method": "V",
+      "threshold": 0.12,
+      "selection_rule": "target_band_then_return_ties_within_1e-12",
+      "dev_mean_return": 2926.580490572519,
+      "dev_mean_measurements": 3.15,
+      "dev_mean_messages": 33.1,
+      "target_measurements_per_episode": 3.0,
+      "target_band": [
+        2.75,
+        3.25
+      ],
+      "threshold_grid": [
+        0,
+        0.0025,
+        0.005,
+        0.01,
+        0.02,
+        0.04,
+        0.06,
+        0.08,
+        0.12,
+        0.2,
+        0.4,
+        0.6
+      ]
+    },
+    "1:U": {
+      "repeat": 1,
+      "method": "U",
+      "threshold": 0.1,
+      "selection_rule": "target_band_then_return_ties_within_1e-12",
+      "dev_mean_return": 2939.606513459453,
+      "dev_mean_measurements": 2.975,
+      "dev_mean_messages": 31.25,
+      "target_measurements_per_episode": 3.0,
+      "target_band": [
+        2.75,
+        3.25
+      ],
+      "threshold_grid": [
+        0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5
+      ]
+    },
+    "1:V": {
+      "repeat": 1,
+      "method": "V",
+      "threshold": 0.2,
+      "selection_rule": "closest_use_then_return_ties_within_1e-12",
+      "dev_mean_return": 3006.356997784158,
+      "dev_mean_measurements": 2.25,
+      "dev_mean_messages": 31.475,
+      "target_measurements_per_episode": 3.0,
+      "target_band": [
+        2.75,
+        3.25
+      ],
+      "threshold_grid": [
+        0,
+        0.0025,
+        0.005,
+        0.01,
+        0.02,
+        0.04,
+        0.06,
+        0.08,
+        0.12,
+        0.2,
+        0.4,
+        0.6
+      ]
+    },
+    "2:U": {
+      "repeat": 2,
+      "method": "U",
+      "threshold": 0.1,
+      "selection_rule": "closest_use_then_return_ties_within_1e-12",
+      "dev_mean_return": 2788.011786410362,
+      "dev_mean_measurements": 2.425,
+      "dev_mean_messages": 32.8,
+      "target_measurements_per_episode": 3.0,
+      "target_band": [
+        2.75,
+        3.25
+      ],
+      "threshold_grid": [
+        0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5
+      ]
+    },
+    "2:V": {
+      "repeat": 2,
+      "method": "V",
+      "threshold": 0.2,
+      "selection_rule": "closest_use_then_return_ties_within_1e-12",
+      "dev_mean_return": 2887.719388139383,
+      "dev_mean_measurements": 2.375,
+      "dev_mean_messages": 33.3,
+      "target_measurements_per_episode": 3.0,
+      "target_band": [
+        2.75,
+        3.25
+      ],
+      "threshold_grid": [
+        0,
+        0.0025,
+        0.005,
+        0.01,
+        0.02,
+        0.04,
+        0.06,
+        0.08,
+        0.12,
+        0.2,
+        0.4,
+        0.6
+      ]
+    },
+    "3:U": {
+      "repeat": 3,
+      "method": "U",
+      "threshold": 0.1,
+      "selection_rule": "closest_use_then_return_ties_within_1e-12",
+      "dev_mean_return": 2884.6478505219666,
+      "dev_mean_measurements": 2.45,
+      "dev_mean_messages": 32.975,
+      "target_measurements_per_episode": 3.0,
+      "target_band": [
+        2.75,
+        3.25
+      ],
+      "threshold_grid": [
+        0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5
+      ]
+    },
+    "3:V": {
+      "repeat": 3,
+      "method": "V",
+      "threshold": 0.12,
+      "selection_rule": "closest_use_then_return_ties_within_1e-12",
+      "dev_mean_return": 2909.337856894658,
+      "dev_mean_measurements": 2.575,
+      "dev_mean_messages": 32.825,
+      "target_measurements_per_episode": 3.0,
+      "target_band": [
+        2.75,
+        3.25
+      ],
+      "threshold_grid": [
+        0,
+        0.0025,
+        0.005,
+        0.01,
+        0.02,
+        0.04,
+        0.06,
+        0.08,
+        0.12,
+        0.2,
+        0.4,
+        0.6
+      ]
+    },
+    "4:U": {
+      "repeat": 4,
+      "method": "U",
+      "threshold": 0.1,
+      "selection_rule": "closest_use_then_return_ties_within_1e-12",
+      "dev_mean_return": 2770.6311883279413,
+      "dev_mean_measurements": 2.375,
+      "dev_mean_messages": 30.175,
+      "target_measurements_per_episode": 3.0,
+      "target_band": [
+        2.75,
+        3.25
+      ],
+      "threshold_grid": [
+        0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5
+      ]
+    },
+    "4:V": {
+      "repeat": 4,
+      "method": "V",
+      "threshold": 0.12,
+      "selection_rule": "closest_use_then_return_ties_within_1e-12",
+      "dev_mean_return": 2924.7069714999134,
+      "dev_mean_measurements": 3.55,
+      "dev_mean_messages": 31.2,
+      "target_measurements_per_episode": 3.0,
+      "target_band": [
+        2.75,
+        3.25
+      ],
+      "threshold_grid": [
+        0,
+        0.0025,
+        0.005,
+        0.01,
+        0.02,
+        0.04,
+        0.06,
+        0.08,
+        0.12,
+        0.2,
+        0.4,
+        0.6
+      ]
+    }
+  },
+  "candidate_table_sha256": "1bd30838a84133df73b02a11118decbcb63aaace6ffcde45851bd4789472a715",
+  "frozen_at_utc": "2026-12-13T03:51:10Z",
+  "formal_data_used": false
+}

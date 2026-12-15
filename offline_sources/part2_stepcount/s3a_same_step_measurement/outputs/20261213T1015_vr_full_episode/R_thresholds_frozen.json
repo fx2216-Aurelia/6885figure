@@ -1,0 +1,59 @@
+{
+  "status": "frozen_before_formal_test",
+  "thresholds_by_checkpoint": {
+    "0": {
+      "repeat": 0,
+      "V_threshold": 0.1475,
+      "V_dev_mean_measurements": 2.79,
+      "R_threshold": 0.16,
+      "R_dev_mean_measurements": 2.9,
+      "development_use_gap_R_minus_V": 0.10999999999999988,
+      "candidate_count": 25,
+      "selection": "min absolute development measurement-use gap; ties higher R threshold, then lower use"
+    },
+    "1": {
+      "repeat": 1,
+      "V_threshold": 0.13,
+      "V_dev_mean_measurements": 3.15,
+      "R_threshold": 0.13,
+      "R_dev_mean_measurements": 3.08,
+      "development_use_gap_R_minus_V": -0.06999999999999984,
+      "candidate_count": 25,
+      "selection": "min absolute development measurement-use gap; ties higher R threshold, then lower use"
+    },
+    "2": {
+      "repeat": 2,
+      "V_threshold": 0.1575,
+      "V_dev_mean_measurements": 2.85,
+      "R_threshold": 0.19,
+      "R_dev_mean_measurements": 2.86,
+      "development_use_gap_R_minus_V": 0.009999999999999787,
+      "candidate_count": 25,
+      "selection": "min absolute development measurement-use gap; ties higher R threshold, then lower use"
+    },
+    "3": {
+      "repeat": 3,
+      "V_threshold": 0.1175,
+      "V_dev_mean_measurements": 2.57,
+      "R_threshold": 0.14,
+      "R_dev_mean_measurements": 2.64,
+      "development_use_gap_R_minus_V": 0.07000000000000028,
+      "candidate_count": 25,
+      "selection": "min absolute development measurement-use gap; ties higher R threshold, then lower use"
+    },
+    "4": {
+      "repeat": 4,
+      "V_threshold": 0.13,
+      "V_dev_mean_measurements": 3.1,
+      "R_threshold": 0.12,
+      "R_dev_mean_measurements": 3.14,
+      "development_use_gap_R_minus_V": 0.040000000000000036,
+      "candidate_count": 25,
+      "selection": "min absolute development measurement-use gap; ties higher R threshold, then lower use"
+    }
+  },
+  "selection_input": "development mean actual measurements only; no rewards or outcome metrics used",
+  "formal_data_used": false,
+  "candidate_summary_sha256": "3adf6be350cabe735e8192cd996a104ffd99916ae3b99cb734857a844e31c6e2",
+  "candidate_episode_counts_sha256": "82e5aaa6412dc10fc8edb6af8ef2b5a8d7d25a5460c0ce1adc39614fc21796a8"
+}

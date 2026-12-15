@@ -1,0 +1,237 @@
+{
+  "status": "frozen_experimental_run",
+  "experiment": "s3a_bayes_vs_fixed95_dqn_cross_training",
+  "scope": {
+    "read_only_review_only": true,
+    "implementation": false,
+    "smoke": false,
+    "training": false,
+    "evaluation": false,
+    "no_veto_or_action_override": true
+  },
+  "environment": {
+    "name": "StepCountJITAI S3A P_medium_noise",
+    "config": "part2_stepcount/configs/s3a.json",
+    "upstream_commit": "1a31610d701e2db1fa4e0ca5221f355c5b2b409e",
+    "true_rho": 0.4,
+    "sigma_first": 0.4,
+    "sigma_second": 0.4,
+    "delta_h": 0.1,
+    "horizon_decisions": 51,
+    "disengagement_threshold_D": 0.99,
+    "reward_learning_scale": 100.0,
+    "primary_reward": "raw episode cumulative reward",
+    "actions": {
+      "0": "wait",
+      "1": "generic_message",
+      "2": "custom_context_0",
+      "3": "custom_context_1"
+    }
+  },
+  "policy_observation": {
+    "fields": [
+      "P",
+      "L",
+      "H",
+      "D",
+      "tau"
+    ],
+    "dtype": "float32",
+    "L": "float(P_policy > 0.5)",
+    "no_measurement": "P_policy = raw current P",
+    "measurement": "P_policy = fused posterior P_prime according to train or test fusion arm",
+    "recompute_L_after_fusion": true,
+    "hidden_from_policy": [
+      "true_C",
+      "true_rho",
+      "future_noise",
+      "calibration_labels"
+    ]
+  },
+  "gate": {
+    "model_source": "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r{repeat}.zip",
+    "deterministic": true,
+    "uses_pre_measurement_raw_observation": true,
+    "new_dqn_exploration_affects_gate": false,
+    "thresholds_by_repeat_0_to_4": [
+      0.16,
+      0.13,
+      0.19,
+      0.14,
+      0.12
+    ],
+    "threshold_source": "part2_stepcount/s3a_same_step_measurement/outputs/20261213T1015_vr_full_episode/R_thresholds_frozen.json",
+    "risk": {
+      "action_2": "P",
+      "action_3": "1-P",
+      "action_0_or_1": "no_measurement"
+    },
+    "comparison": "strictly greater than threshold",
+    "minimum_zero_based_t": 1,
+    "max_measurements_per_episode": 5,
+    "measurement_advances_environment_time": false,
+    "veto": false,
+    "other_action_override": false
+  },
+  "fusion": {
+    "rho_true": 0.4,
+    "sigma": 0.4,
+    "epsilon_probability_clip": 1e-06,
+    "first_read_reconstruction": "x1 = 0.5 + sigma^2 * logit(clip(P, EPS, 1-EPS))",
+    "second_read_generation": "x2 = C + sigma * (rho*z1 + sqrt(1-rho^2)*z2)",
+    "bayes_calibration": {
+      "rho_grid": {
+        "min": 0.0,
+        "max": 0.95,
+        "step": 0.01
+      },
+      "prior": "uniform over grid",
+      "data": "unlabeled d=x2-x1 pairs",
+      "likelihood": "d|rho ~ Normal(0, 2*sigma^2*(1-rho))",
+      "posterior_update": "marginalize x2 conditional likelihood over calibrated rho posterior separately for C=0 and C=1, update original P logit",
+      "post_probability": "clip to [EPS, 1-EPS], then float32"
+    },
+    "fixed95": {
+      "assumed_rho": 0.95,
+      "posterior_update": "conditional Gaussian likelihood ratio for x2 given x1 and C under rho=0.95; update original P logit",
+      "calibration_used": false
+    }
+  },
+  "training": {
+    "from_scratch": true,
+    "independent_training_pairs": 5,
+    "models_per_pair": 2,
+    "train_steps_per_model": 10000,
+    "total_models": 10,
+    "total_environment_steps": 100000,
+    "matched_initial_weights_within_pair": true,
+    "dqn": {
+      "library": "stable-baselines3==2.4.1",
+      "policy": "MlpPolicy",
+      "net_arch": [
+        64,
+        64
+      ],
+      "gamma": 1.0,
+      "learning_rate": 0.0005,
+      "buffer_size": 100000,
+      "learning_starts": 1000,
+      "batch_size": 64,
+      "train_freq": 4,
+      "gradient_steps": 1,
+      "target_update_interval": 1000,
+      "tau": 1.0,
+      "exploration_fraction": 0.3,
+      "exploration_initial_eps": 1.0,
+      "exploration_final_eps": 0.05,
+      "max_grad_norm": 10,
+      "device": "cpu",
+      "torch_threads": 1
+    },
+    "calibration_schedule": {
+      "bayes_training_arm_only": true,
+      "new_batch_every_newly_started_episodes": 10,
+      "unlabeled_pairs_per_batch": 16,
+      "batch_fixed_within_its_10_episode_block": true,
+      "maximum_batches_per_repeat": 1000,
+      "final_partial_batch_report_actual_served_episodes": true,
+      "training_reward_scale": "raw reward / 100"
+    },
+    "replay_transition": "(current fused-or-raw policy observation, executed action, scaled reward, next decision observation prepared by gate/fusion, terminated)",
+    "terminal_bootstrap": false,
+    "time_budget_cutoff_fabricates_termination": false,
+    "exploration_source_log_values": [
+      "warmup_uniform",
+      "epsilon_random",
+      "greedy"
+    ]
+  },
+  "evaluation": {
+    "episodes_per_training_pair": 100,
+    "total_base_scenarios": 500,
+    "cells": [
+      {
+        "train": "Bayes",
+        "test": "Bayes",
+        "label": "Bayes_to_Bayes"
+      },
+      {
+        "train": "Bayes",
+        "test": "Fixed95",
+        "label": "Bayes_to_Fixed95"
+      },
+      {
+        "train": "Fixed95",
+        "test": "Bayes",
+        "label": "Fixed95_to_Bayes"
+      },
+      {
+        "train": "Fixed95",
+        "test": "Fixed95",
+        "label": "Fixed95_to_Fixed95"
+      }
+    ],
+    "total_strategy_episodes": 2000,
+    "new_dqn_action": "deterministic",
+    "model_updates": false,
+    "test_calibration": {
+      "new_data_independent_from_training": true,
+      "pairs_per_batch": 16,
+      "episodes_served_per_batch": 10,
+      "batches_per_training_pair": 10,
+      "shared_by_both_bayes_test_cells": true,
+      "amortized_pairs_per_bayes_test_episode": 1.6
+    },
+    "paired_scenario_seed_shared_across_four_cells": true,
+    "shared_measurement_innovations_by_repeat_episode_decision_index": true,
+    "paired_randomness_claim": "audit common-running prefixes of C, raw P, and measurement innovation; trajectories may diverge through actions/termination"
+  },
+  "analysis": {
+    "statistical_unit": "five independent paired training repeats",
+    "within_repeat_aggregation": "mean paired episode contrast over 100 scenarios",
+    "interval": "descriptive two-sided paired t 95 percent, df=4",
+    "primary_contrast": "Bayes_to_Bayes minus Fixed95_to_Fixed95 raw cumulative episode reward",
+    "mechanism_contrasts": {
+      "Bayes_train_fusion_shift": "Bayes_to_Bayes minus Bayes_to_Fixed95",
+      "Fixed95_train_fusion_shift": "Fixed95_to_Bayes minus Fixed95_to_Fixed95",
+      "difference_in_differences": "Bayes_train_fusion_shift minus Fixed95_train_fusion_shift"
+    },
+    "metrics": [
+      "raw episode cumulative reward",
+      "episode length",
+      "message count",
+      "messages per 100 actual decisions",
+      "tailored match correct count / tailored send count",
+      "strict early exit rate",
+      "actual measurements per episode",
+      "calibration pair counts and served episodes",
+      "training curve, updates, elapsed time",
+      "all four cells and each training-pair contrast"
+    ],
+    "calibration_cost_sensitivity_only": true,
+    "online_measurements_reported_separately": true
+  },
+  "seed_manifest": {
+    "file": "seed_manifest_frozen.csv",
+    "seed_audit": "seed_audit_prerun.json",
+    "DQN_seed_rule": "see explicit uint32 values below; one seed shared within each training pair",
+    "DQN_initialization_seeds": {
+      "smoke": [
+        3200002000,
+        3200002001
+      ],
+      "training_repeat_0_to_4": [
+        3200003000,
+        3200003001,
+        3200003002,
+        3200003003,
+        3200003004
+      ]
+    },
+    "training_environment_episode_seed": "collision-free SeedSequence([master,episode_index,attempt]) uint32; shared by paired arms",
+    "original_candidate_manifest": "design/seed_manifest_proposed.csv preserved; DQN values corrected in frozen manifest",
+    "sha256": "3fbe6dd07b0dcaffa9b90b51567bc13433e6d885883a1fa14afc885bbf94a02e",
+    "rows": 56092
+  },
+  "source_hashes_and_protection": "SOURCE_AUDIT.json"
+}

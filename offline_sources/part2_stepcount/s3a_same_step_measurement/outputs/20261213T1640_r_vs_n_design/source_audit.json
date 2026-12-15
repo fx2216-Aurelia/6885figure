@@ -1,0 +1,41 @@
+{
+  "reviewed_files": {
+    "part2_stepcount/s3a_same_step_measurement/scripts/run_vr_full_episode.py": "de3497a506981caa81bba71a82508a0b839695be0942afb7c46952eb12a35680",
+    "part2_stepcount/s3a_same_step_measurement/scripts/run_vcustom_r_v_full_episode.py": "de9a291419a57ba464f62b0f0e94e128b67c24c6f02982d334b1523f508b477f",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261213T1015_vr_full_episode/R_thresholds_frozen.json": "8e189fbfde5d607cf91a263662488d00fd176a9da9201082ddd889df972bb168",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261213T1015_vr_full_episode/REPORT.md": "42e80b07b6aa3f1d3383e593f80c8c4ed36ded9b6888c2efdc8487b3f73d6379",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261213T1315_vcustom_r_v_formal/REPORT.md": "4c3b9add19e9f8f2f2dff7bc6fa479f4e676356051f1ca5f7a19b357b2b8619f",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261213T1315_vcustom_r_v_formal/summary.json": "5b3c22ea69ef0318fa7e7211a4e713d37175ecc1ed9c755cee0e495638a01718",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261213T1315_vcustom_r_v_formal/thresholds_frozen.json": "55515bab0eb384d101f08c1ad937382e2f752535c34779c1aa0d3d6d5d1c8757",
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r0.zip": "bee647b5a1ef939876202f8aee0378e4562d41d5b9b39144a27e3ca8c059d467",
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r1.zip": "2fafdd651ab18a06bcdbb3b09b2e4101a0790a562c68ced3e4d8b5fa42230219",
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r2.zip": "f55cacddf9e64744ff70716552baf20e2a5858befa7e37195361cfc54a6c2274",
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r3.zip": "b0a2e403ba26fdf3c0ba828e2bda86570f63793d630ebc0af8dcaf517081b16e",
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r4.zip": "79f6df3960c620fc73556e56bc9ae6e8bafd1b9af85e07cfc0b0520898679a7f"
+  },
+  "verified_facts": {
+    "R_thresholds_model_0_to_4": [
+      0.16,
+      0.13,
+      0.19,
+      0.14,
+      0.12
+    ],
+    "V_custom_minus_R_previous_mean": 1.400258071134158,
+    "V_custom_minus_R_previous_ci95": [
+      -11.332569049970477,
+      14.133085192238791
+    ],
+    "checkpoint_count": 5,
+    "action_mapping": {
+      "0": "wait",
+      "1": "generic",
+      "2": "context0_custom",
+      "3": "context1_custom"
+    },
+    "P_observation": "current probability of context 1, not pressure score",
+    "R_measurement_rule": "a0=2 risks P; a0=3 risks 1-P; strict greater-than threshold; t>=1; max 5 measurements per episode",
+    "extra_read_model": "C+Normal(0,0.4^2), same existing Bayesian update, epsilon=1e-6"
+  },
+  "status": "reviewed for design; no inference or policy run"
+}

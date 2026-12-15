@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "checks": {
+    "seed_audit_passed_no_overlap": true,
+    "smoke_passed": true,
+    "fixed_context_residual_correlations_passed": true,
+    "independent_x1_reconstruction_recheck_passed": true,
+    "formal_recovery_audit_passed": true,
+    "all_formal_rows_and_pairs_reconciled": true,
+    "common_C_P_rng_prefixes_passed": true,
+    "protected_legacy_files_and_git_index_unchanged": true,
+    "no_training_or_model_updates": true
+  },
+  "primary": {
+    "n": 5,
+    "mean": -45.00293786147025,
+    "sd": 26.279718084708463,
+    "ci95_low": -77.6335176901972,
+    "ci95_high": -12.372358032743307,
+    "df": 4
+  },
+  "formal_output_recovered_from_saved_logs": true,
+  "strategy_or_environment_rerun_during_recovery": false
+}

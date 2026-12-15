@@ -1,0 +1,118 @@
+{
+  "status": "frozen",
+  "experiment": "s3a_same_step_extra_reading_frozen_B_pilot",
+  "condition": "P_medium_noise",
+  "environment": {
+    "source_config": "part2_stepcount/configs/s3a.json",
+    "upstream_commit": "1a31610d701e2db1fa4e0ca5221f355c5b2b409e",
+    "sigma": 0.4,
+    "n_version": 0,
+    "actions": {
+      "0": "wait",
+      "1": "generic",
+      "2": "context_0_custom",
+      "3": "context_1_custom"
+    },
+    "raw_reward": "unchanged original S3A simulated step reward",
+    "maximum_decisions": 51,
+    "termination": "unchanged original disengagement and horizon rules",
+    "extra_measurement_advances_time": false,
+    "measurement_cost_added": false
+  },
+  "frozen_policy": {
+    "source_run": "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2",
+    "checkpoint_files": [
+      "checkpoints/B_continuous_P_r0.zip",
+      "checkpoints/B_continuous_P_r1.zip",
+      "checkpoints/B_continuous_P_r2.zip",
+      "checkpoints/B_continuous_P_r3.zip",
+      "checkpoints/B_continuous_P_r4.zip"
+    ],
+    "retrain": false,
+    "deterministic_greedy": true,
+    "updates": false,
+    "observation_fields": [
+      "P",
+      "L",
+      "H",
+      "D",
+      "tau"
+    ],
+    "L": "float(P > 0.5)",
+    "dtype": "float32",
+    "action_count": 4,
+    "checkpoint_sha256_manifest": "../outputs/20261212T2248_same_step_measurement_design/protected_files_sha256.json"
+  },
+  "extra_reading_model": {
+    "equation": "y2 = C + epsilon; epsilon ~ Normal(0, 0.4^2), conditionally independent of original reading given C",
+    "update": "logit(P_prime) = logit(P) + (2*y2 - 1)/(2*0.4^2)",
+    "probability_clip_epsilon": 1e-06,
+    "clip_location": "float64 prior before logit and posterior after stable sigmoid; then cast float32",
+    "label": "float(P_prime > 0.5)",
+    "H_D_tau": "unchanged at current decision time",
+    "real_C_visible_to_policy": false,
+    "y2_visible_to_policy": false,
+    "environment_rng_consumed_by_extra_reading": false
+  },
+  "reference_snapshots": {
+    "episodes_per_checkpoint": 30,
+    "checkpoint_count": 5,
+    "target_decision_indices_zero_based": {
+      "10": 10,
+      "25": 10,
+      "40": 10
+    },
+    "allocation": "episode indices 0-9 => t10; 10-19 => t25; 20-29 => t40",
+    "snapshot": "immediately before the action at target t",
+    "not_reached": "record, do not replace"
+  },
+  "paired_replay": {
+    "futures_per_retained_snapshot": 20,
+    "groups": {
+      "A": "use original P and B input",
+      "B": "obtain y2 at same C/time, update to P_prime, use B input"
+    },
+    "from_t_plus_1": "both use original single-reading P and the same frozen B policy",
+    "paired_future": "A and B start from the same snapshot and use the same environment RNG seed",
+    "extra_read_rng": "independent stream, one seed per snapshot/future pair",
+    "same_first_action": "full suffix trajectory should be identical under common environment randomness"
+  },
+  "primary_estimand": "raw cumulative return from t to natural termination, B minus A",
+  "aggregation": "20 futures averaged within snapshot; retained snapshots averaged within checkpoint; five checkpoint differences form paired t interval, df=4",
+  "all_pairs_included": true,
+  "secondary_metrics": [
+    "first-action transition wait->send and send->wait",
+    "send->send message-type changes",
+    "A/B customized-message correctness with numerator and denominator",
+    "reminder count from t to termination",
+    "strict early-exit rate",
+    "episode length from t"
+  ],
+  "seed_plan_proposed": {
+    "smoke_environment": 1400000018,
+    "smoke_future_environment_rng": 1400000019,
+    "smoke_extra_read_rng": 1400000020,
+    "reference_environment": "1510000000 + 30*repeat + episode; repeat=0..4, episode=0..29",
+    "future_environment_rng": "1520000000 + 600*repeat + 20*episode + future; repeat=0..4, episode=0..29, future=0..19",
+    "extra_read_rng": "1530000000 + 600*repeat + 20*episode + future; future=0..19",
+    "planned_seed_values": 6153,
+    "history_overlap_audit": "passed before implementation and smoke; see outputs/20261212T2248_same_step_measurement_design/seed_history_audit_pre_run.json",
+    "historical_seed_values_scanned": 33151,
+    "historical_source_files_scanned": 1247,
+    "historical_overlap": [],
+    "retry_smoke_audit": "passed: outputs/20261212T2248_same_step_measurement_design/seed_history_audit_retry4.json"
+  },
+  "formal_execution_authorized": true,
+  "run_id": "20261212T2000_same_step_measurement_r1_retry5",
+  "round1_confirmed_by_user": {
+    "epsilon": 1e-06,
+    "seed_plan": "accepted",
+    "execution": "smoke then formal replay if smoke passes"
+  },
+  "smoke_retry_seeds": {
+    "environment": 1400000018,
+    "future_environment_rng": 1400000019,
+    "extra_read_rng": 1400000020,
+    "reason": "fresh, separately audited smoke seeds after preserving earlier smoke failures"
+  }
+}

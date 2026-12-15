@@ -1,0 +1,151 @@
+{
+  "status": "frozen_confirmed_for_smoke_then_formal_r2",
+  "experiment": "s3a_same_budget_measurement_timing_paired_replay",
+  "design_run_id": "20261212T2008_same_budget_selection_design",
+  "question": "With the same five extra-reading opportunities from the same candidate pool, does expected Q-action improvement select snapshots with larger realized paired replay gain than choosing P nearest 0.5?",
+  "historical_context_only": {
+    "round1_run": "20261212T2000_same_step_measurement_r1_retry5",
+    "B_minus_A_mean": 3.3319319077482463,
+    "ci95": [
+      -1.7068681176298774,
+      8.37073193312637
+    ],
+    "used_for_selection_or_estimation": false
+  },
+  "environment": {
+    "source_config": "part2_stepcount/configs/s3a.json",
+    "condition": "P_medium_noise",
+    "sigma": 0.4,
+    "upstream_commit": "1a31610d701e2db1fa4e0ca5221f355c5b2b409e",
+    "actions": {
+      "0": "wait",
+      "1": "generic",
+      "2": "context_0_custom",
+      "3": "context_1_custom"
+    },
+    "raw_reward": "unchanged S3A simulated step reward",
+    "horizon_decisions": 51,
+    "termination": "unchanged S3A",
+    "real_C_policy_visible": false
+  },
+  "frozen_models": {
+    "source_run": "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2",
+    "checkpoint_pattern": "checkpoints/B_continuous_P_r{0..4}.zip",
+    "count": 5,
+    "retrain": false,
+    "deterministic": true,
+    "observation": [
+      "P",
+      "L",
+      "H",
+      "D",
+      "tau"
+    ],
+    "L": "float(P > 0.5)",
+    "dtype": "float32",
+    "action_count": 4,
+    "checkpoint_hashes_from_audit": "outputs/20261212T2008_same_budget_selection_design/protected_sha256_before.json"
+  },
+  "measurement_eligibility": {
+    "first_allowed_zero_based_t": 1,
+    "reason": "t=0 uses initialization P=0.5; first noisy observation arrives after the first environment transition",
+    "candidate_targets": [
+      10,
+      25,
+      40
+    ]
+  },
+  "candidate_pool": {
+    "reference_episodes_per_checkpoint": 30,
+    "target_allocation": {
+      "10": 10,
+      "25": 10,
+      "40": 10
+    },
+    "snapshot_timing": "immediately before the target action",
+    "not_reached": "record and do not replace",
+    "maximum_candidates_per_checkpoint": 30,
+    "common_pool_for_U_and_V": true
+  },
+  "selectors": {
+    "U_nearest_half": {
+      "score": "abs(P - 0.5)",
+      "order": "ascending",
+      "select_per_checkpoint": 5
+    },
+    "V_expected_Q_action_improvement": {
+      "base_observation": "[P, L, H, D, tau]",
+      "a0": "argmax_a Q(o,a), first/lowest action index wins exact ties",
+      "hypothetical_draws_per_candidate": 32,
+      "predictive_draw": "Csim ~ Bernoulli(P); ysim = Csim + Normal(0, 0.4^2)",
+      "posterior": "logit(P_prime) = logit(clip(P, epsilon, 1-epsilon)) + (2*ysim-1)/(2*0.4^2); clip posterior to [epsilon,1-epsilon]",
+      "epsilon": 1e-06,
+      "updated_observation": "[P_prime, float(P_prime > 0.5), H, D, tau]",
+      "score": "mean_j(max_a Q(o_prime_j,a) - Q(o_prime_j,a0))",
+      "order": "descending",
+      "select_per_checkpoint": 5,
+      "C_or_future_outcome_used": false
+    }
+  },
+  "selection_freeze": {
+    "candidate_key": "SHA256('r2|repeat|episode|target_t|checkpoint_sha256')",
+    "tie_break": "candidate_key ascending for both selectors",
+    "insufficient_candidates": "if N<5, both selectors choose k=min(5,N) from same pool; no replacement; if N=0 the checkpoint cannot contribute and five-model primary interval is incomplete",
+    "write_and_hash_lists_before_actual_read_or_outcome": true
+  },
+  "paired_replay": {
+    "futures_per_unique_selected_snapshot": 20,
+    "A": "original P at t, then ordinary policy",
+    "B": "actual extra y2 at same C/time, Bayes-updated P_prime at t, then ordinary policy from t+1",
+    "actual_read_model": "y2=C+Normal(0,0.4^2), same frozen round-1 update",
+    "A_B_future_environment_rng_shared": true,
+    "hypothetical_actual_future_rngs_separate": true,
+    "if_snapshot_selected_by_both": "run once and share paired outcome rows between U and V",
+    "all_selected_pairs_included": true
+  },
+  "primary_metric": {
+    "per_snapshot": "mean over 20 futures of raw cumulative return B-A from t to natural termination",
+    "per_checkpoint": "mean effect of V selected k snapshots minus mean effect of U selected k snapshots",
+    "summary": "mean of five paired checkpoint differences and descriptive paired t 95% interval, df=4",
+    "statistical_unit": "five frozen training checkpoints"
+  },
+  "secondary_outputs": [
+    "U_V selected overlap",
+    "selected P and Q-score summaries",
+    "first action transitions",
+    "message-count change",
+    "custom-message match numerator/denominator",
+    "unreached target counts"
+  ],
+  "seed_plan": {
+    "manifest": "outputs/20261212T2008_same_budget_selection_design/seed_manifest_round2_proposed.csv",
+    "unique_seed_count": 6304,
+    "reference_base": 1610000000,
+    "hypothetical_base": 1620000000,
+    "future_environment_base": 1630000000,
+    "actual_read_base": 1640000000,
+    "historical_overlap_audit": "outputs/20261212T2008_same_budget_selection_design/seed_overlap_audit_retry1.json",
+    "smoke": {
+      "reference_environment": 1600000000,
+      "hypothetical_stream": 1600000001,
+      "actual_read": 1600000002,
+      "future_environment": 1600000003
+    },
+    "seed_manifest_rows": 6304,
+    "audit_status": "passed; see outputs/20261212T2008_same_budget_selection_design/seed_overlap_audit_retry1.json"
+  },
+  "execution_authorization": {
+    "smoke": true,
+    "candidate_generation": true,
+    "actual_reading_or_replay": true,
+    "training": false,
+    "full_round_four_group_comparison": false
+  },
+  "run_id": "20261212T2025_same_budget_selection_r2",
+  "user_confirmed": {
+    "selection_design": true,
+    "formal_replay_after_smoke": true,
+    "additional_U_and_V_vs_no_readout_summary": true,
+    "full_round_comparison": false
+  }
+}

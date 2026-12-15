@@ -1,0 +1,29 @@
+{
+  "run_id": "20261214T1205_r_selection_mechanism_formal",
+  "included_csv_sha256": "7fcacc46c32c7945510f69c5e7875282c741afd581068e85e336887f441790ff",
+  "source_sha256": {
+    "snapshot_incremental_returns.csv": "19b79ed2ecec9cb52e069d70f7bedd8567ddae3e4b3efd25ff6cc000824ac8e4",
+    "branch_results.csv": "751601f2a4070fb5beaa1a399a81b576f152c1bf38d59140f2025b0284356da5",
+    "per_pool_results.csv": "e09059fc5db4bbd436ed57f42b11a72b77bfb67ec6f22ddb878c5a8332ecc5c4",
+    "per_model_results.csv": "9feabca043780927a750c63c5c8333e9a0266f7b1a9e963f0e0e17d2bf3c89c9",
+    "formal_independent_audit.json": "a59b7b772f4428ee4c361acfe93ef55ffbaa4bd397489149918313645de52cd7",
+    "seed_audit_prerun.json": "5ae892e88bf7d4920c62de92a154ad8a107e942aa97fa1140f7591ba2f9cc972",
+    "seed_manifest_frozen.csv.gz": "7981755783e56175bc4dfad5805cb1284a983b99162fac6925ef23a2524109dd"
+  },
+  "unique_snapshots": 196,
+  "branch_pairs": 3920,
+  "selected_memberships": 225,
+  "frozen_seeds": 14415,
+  "frozen_seed_replacements": 13,
+  "known_collision_replacements_verified": {
+    "2030441859": 2929160066,
+    "1800208434": 3418634655
+  },
+  "overlap_with_audited_history": 0,
+  "historical_read_failures": [
+    {
+      "path": "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/protection_full_audit.json",
+      "error": "JSONDecodeError: Extra data: line 9 column 2 (char 236)"
+    }
+  ]
+}

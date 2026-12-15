@@ -1,0 +1,375 @@
+{
+  "primary": "R_sigma08 - R_ref paired full-episode return difference",
+  "primary_per_model": [
+    -31.346876538985747,
+    -30.54745658707269,
+    -79.46055242742358,
+    -17.751053644149675,
+    -65.90875010971958
+  ],
+  "primary_ci95": {
+    "n": 5,
+    "mean": -45.00293786147025,
+    "sd": 26.279718084708463,
+    "ci95_low": -77.6335176901972,
+    "ci95_high": -12.372358032743307,
+    "df": 4
+  },
+  "conditions_vs_N": {
+    "R_ref-N": {
+      "per_model_return_difference": [
+        63.64456654002422,
+        115.7601657915111,
+        138.81237048226652,
+        65.20864029018978,
+        109.16642827285717
+      ],
+      "return_ci95": {
+        "n": 5,
+        "mean": 98.51843427536976,
+        "sd": 33.01510034457037,
+        "ci95_low": 57.52477278043196,
+        "ci95_high": 139.51209577030755,
+        "df": 4
+      },
+      "mean_measurements": 2.913,
+      "mean_messages": 32.231,
+      "messages_per_100_decisions": 63.62721099178774,
+      "clip_counts": {
+        "x1_reconstruction": 0,
+        "prior_logit": 0,
+        "posterior": 0
+      }
+    },
+    "R_sigma06-N": {
+      "per_model_return_difference": [
+        39.88134970435803,
+        91.01094070623608,
+        102.36257286291708,
+        53.48462449758144,
+        75.69070793811608
+      ],
+      "return_ci95": {
+        "n": 5,
+        "mean": 72.48603914184174,
+        "sd": 25.836837456666103,
+        "ci95_low": 40.40536824445688,
+        "ci95_high": 104.5667100392266,
+        "df": 4
+      },
+      "mean_measurements": 2.9,
+      "mean_messages": 32.065,
+      "messages_per_100_decisions": 63.55419895744554,
+      "clip_counts": {
+        "x1_reconstruction": 0,
+        "prior_logit": 0,
+        "posterior": 0
+      }
+    },
+    "R_sigma08-N": {
+      "per_model_return_difference": [
+        32.29769000103848,
+        85.2127092044384,
+        59.35181805484297,
+        47.457586646040106,
+        43.2576781631376
+      ],
+      "return_ci95": {
+        "n": 5,
+        "mean": 53.51549641389952,
+        "sd": 20.192154194018553,
+        "ci95_low": 28.443625505007493,
+        "ci95_high": 78.58736732279155,
+        "df": 4
+      },
+      "mean_measurements": 2.883,
+      "mean_messages": 31.949,
+      "messages_per_100_decisions": 63.54342767358141,
+      "clip_counts": {
+        "x1_reconstruction": 0,
+        "prior_logit": 0,
+        "posterior": 0
+      }
+    },
+    "R_rho05-N": {
+      "per_model_return_difference": [
+        35.81548940883784,
+        82.7574319390161,
+        80.5899202725569,
+        50.18886896767565,
+        70.32243342197741
+      ],
+      "return_ci95": {
+        "n": 5,
+        "mean": 63.93482880201278,
+        "sd": 20.323217100167,
+        "ci95_low": 38.700221801056266,
+        "ci95_high": 89.1694358029693,
+        "df": 4
+      },
+      "mean_measurements": 2.887,
+      "mean_messages": 32.006,
+      "messages_per_100_decisions": 63.54179074846139,
+      "clip_counts": {
+        "x1_reconstruction": 0,
+        "prior_logit": 0,
+        "posterior": 0
+      }
+    },
+    "R_rho08-N": {
+      "per_model_return_difference": [
+        10.98972248473101,
+        52.40584071727624,
+        32.99091421365918,
+        38.30005389942956,
+        32.10456539907372
+      ],
+      "return_ci95": {
+        "n": 5,
+        "mean": 33.35821934283394,
+        "sd": 14.91048139538474,
+        "ci95_low": 14.844411398297648,
+        "ci95_high": 51.87202728737023,
+        "df": 4
+      },
+      "mean_measurements": 2.851,
+      "mean_messages": 31.823,
+      "messages_per_100_decisions": 63.54559795523073,
+      "clip_counts": {
+        "x1_reconstruction": 0,
+        "prior_logit": 0,
+        "posterior": 0
+      }
+    }
+  },
+  "groups": {
+    "N": {
+      "episodes": 1000,
+      "mean_return": 2860.0279393723354,
+      "mean_measurements": 0.0,
+      "total_measurements": 0,
+      "mean_messages": 31.717,
+      "total_messages": 31717,
+      "messages_per_100_decisions": 63.72330379924859,
+      "mean_steps": 49.773,
+      "strict_early_exit_rate": 0.04,
+      "customized_correct": 30174,
+      "customized_total": 31717,
+      "customized_match_rate": 0.9513510104991014,
+      "clip_counts": {
+        "x1_reconstruction": 0,
+        "prior_logit": 0,
+        "posterior": 0
+      },
+      "correction_counts": {
+        "correction_wrong_custom_to_correct": 0,
+        "correction_wrong_custom_to_wait": 0,
+        "correction_correct_custom_to_wrong": 0
+      },
+      "correction_per_100_measurements": {
+        "correction_wrong_custom_to_correct": null,
+        "correction_wrong_custom_to_wait": null,
+        "correction_correct_custom_to_wrong": null
+      },
+      "measurement_count_distribution": {
+        "0": 1000,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      }
+    },
+    "R_ref": {
+      "episodes": 1000,
+      "mean_return": 2958.546373647705,
+      "mean_measurements": 2.913,
+      "total_measurements": 2913,
+      "mean_messages": 32.231,
+      "total_messages": 32231,
+      "messages_per_100_decisions": 63.62721099178774,
+      "mean_steps": 50.656,
+      "strict_early_exit_rate": 0.014,
+      "customized_correct": 31177,
+      "customized_total": 32231,
+      "customized_match_rate": 0.9672985634947722,
+      "clip_counts": {
+        "x1_reconstruction": 0,
+        "prior_logit": 0,
+        "posterior": 0
+      },
+      "correction_counts": {
+        "correction_wrong_custom_to_correct": 487,
+        "correction_wrong_custom_to_wait": 139,
+        "correction_correct_custom_to_wrong": 45
+      },
+      "correction_per_100_measurements": {
+        "correction_wrong_custom_to_correct": 16.718159972536903,
+        "correction_wrong_custom_to_wait": 4.77171301064195,
+        "correction_correct_custom_to_wrong": 1.544799176107106
+      },
+      "measurement_count_distribution": {
+        "0": 34,
+        "1": 155,
+        "2": 219,
+        "3": 240,
+        "4": 160,
+        "5": 192
+      }
+    },
+    "R_sigma06": {
+      "episodes": 1000,
+      "mean_return": 2932.513978514177,
+      "mean_measurements": 2.9,
+      "total_measurements": 2900,
+      "mean_messages": 32.065,
+      "total_messages": 32065,
+      "messages_per_100_decisions": 63.55419895744554,
+      "mean_steps": 50.453,
+      "strict_early_exit_rate": 0.019,
+      "customized_correct": 30859,
+      "customized_total": 32065,
+      "customized_match_rate": 0.9623888975518478,
+      "clip_counts": {
+        "x1_reconstruction": 0,
+        "prior_logit": 0,
+        "posterior": 0
+      },
+      "correction_counts": {
+        "correction_wrong_custom_to_correct": 290,
+        "correction_wrong_custom_to_wait": 202,
+        "correction_correct_custom_to_wrong": 79
+      },
+      "correction_per_100_measurements": {
+        "correction_wrong_custom_to_correct": 10.0,
+        "correction_wrong_custom_to_wait": 6.9655172413793105,
+        "correction_correct_custom_to_wrong": 2.7241379310344827
+      },
+      "measurement_count_distribution": {
+        "0": 34,
+        "1": 157,
+        "2": 218,
+        "3": 242,
+        "4": 164,
+        "5": 185
+      }
+    },
+    "R_sigma08": {
+      "episodes": 1000,
+      "mean_return": 2913.5434357862346,
+      "mean_measurements": 2.883,
+      "total_measurements": 2883,
+      "mean_messages": 31.949,
+      "total_messages": 31949,
+      "messages_per_100_decisions": 63.54342767358141,
+      "mean_steps": 50.279,
+      "strict_early_exit_rate": 0.025,
+      "customized_correct": 30645,
+      "customized_total": 31949,
+      "customized_match_rate": 0.9591849510156812,
+      "clip_counts": {
+        "x1_reconstruction": 0,
+        "prior_logit": 0,
+        "posterior": 0
+      },
+      "correction_counts": {
+        "correction_wrong_custom_to_correct": 195,
+        "correction_wrong_custom_to_wait": 203,
+        "correction_correct_custom_to_wrong": 80
+      },
+      "correction_per_100_measurements": {
+        "correction_wrong_custom_to_correct": 6.76378772112383,
+        "correction_wrong_custom_to_wait": 7.041276448144294,
+        "correction_correct_custom_to_wrong": 2.774887270204648
+      },
+      "measurement_count_distribution": {
+        "0": 34,
+        "1": 160,
+        "2": 224,
+        "3": 236,
+        "4": 163,
+        "5": 183
+      }
+    },
+    "R_rho05": {
+      "episodes": 1000,
+      "mean_return": 2923.9627681743477,
+      "mean_measurements": 2.887,
+      "total_measurements": 2887,
+      "mean_messages": 32.006,
+      "total_messages": 32006,
+      "messages_per_100_decisions": 63.54179074846139,
+      "mean_steps": 50.37,
+      "strict_early_exit_rate": 0.022,
+      "customized_correct": 30756,
+      "customized_total": 32006,
+      "customized_match_rate": 0.9609448228457165,
+      "clip_counts": {
+        "x1_reconstruction": 0,
+        "prior_logit": 0,
+        "posterior": 0
+      },
+      "correction_counts": {
+        "correction_wrong_custom_to_correct": 245,
+        "correction_wrong_custom_to_wait": 207,
+        "correction_correct_custom_to_wrong": 80
+      },
+      "correction_per_100_measurements": {
+        "correction_wrong_custom_to_correct": 8.4863179771389,
+        "correction_wrong_custom_to_wait": 7.170072739868376,
+        "correction_correct_custom_to_wrong": 2.7710426047800487
+      },
+      "measurement_count_distribution": {
+        "0": 34,
+        "1": 159,
+        "2": 221,
+        "3": 239,
+        "4": 166,
+        "5": 181
+      }
+    },
+    "R_rho08": {
+      "episodes": 1000,
+      "mean_return": 2893.386158715169,
+      "mean_measurements": 2.851,
+      "total_measurements": 2851,
+      "mean_messages": 31.823,
+      "total_messages": 31823,
+      "messages_per_100_decisions": 63.54559795523073,
+      "mean_steps": 50.079,
+      "strict_early_exit_rate": 0.033,
+      "customized_correct": 30432,
+      "customized_total": 31823,
+      "customized_match_rate": 0.9562894761650379,
+      "clip_counts": {
+        "x1_reconstruction": 0,
+        "prior_logit": 0,
+        "posterior": 0
+      },
+      "correction_counts": {
+        "correction_wrong_custom_to_correct": 95,
+        "correction_wrong_custom_to_wait": 188,
+        "correction_correct_custom_to_wrong": 63
+      },
+      "correction_per_100_measurements": {
+        "correction_wrong_custom_to_correct": 3.332164152928797,
+        "correction_wrong_custom_to_wait": 6.594177481585409,
+        "correction_correct_custom_to_wrong": 2.209750964573834
+      },
+      "measurement_count_distribution": {
+        "0": 34,
+        "1": 160,
+        "2": 235,
+        "3": 239,
+        "4": 156,
+        "5": 176
+      }
+    }
+  },
+  "episode_rows": 6000,
+  "step_rows": 301610,
+  "paired_scenes": 1000,
+  "training": false,
+  "model_updates": 0,
+  "summary_status": "reconciled from saved raw logs after original report aggregation KeyError"
+}

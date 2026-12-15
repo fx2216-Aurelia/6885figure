@@ -1,0 +1,10 @@
+# Part 2 · S2 的独立环境（part2_stepcount/s2_env/.venv，Python 3.9.6）。不要装进 Part 1 的 .venv 或 S1 的 part2_stepcount/.venv。
+# gymnasium、numpy、scipy、scikit-learn 与 S1 相同；torch 与 stable-baselines3 取支持 Python 3.9 和 gymnasium 1.0 的版本。
+gymnasium==1.0.0
+numpy==1.26.4
+scipy==1.13.1
+scikit-learn==1.6.1
+torch==2.5.1
+stable-baselines3==2.4.1
+matplotlib==3.9.4
+pytest==8.4.2

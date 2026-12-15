@@ -1,0 +1,33 @@
+{
+  "simulator": {
+    "path": "part2_stepcount/upstream/StepCountJITAI/StepCountJITAI/envs.py",
+    "sha256": "9751725e120ed50b848f7b0dcfae436150ac60a58da70c35c3d3f11dd2621d2a",
+    "bound_assumptions": "R-N, n_version=0, no query charge. The largest possible nonterminal reward is bounded by 0.1 + 200*(1-H_next) <= 200.1. Termination gives zero reward, including the last decision at t=50. Compare deterministic policies on the same random streams up to their first disagreement."
+  },
+  "thresholds_by_model": [
+    0.16,
+    0.13,
+    0.19,
+    0.14,
+    0.12
+  ],
+  "sources": {
+    "R-N": {
+      "method": "R",
+      "episodes": 1000,
+      "steps": "part2_stepcount/s3a_same_step_measurement/outputs/20261213T1800_r_vs_n_formal/formal_steps.csv.gz",
+      "steps_sha256": "6c9b12356b7cf93c0a272c44e07407f4dc2a85c163a7bc4663119a3a737b71e4",
+      "config": "part2_stepcount/s3a_same_step_measurement/outputs/20261213T1800_r_vs_n_formal/frozen_config.json",
+      "config_sha256": "3f63c9316c92f076770eba692ee195d0bbd70bc995a556d922c72b44a15bc211"
+    },
+    "cross-budget": {
+      "method": "R_Fixed95",
+      "episodes": 1500,
+      "steps": "part2_stepcount/s3a_same_step_measurement/outputs/20261213T231613_cross_budget_aomdp_karine_retry1/formal_steps.csv.gz",
+      "steps_sha256": "15153f2e46aae9a413e689b4493742402e02ebc36765824a8c06600637703a62",
+      "config": "part2_stepcount/s3a_same_step_measurement/outputs/20261213T231613_cross_budget_aomdp_karine_retry1/CONFIG_EXECUTION_FROZEN.json",
+      "config_sha256": "119368a4003a4c805b3c12a40bc25292d93f55eaada90fe803c6cb26de2e136a"
+    }
+  },
+  "uncompressed_csv_sha256": "248b2029d8658808b2629eae2ab5882e6f01a6ad28b49a94198b5843440eedb4"
+}

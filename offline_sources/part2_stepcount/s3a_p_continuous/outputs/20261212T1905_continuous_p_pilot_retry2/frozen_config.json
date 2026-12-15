@@ -1,0 +1,161 @@
+{
+  "status": "completed",
+  "experiment": "s3a_p_medium_noise_continuous_probability_increment_pilot",
+  "reference": {
+    "s3a_spec": "part2_stepcount/docs/S3A_SPEC.md",
+    "s3a_config": "part2_stepcount/configs/s3a.json",
+    "condition": "P_medium_noise",
+    "sigma": 0.4,
+    "upstream_commit": "1a31610d701e2db1fa4e0ca5221f355c5b2b409e",
+    "historical_fixed_rule_context": {
+      "report": "part2_stepcount/s3a_dqn_fixed_rules/outputs/20261206T130300_fixed_rules_retry2/REPORT.md",
+      "dqn_minus_enhanced_fixed_rule_raw_reward": 471.584,
+      "units": "raw cumulative simulated steps per episode",
+      "use": "background_only_not_pooled_or_used_as_this_pilot_comparator"
+    }
+  },
+  "observation": {
+    "fields": [
+      "P_slot",
+      "L",
+      "H",
+      "D",
+      "tau"
+    ],
+    "shape": [
+      5
+    ],
+    "dtype": "float32",
+    "range": [
+      0.0,
+      1.0
+    ],
+    "L_formula": "float(P > 0.5)",
+    "reset_expected_example": [
+      0.5,
+      0.0,
+      0.1,
+      0.1,
+      1.0
+    ],
+    "group_A": {
+      "name": "binary_label_only",
+      "P_slot": 0.5
+    },
+    "group_B": {
+      "name": "continuous_probability",
+      "P_slot": "current_raw_P"
+    },
+    "both_groups_include_L": true,
+    "both_groups_remove_P_times_H": true,
+    "real_C_policy_visible": false
+  },
+  "actions": {
+    "0": "wait",
+    "1": "generic_message",
+    "2": "context_0_customized",
+    "3": "context_1_customized",
+    "correct_custom_action": "2 + true_C"
+  },
+  "environment": {
+    "unchanged": true,
+    "n_version": 0,
+    "max_decisions": 51,
+    "disengagement_threshold_D": 0.99,
+    "terminal_step_reward": 0.0,
+    "training_reward_scale": 100.0,
+    "primary_evaluation_reward": "sum(raw simulated step reward)"
+  },
+  "training": {
+    "from_scratch": true,
+    "reuse_checkpoint": false,
+    "repeats_per_group": 5,
+    "steps_per_model": 10000,
+    "total_models": 10,
+    "total_environment_steps": 100000,
+    "evaluation_episodes_per_repeat": 30,
+    "evaluation_episodes_per_group": 150,
+    "dqn": {
+      "library": "stable-baselines3==2.4.1",
+      "policy": "MlpPolicy",
+      "net_arch": [
+        64,
+        64
+      ],
+      "gamma": 1.0,
+      "learning_rate": 0.0005,
+      "buffer_size": 100000,
+      "learning_starts": 1000,
+      "batch_size": 64,
+      "train_freq": 4,
+      "gradient_steps": 1,
+      "target_update_interval": 1000,
+      "tau": 1.0,
+      "exploration_fraction": 0.3,
+      "exploration_initial_eps": 1.0,
+      "exploration_final_eps": 0.05,
+      "max_grad_norm": 10,
+      "device": "cpu",
+      "torch_threads": 1
+    }
+  },
+  "seed_plan_proposal": {
+    "train_environment": "1200000000 + repeat",
+    "dqn_initialization_exploration": "1201000000 + repeat",
+    "paired_evaluation_environment": "1202000000 + 100*repeat + episode",
+    "repeat_range": [
+      0,
+      4
+    ],
+    "episode_range": [
+      0,
+      29
+    ],
+    "same_train_seeds_A_B_within_repeat": true,
+    "same_evaluation_seeds_A_B_within_repeat": true,
+    "evaluation_blocks_disjoint_across_repeats": true,
+    "proposed_seed_count": 160,
+    "proposed_unique_seed_count": 160,
+    "historical_seed_values_scanned": 38535,
+    "historical_overlap_found": false,
+    "must_reexpand_and_reaudit_before_run": true,
+    "retry_block_reason": "The previous implementation attempt consumed the original first training seed before an evaluation logging-key error; use a fresh independent block for the complete pilot.",
+    "active_block": {
+      "reason": "Fresh block after two implementation runs were stopped before a complete pilot; no result from those runs is reused.",
+      "train_environment_base": 1210000000,
+      "dqn_base": 1211000000,
+      "evaluation_base": 1212000000,
+      "evaluation_per_repeat": 100,
+      "smoke_seed": 1213000000
+    }
+  },
+  "smoke_seed": 1213000000,
+  "active_seed_block": {
+    "reason": "Fresh block after two implementation runs were stopped before a complete pilot; no result from those runs is reused.",
+    "train_environment_base": 1210000000,
+    "dqn_base": 1211000000,
+    "evaluation_base": 1212000000,
+    "evaluation_per_repeat": 100,
+    "smoke_seed": 1213000000
+  },
+  "analysis": {
+    "primary_metric": "episode raw cumulative simulated step reward",
+    "primary_contrast": "B_minus_A",
+    "statistical_unit": "paired independent DQN training repeat",
+    "within_repeat": "mean of 30 paired evaluation episode differences",
+    "confidence_interval": "two-sided paired t 95 percent, df=4",
+    "message_count": "count(action != 0)",
+    "message_rate_per_100_steps": "100 * message_count / actual decisions lived",
+    "tailored_match": "correct tailored messages / all tailored messages; correct iff action == 2 + true_C; N/A if denominator is zero",
+    "strict_early_exit": "terminated for D>=0.99 before the 51st decision",
+    "episode_length": "number of actual decision steps"
+  },
+  "pre_run_smoke_checks": [
+    "A observation invariant to within-side P changes",
+    "B probability slot tracks raw P; L identical within side",
+    "P=0.5 boundary follows explicit user L formula",
+    "same action sequence leaves raw S3A transitions and reward unchanged",
+    "C/P/RNG shared-prefix pairing verified",
+    "hidden C not present in policy observation/info"
+  ]
+}

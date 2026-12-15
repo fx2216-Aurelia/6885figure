@@ -1,0 +1,89 @@
+{
+  "effects": [
+    {
+      "contrast": "C\u2212B",
+      "models": [
+        -13.463369624643224,
+        0.8749977949597748,
+        17.695186182567966,
+        -8.614473033872645,
+        10.040893921923269
+      ],
+      "mean": 1.306647048187028,
+      "lo": -14.662614920382763,
+      "hi": 17.27590901675682
+    },
+    {
+      "contrast": "B\u2212A",
+      "models": [
+        -3.4991879585859755,
+        6.213171544760929,
+        7.371845955456589,
+        -5.642858484293636,
+        -21.736327905233566
+      ],
+      "mean": -3.458671369579132,
+      "lo": -18.014364490698114,
+      "hi": 11.09702175153985
+    },
+    {
+      "contrast": "C\u2212A",
+      "models": [
+        -16.962557583229202,
+        7.088169339720704,
+        25.06703213802455,
+        -14.257331518166282,
+        -11.695433983310297
+      ],
+      "mean": -2.1520243213921053,
+      "lo": -24.39155099411349,
+      "hi": 20.08750235132928
+    }
+  ],
+  "controller_action_counts": {
+    "A": {
+      "wait": 34,
+      "correct": 39,
+      "wrong": 2
+    },
+    "B": {
+      "correct": 59,
+      "wait": 13,
+      "wrong": 3
+    },
+    "C": {
+      "wait": 28,
+      "correct": 41,
+      "wrong": 6
+    }
+  },
+  "correction_diagnostics": {
+    "A": {
+      "gate_controller_agree": 55,
+      "futures": 1500,
+      "wrong_to_correct": 4,
+      "wrong_to_wait": 19,
+      "correct_to_wrong": 2,
+      "initial_correct_futures": 780,
+      "initial_wrong_futures": 40
+    },
+    "B": {
+      "gate_controller_agree": 62,
+      "futures": 1500,
+      "initial_correct_futures": 1180,
+      "wrong_to_correct": 3,
+      "wrong_to_wait": 29,
+      "correct_to_wrong": 2,
+      "initial_wrong_futures": 60
+    },
+    "C": {
+      "gate_controller_agree": 47,
+      "futures": 1500,
+      "wrong_to_correct": 26,
+      "wrong_to_wait": 52,
+      "correct_to_wrong": 7,
+      "initial_correct_futures": 820,
+      "initial_wrong_futures": 120
+    }
+  }
+}

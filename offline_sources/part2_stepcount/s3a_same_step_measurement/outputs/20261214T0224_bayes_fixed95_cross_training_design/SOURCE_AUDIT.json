@@ -1,0 +1,88 @@
+{
+  "git_head": "unborn repository (git rev-parse HEAD reported no HEAD)",
+  "git_status_short_before_design": "A  .idea/.gitignore\nA  .idea/misc.xml\nA  .idea/modules.xml\nA  .idea/vcs.xml\nA  neurosync_v5_clean.iml\n?? .gitignore\n?? README.md\n?? configs/\n?? docs/\n?? hardware_handoff/\n?? integration_replay/\n?? outputs/\n?? part2_stepcount/\n?? pytest.ini\n?? requirements.txt\n?? scripts/\n?? src/\n?? tests/\n?? website_reminder_rl/",
+  "git_status_short_observed": "A  .idea/.gitignore\nA  .idea/misc.xml\nA  .idea/modules.xml\nA  .idea/vcs.xml\nA  neurosync_v5_clean.iml\n?? .gitignore\n?? README.md\n?? configs/\n?? docs/\n?? hardware_handoff/\n?? integration_replay/\n?? outputs/\n?? part2_stepcount/\n?? pytest.ini\n?? reminder_control/\n?? remote_inference_handoff/\n?? requirements.txt\n?? scripts/\n?? src/\n?? tests/\n?? website_reminder_rl/\n",
+  "staged_patch_sha256": "4fcbb4748add626321daf61968fdc284422803fd4a7c9c21402a6d66a778f750",
+  "git_index_sha256": "2fc717c217cdf200a6ebc31bd7d8e511d437ec387d3c2f72fb1dd2654da0f9c2",
+  "preexisting_staged_files": [
+    ".idea/.gitignore",
+    ".idea/misc.xml",
+    ".idea/modules.xml",
+    ".idea/vcs.xml",
+    "neurosync_v5_clean.iml"
+  ],
+  "protected_source_and_checkpoint_sha256": {
+    "part2_stepcount/s3a_p_continuous/scripts/run_continuous_p_pilot.py": {
+      "sha256": "e9bb726880ccf999b6cea16adc6a48b48404dfa47c1267c0f3198ea241c2cf03",
+      "size_bytes": 19963
+    },
+    "part2_stepcount/s3a_p_continuous/configs/continuous_p_pilot_draft.json": {
+      "sha256": "2f381187c2dd805c32b7bfc6ffbeef09ba311ae8227705b525c9dce4b5631d5f",
+      "size_bytes": 5016
+    },
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/frozen_config.json": {
+      "sha256": "1534f5cd07a782ce61fd45337c4de6c533dde7a9015c5f06ea7437af26840fcb",
+      "size_bytes": 5296
+    },
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/REPORT.md": {
+      "sha256": "d76d56792386c869a186ae28fe19cc49b140826a275a6104a149fbb8dd3c98d5",
+      "size_bytes": 4697
+    },
+    "part2_stepcount/s3a_same_step_measurement/scripts/run_bayes_veto.py": {
+      "sha256": "292239f4456e7f04d6417199cfba4590bd53bbb41caa7335a9e1427f524bedca",
+      "size_bytes": 32838
+    },
+    "part2_stepcount/s3a_same_step_measurement/scripts/run_unknown_rho_calibration.py": {
+      "sha256": "ce423da27982e99c28e61432f29e9c10bfaf302fc127974a2cfe0b84cd604728",
+      "size_bytes": 50945
+    },
+    "part2_stepcount/src/s2_stepcount/runner.py": {
+      "sha256": "d9d2ce3aa1760559d41929ef4b5fda746104b3dc56999489ffd528e83904f9bd",
+      "size_bytes": 5373
+    },
+    "part2_stepcount/src/s3_stepcount/adapter.py": {
+      "sha256": "f1e7b5bcda89aba98a7c4e40f6728effe58c67de856e7fc9fb740623e63e0b24",
+      "size_bytes": 4959
+    },
+    "part2_stepcount/src/s3_stepcount/views.py": {
+      "sha256": "e933568eba3f306d3342c93a8deefba0716b31614c23bf7835837a7c5a5a6fc5",
+      "size_bytes": 3391
+    },
+    "part2_stepcount/upstream/StepCountJITAI/StepCountJITAI/envs.py": {
+      "sha256": "9751725e120ed50b848f7b0dcfae436150ac60a58da70c35c3d3f11dd2621d2a",
+      "size_bytes": 15576
+    },
+    "part2_stepcount/configs/s3a.json": {
+      "sha256": "770a5873c66e2e3575c4853ce5d1190c9638666ae1352b05cd11f733947c4075",
+      "size_bytes": 5342
+    },
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261213T1015_vr_full_episode/R_thresholds_frozen.json": {
+      "sha256": "8e189fbfde5d607cf91a263662488d00fd176a9da9201082ddd889df972bb168",
+      "size_bytes": 2246
+    },
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r0.zip": {
+      "sha256": "bee647b5a1ef939876202f8aee0378e4562d41d5b9b39144a27e3ca8c059d467",
+      "size_bytes": 103264
+    },
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r1.zip": {
+      "sha256": "2fafdd651ab18a06bcdbb3b09b2e4101a0790a562c68ced3e4d8b5fa42230219",
+      "size_bytes": 103260
+    },
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r2.zip": {
+      "sha256": "f55cacddf9e64744ff70716552baf20e2a5858befa7e37195361cfc54a6c2274",
+      "size_bytes": 103260
+    },
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r3.zip": {
+      "sha256": "b0a2e403ba26fdf3c0ba828e2bda86570f63793d630ebc0af8dcaf517081b16e",
+      "size_bytes": 103264
+    },
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r4.zip": {
+      "sha256": "79f6df3960c620fc73556e56bc9ae6e8bafd1b9af85e07cfc0b0520898679a7f",
+      "size_bytes": 103260
+    }
+  },
+  "no_existing_file_modified": true,
+  "git_index_sha256_after_design": "2fc717c217cdf200a6ebc31bd7d8e511d437ec387d3c2f72fb1dd2654da0f9c2",
+  "staged_patch_sha256_after_design": "4fcbb4748add626321daf61968fdc284422803fd4a7c9c21402a6d66a778f750",
+  "staged_and_index_unchanged": true
+}

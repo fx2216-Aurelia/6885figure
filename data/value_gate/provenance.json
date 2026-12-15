@@ -1,0 +1,43 @@
+{
+  "run_id": "20261215T084559_measurement_value_gate_recovery1",
+  "source_directory": "part2_stepcount/s3a_same_step_measurement/outputs/20261215T084559_measurement_value_gate_recovery1",
+  "evidence": "Byte-for-byte copies of selected simulation artifacts. The final development and formal files use the post-audit fits. No checkpoints, raw simulator snapshots or Python runtime are required for the offline checks.",
+  "timing_discrepancy": {
+    "frozen_configuration": [
+      5,
+      25,
+      45
+    ],
+    "observed_early_t": "1 + (episode % 5)",
+    "observed_middle_t": 25,
+    "observed_late_t": 45,
+    "snapshot_counts_by_t": {
+      "1": 40,
+      "2": 40,
+      "3": 40,
+      "4": 40,
+      "5": 40,
+      "25": 195,
+      "45": 194
+    },
+    "early_snapshots_different_from_plan": 160
+  },
+  "formal_summary_source": "independent_recompute.json names formal_episodes.csv and formal_steps.csv.gz. At export the episode bytes and decompressed step bytes were identical to the corresponding post-audit files.",
+  "uncompressed_formal_steps_sha256": "c2a33d4ac0c0c04c420b224f98ddd19e3b13ab6a532d1674020391ab75928dbf",
+  "unbundled_runner_sha256": "af47013c104850647e95fdb92a80c192d15b3f09f5b98c3d2b2829cbd5e87060",
+  "files_sha256": {
+    "CONFIG_EXECUTION_FROZEN.json": "565f79267ee139b3f21b640f3d396df1cbc9fe36d60a0408b8c06707c7c3f4be",
+    "checkpoint_hashes_source.json": "068fe85f17cd85bacc9d28ac6a3b4ef7c0ac5af4ddee3a6825ade23053c7eb99",
+    "development_candidate_episodes_postaudit.csv": "9bac5133c0e9659f586eeeab03a451e7510800a4b88cf17e7b5f3c09400590a4",
+    "fitted_regressors_postaudit.json": "39c2fa1692909643fdc07cd69fc3fed6f5f197cb6972ecfd3317935314eabfc2",
+    "formal_episodes_postaudit.csv": "09c2226c171fcfa2f22126d20784f8abcfa83ebab3ea18e1fcb6e1add9666b17",
+    "formal_steps_postaudit.csv.gz": "d7c63818a2a57ef1cf8788d0fbdfe1873c76dc25b022c34ffcd000a4526a3bf0",
+    "independent_recompute.json": "e45f1afdbb8fca2cb84d83b01cfe4d4700eba49d1282cf6250d633d2e1dcb598",
+    "label_future_pairs.csv.gz": "49965c84fe8216dba157bf0fd94d350f8459172f5be89e58e8f4704bfaa8912c",
+    "label_noise_diagnostic.csv": "2e660e07b6e4d647a88e7fdc3254ede85758a1c469a1153ce381ed15ec98799e",
+    "label_noise_rank_stability.csv": "5570de6308d94246638edeadb2b4d7d5ad191d7fbe45682f45efe77d4c6e6da3",
+    "labels_independent_audit.json": "eb09fc506474d0af225630d4ea67d48c0be455f349aa4e2f63f32f5f33201339",
+    "thresholds_frozen_postaudit.csv": "08a57d7fee17ec62afe68282ee7e3db504c796cb505e11d8b3cbf9daf6dcade5",
+    "training_labels.csv": "be7e9f2e9c452890466b1687a60b0dbab72671cf4fb3500f17421633c00ee0c5"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "protected_file_count": 27,
+  "changed": [],
+  "missing": [],
+  "git_index_unchanged": true,
+  "staged_patch_unchanged": true,
+  "git_status_short_after": "A  .idea/.gitignore\nA  .idea/misc.xml\nA  .idea/modules.xml\nA  .idea/vcs.xml\nA  neurosync_v5_clean.iml\n?? .gitignore\n?? README.md\n?? configs/\n?? docs/\n?? hardware_handoff/\n?? integration_replay/\n?? outputs/\n?? part2_stepcount/\n?? pytest.ini\n?? reminder_control/\n?? remote_inference_handoff/\n?? requirements.txt\n?? scripts/\n?? src/\n?? tests/\n?? website_reminder_rl/\n"
+}

@@ -1,0 +1,64 @@
+{
+  "status": "frozen_before_formal_test",
+  "thresholds_by_checkpoint": {
+    "0": {
+      "repeat": 0,
+      "R_threshold": 0.16,
+      "R_dev_mean_measurements": 3.0,
+      "V_threshold": 0.1475,
+      "V_custom_threshold": 0.1125,
+      "V_custom_dev_mean_measurements": 2.99,
+      "development_gap_Vcustom_minus_R": -0.009999999999999787,
+      "candidate_count": 27,
+      "selection_rule": "counts only: min absolute use gap; ties higher threshold, then lower use, then ascending threshold"
+    },
+    "1": {
+      "repeat": 1,
+      "R_threshold": 0.13,
+      "R_dev_mean_measurements": 3.15,
+      "V_threshold": 0.13,
+      "V_custom_threshold": 0.1125,
+      "V_custom_dev_mean_measurements": 3.18,
+      "development_gap_Vcustom_minus_R": 0.03000000000000025,
+      "candidate_count": 27,
+      "selection_rule": "counts only: min absolute use gap; ties higher threshold, then lower use, then ascending threshold"
+    },
+    "2": {
+      "repeat": 2,
+      "R_threshold": 0.19,
+      "R_dev_mean_measurements": 3.04,
+      "V_threshold": 0.1575,
+      "V_custom_threshold": 0.1625,
+      "V_custom_dev_mean_measurements": 3.04,
+      "development_gap_Vcustom_minus_R": 0.0,
+      "candidate_count": 43,
+      "selection_rule": "counts only: min absolute use gap; ties higher threshold, then lower use, then ascending threshold"
+    },
+    "3": {
+      "repeat": 3,
+      "R_threshold": 0.14,
+      "R_dev_mean_measurements": 2.95,
+      "V_threshold": 0.1175,
+      "V_custom_threshold": 0.0925,
+      "V_custom_dev_mean_measurements": 2.9,
+      "development_gap_Vcustom_minus_R": -0.050000000000000266,
+      "candidate_count": 27,
+      "selection_rule": "counts only: min absolute use gap; ties higher threshold, then lower use, then ascending threshold"
+    },
+    "4": {
+      "repeat": 4,
+      "R_threshold": 0.12,
+      "R_dev_mean_measurements": 3.05,
+      "V_threshold": 0.13,
+      "V_custom_threshold": 0.1075,
+      "V_custom_dev_mean_measurements": 3.04,
+      "development_gap_Vcustom_minus_R": -0.009999999999999787,
+      "candidate_count": 27,
+      "selection_rule": "counts only: min absolute use gap; ties higher threshold, then lower use, then ascending threshold"
+    }
+  },
+  "selection_input": "development actual measurement counts only",
+  "formal_results_used": false,
+  "candidate_summary_sha256": "8ae2c6d7a37b5cf5104a9a73ed3d758fe5f480843f50c6e6ba45df70ceb037e1",
+  "candidate_episode_sha256": "084cff18c3fe151bc76de3801137fe750fae5e56386d5fa9847079247977fa44"
+}

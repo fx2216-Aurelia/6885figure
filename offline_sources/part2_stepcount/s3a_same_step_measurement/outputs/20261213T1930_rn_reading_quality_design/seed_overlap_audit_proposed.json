@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "proposed_count": 52520,
+  "unique_count": 52520,
+  "historical_distinct_seed_values": 700544,
+  "historical_source_files": 801,
+  "overlap": [],
+  "unreadable_sources": [],
+  "method": "9-10 digit token scan of text/code outside this task (virtualenv/build excluded), plus all prior task seed CSVs; current design reservation excluded",
+  "note": "design-stage audit only; repeat after approval before smoke"
+}

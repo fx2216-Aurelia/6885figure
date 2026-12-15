@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "proposed_rows": 6091,
+  "proposed_unique": 6091,
+  "historical_unique_values": 1942734,
+  "historical_source_files": 1584,
+  "overlap": [],
+  "unreadable_sources": [],
+  "scan": "9-10 digit values scanned in project text/config/result documents; gzip text files decompressed before scanning; existing task seed CSV seed columns parsed explicitly; current design excluded",
+  "caveat": "design-stage audit only; repeat after final configuration freeze before execution"
+}

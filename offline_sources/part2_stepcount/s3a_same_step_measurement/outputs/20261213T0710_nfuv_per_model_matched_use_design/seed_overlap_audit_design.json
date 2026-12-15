@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "proposed_count": 154504,
+  "proposed_unique": 154504,
+  "historical_distinct_values": 184555,
+  "historical_source_files": 922,
+  "overlap": [],
+  "unreadable": [],
+  "method": "repository scan with virtualenvs excluded; design-stage only, repeat immediately before execution"
+}

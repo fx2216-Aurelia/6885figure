@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "base_manifest_rows": 1041236,
+  "addendum_rows": 49530,
+  "combined_rows": 1090766,
+  "combined_unique_seed_count": 1090766,
+  "historical_seed_value_count": 1499829,
+  "historical_source_file_count": 1747,
+  "combined_historical_overlap_count": 0,
+  "internal_overlap_count": 0,
+  "uint32_valid": true,
+  "addendum_blocks": {
+    "smoke_actual_read_innovation": {
+      "base": 2500000000,
+      "count": 1530
+    },
+    "smoke_planner_rollout": {
+      "base": 2500101530,
+      "count": 48000
+    }
+  },
+  "base_manifest_sha256": "4287cf3f397e3adae674acafdc4c2acaa50ce909212b84d53f49212b80e9a249",
+  "addendum_manifest_sha256": "b1cf533bebb5969a62ba44e748b55409394ee6a1f801f32fa572cd1096100f6f",
+  "karine_sb3_seeds": [
+    1800020060,
+    2031241261,
+    2031241262,
+    2031241263,
+    2031241264,
+    2031241265
+  ],
+  "karine_sb3_range_valid": true,
+  "unreadable_sources": [],
+  "smoke_and_timing_separate_from_dev_formal": true,
+  "planner_seed_key": "(scene_index,t,rollout_index); no branch index"
+}

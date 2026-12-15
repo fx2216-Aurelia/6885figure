@@ -1,0 +1,12 @@
+{
+  "status": "completed_and_audited",
+  "seed_audit": "passed",
+  "smoke": "passed",
+  "small_summary_report": "passed",
+  "thresholds_frozen_before_formal": true,
+  "formal": "completed_from_existing_run",
+  "saved_csv_reconciliation": "passed",
+  "training": false,
+  "model_updates": 0,
+  "note": "Final linear audit performed on existing outputs; no strategy rerun."
+}

@@ -1,0 +1,251 @@
+\documentclass[10pt]{article}
+\usepackage{times,amsmath,amssymb,booktabs,graphicx,float}
+\usepackage[T1]{fontenc}
+\ifdefined\XeTeXversion
+  \newcommand{\filecmd}[1]{{\fontencoding{TU}\fontfamily{lmtt}\selectfont #1}}
+\else
+  \newcommand{\filecmd}[1]{\texttt{#1}}
+\fi
+\usepackage[margin=0.92in]{geometry}
+\DeclareMathSizes{10}{10}{7}{7}
+\DeclareMathSizes{9}{9}{7}{7}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.5pt}
+\raggedbottom
+\hypersetup{pdftitle={Supplementary Methods for Action-Conditioned Context Acquisition for Budgeted Adaptive Reminders},pdfauthor={Aurelia Xia},pdfsubject={ELEN E6885 Final Project}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\methodR}{\mathrm R}
+\newcommand{\reprozip}{\href{https://github.com/fx2216-Aurelia/6885figure/releases/download/v6.0.0/NeuroSync_E6885_Course_v6_LaTeX_and_Reproduction.zip}{course archive}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\begin{document}
+\begin{center}
+{\large Supplementary Methods \enspace$\cdot$\enspace ELEN E6885 Final Project\par}
+\vspace{7pt}
+{\LARGE\bfseries Action-Conditioned Context Acquisition\\for Budgeted Adaptive Reminders\par}
+\vspace{8pt}
+{\large Aurelia Xia \quad Columbia University\par}
+\end{center}
+
+\section{Conditional Likelihood for a Noisy Second Reading}
+\label{sec:llr}
+Let $C\in\{0,1\}$ be the current context, with prior probability $1/2$. The channel model uses $(X_1,X_2)\mid C=c$ jointly Gaussian with mean $(c,c)$, standard deviations $(\sigma_1,\sigma_2)$, and correlation $\rho$. The first posterior satisfies $\logit p=(x_1-1/2)/\sigma_1^2$. The implementation uses the high-precision source posterior to reconstruct the first reading and the policy probability as the prior log odds for fusion. It computes a new decision label from the updated, clipped probability.
+
+The conditional distribution has mean $\mu_c=c+\rho(\sigma_2/\sigma_1)(x_1-c)$ and variance $v=\sigma_2^2(1-\rho^2)$. Define $y=x_2-\rho(\sigma_2/\sigma_1)x_1$ and $\kappa=1-\rho\sigma_2/\sigma_1$. Since the conditional means of $y$ are $0$ and $\kappa$, Bayes' rule gives
+\begin{align}
+\logit p^+ - \logit p
+ &= \log\frac{f(x_2\mid x_1,C=1)}{f(x_2\mid x_1,C=0)}
+ = \frac{y^2-(y-\kappa)^2}{2v}
+ = \frac{\kappa(y-\kappa/2)}{v}.
+\end{align}
+For equal marginal standard deviations $\sigma_1=\sigma_2=\sigma$, this reduces to
+$(x_2-\rho x_1-(1-\rho)/2)\big/\{\sigma^2(1+\rho)\}$, the update in the main text. For equal noise levels, independent readings contribute $(x_2-1/2)/\sigma^2$ to log odds. The quality sweep uses each condition's likelihood. Both active cross-budget arms use Fixed95, assuming $\rho=0.95$ when $\rho_\star=0.40$. With equal variances and exact first-read log-odds, the updated value is $(x_1+x_2-1)/\{\sigma^2(1+\rho)\}$. Holding the same readings fixed, Fixed95 scales the magnitude to $1.40/1.95$ of the correctly specified update before implementation clipping. Policy-level returns can respond differently.
+
+\section{The Value of Information Under a Hard Cap}
+At belief state $s$ with $b$ reads left, $J_t$ is the optimal value before querying and $F_t$ the value of acting immediately. For a feasible query with direct cost $\lambda$,
+\begin{align}
+F_t(s,b)&=\max_a \E\!\left[r_t+\mathbf 1[\text{episode continues}]J_{t+1}(s',b)\mid s,a\right],\\
+J_t(s,b)&=\max\left\{F_t(s,b),\ \E[F_t(s^+,b-1)\mid s]-\lambda\right\}.
+\end{align}
+Here $s'$ includes the next first reading, while $s^+$ incorporates additional evidence at the current time. An infeasible query leaves only the first branch. A query cannot be repeated at the same decision. Adding and subtracting $\E[F_t(s^+,b)\mid s]$ in the difference between branches gives Eq.~(1) of the paper.
+
+With correct beliefs, the controller could ignore a free signal at fixed future capacity, so the information term is nonnegative. An extra available read can always be left unused, making the opportunity cost nonnegative as well. Neither argument guarantees a positive net gain for a frozen neural policy.
+
+\paragraph{Frozen-network score.}
+For proposal $a_g$ and hypothetical post-read observation $\tilde o$, the score samples the expectation
+\begin{equation}
+S(o)=\E_{\tilde o\mid o}\!\left[\max_a Q(\tilde o,a)-Q(\tilde o,a_g)\right].
+\end{equation}
+The score is zero if the proposal remains optimal almost surely. It ignores the opportunity cost of a read. In checkpoint order, the uncertainty radii are $(.11,.10,.10,.11,.11)$. The Q thresholds are $(.1475,.13,.1575,.1175,.13)$ for all proposals and $(.1125,.1125,.1625,.0925,.1075)$ for tailored proposals.
+\newpage
+\section{Simulator, Controllers and Evaluation Protocol}
+\paragraph{State and transitions.}
+At reset, $C_0=0$, $H_0=D_0=0.1$ and $p_0=0.5$ is a placeholder. From $t=1$ onward, contexts are independent Bernoulli draws with probability $1/2$. The standard deviation of the first measurement is $0.4$. We use $\tau_t=(51-t)/51$. With $H'=H_{t+1}$ and $D'=D_{t+1}$, the simulator updates the behavioral state as follows.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Executed action & $H'$ & $D'$ & Activity coefficient $g$\\
+\midrule
+Wait & $0.9H_t$ & $D_t$ & 0 \\
+Generic & $\min(1,H_t+0.05)$ & $0.9D_t$ & 50 \\
+Tailored, matched & $\min(1,H_t+0.05)$ & $0.9D_t$ & 200 \\
+Tailored, mismatched & $\min(1,H_t+0.05)$ & $\min(1,D_t+0.4)$ & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+If $D'\geq 0.99$ or $t=50$, the episode ends and $r_t=0$. Otherwise $r_t=0.1+(1-H')g$. A decision at $t=50$ still consumes a read if the gate requests one. The terminal reward is independent of that decision. Strict early exit means fewer than 51 executed decisions.
+
+\paragraph{Frozen networks.}
+Each continuous-posterior network takes the vector $[p,\mathbf 1[p>1/2],H,D,\tau]$. Each used 10,000 training steps. The target for a transition $(o,a,r,o',d)$ was
+\[
+y=r_{\rm raw}/100+(1-d)\max_{a'}Q_{\bar\theta}(o',a').
+\]
+With discount one, training used two 64-unit hidden layers, a replay capacity of $10^5$, learning rate $5\times10^{-4}$, batch size 64, one gradient update per four steps after the first 1,000 steps and a target update interval of 1,000 steps. Evaluation uses greedy actions and unscaled rewards. Fixed95 studies retain the proposal DQN and use a separately trained execution DQN.
+
+\paragraph{Matching actual use.}
+For each model, the uncertainty and Q selectors were calibrated on 100 development episodes to minimize the read-count gap among settings with both means in $[2.75,3.25]$. The risk gate matched frozen Q use on 100 fresh development episodes, with ties favoring higher thresholds and then lower use. The risk thresholds are $0.16, 0.13, 0.19, 0.14, 0.12$ in checkpoint order. Tailored-only Q scoring was calibrated separately to gate use. These fixed-rule calibrations used counts only. On held-out episodes, main Table~1 marks a model as matched if its mean counts differ by at most $0.25$. No models were excluded.
+
+\paragraph{Planning and passive control.}
+At each feasible time, the planner draws a root context from the visible posterior for each of 32 paired rollouts. It generates and fuses hypothetical readings with $\rho=0.95$, without access to the live context or future innovations. A query spends one read. Both simulated branches follow the gate thereafter, while the live policy replans. Among thresholds $\{0,5,10\}$, zero maximized mean return across the five models on 20 cap-five development scenarios per model. Testing uses 100 new scenarios per model at all caps.
+
+The passive Karine-style model takes $1-p$, $H$, $D$ and 51 time indicators. Its five dueling DQNs were each trained for 10,000 steps. Model indices pair summaries with the Fixed95 checkpoints. Training seeds, initialization and training trajectories were not matched.
+\begin{table}[H]
+\centering
+\caption{Cross-budget evaluation. Read counts are per episode. The last row weights caps 1 and 3 equally within each model. Return differences are in simulated steps per episode.}
+\label{tab:budget}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Cap & Planner reads & Risk reads & Planner $-$ risk & Descriptive 95\% interval\\
+\midrule
+1 & 1.000 & 0.960 & $+3.071$ & $[-17.866,24.007]$\\
+3 & 2.978 & 2.478 & $+0.061$ & $[-23.096,23.217]$\\
+5 & 4.724 & 3.278 & $+11.046$ & $[-21.029,43.121]$\\
+1 and 3 & 1.989 & 1.719 & $+1.566$ & $[-16.104,19.236]$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\newpage
+\section{A Finite-Sample Bound on Directional Scoring}
+\paragraph{Eligibility and matching thresholds.}
+For $t\geq1$ and $b_t>0$, we score the same tailored proposals under $\mathrm R$ and $\mathrm U_T$ using the pre-query posterior. With $u=\min(p,1-p)$, the risk is $u$ for a modal target and $1-u$ otherwise. In the latter case $q>1/2>\theta_i$, so only $u\leq\theta_i$ separates the decisions. The diagnostic is post hoc. It uses no new threshold search or unobserved outcomes.
+
+\begin{table}[H]
+\centering
+\caption{Trigger audit on $\mathrm R$ histories. Opposite counts proposals targeting the less probable context. The $\mathrm R$ and $\mathrm U_T$ columns count requests on those logged inputs, including all eligible proposals.}
+\label{tab:agreement}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Study & Cap & Episodes & Eligible & Opposite & $\mathrm R$ & $\mathrm U_T$ & Disagree\\
+\midrule
+Independent reads & 5 & 1,000 & 30,020 & 115 & 3,006 & 3,004 & 2\\
+Fixed95 & 1 & 500 & 3,038 & 2 & 480 & 480 & 0\\
+Fixed95 & 3 & 500 & 10,669 & 12 & 1,239 & 1,239 & 0\\
+Fixed95 & 5 & 500 & 15,008 & 29 & 1,639 & 1,639 & 0\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{First disagreement.}
+Give both deterministic policies the same initial state, controller, fusion rule, budget and random draws. Identical query decisions imply identical observations, actions and next states up to the first disagreement $d_j$. Induction identifies $d_j$ from the logged $\mathrm R$ path alone. Without disagreement the returns coincide. Padding rewards with zeros after termination puts each remaining return in $[0,200.1(50-d_j)]$. The difference cannot exceed this interval's length. Summing gives Eq.~(6).
+
+\paragraph{Tighter bound from the recorded state.}
+At checkpoint index 3 (zero-based, $\theta_i=0.14$), the two disagreements occur in episodes 73 and 119. Both have $C_t=1$ and proposal 2. At $t=50$ in episode 119 the reward is zero under either action. In episode 73 at $t=48$, $p=0.870210$. The gate queries and executes action 3. With the same proposal and execution DQN, $\mathrm U_T$ skips and must execute action 2. Both send a message, so both have the same $H_{49}$. Even two mismatches from $D_{48}\approx0.003434$ leave $D_{50}<0.81$, below the exit threshold.
+
+The recorded reward at $t=48$ is $0.1+z$ with $z=200(1-H_{49})\approx36.29934$ for $\mathrm R$, versus $0.1$ for $\mathrm U_T$. At $t=49$, $\mathrm R$ waits. The largest possible bonus for $\mathrm U_T$ is $200(1-H_{49}-0.05)=z-10$. Thus episode 73 contributes between $10$ and $z$ steps to the difference regardless of the unobserved action at $t=49$. Across 1,000 episodes, rounding outward gives
+\[
+0.0100\leq \bar G(\mathrm R)-\bar G(\mathrm U_T)\leq 0.0363,\qquad
+110.4032\leq \bar G(\mathrm U_T)-\bar G(\mathrm N)\leq 110.4296 .
+\]
+The second inequality uses the unrounded batch difference $110.43959930\ldots$. Both bounds condition on these scenarios and zero read charges. They describe no sampling uncertainty.
+
+\section{Equal-Use Single-Query Replay}
+Each model contributes five pools of 30 no-query trajectories, ten targeting each of $t=10,25,40$. We leave unreached targets unfilled. A samples reached snapshots, B samples tailored proposals, and C ranks tailored proposals by risk with stable ID tie-breaking. Every pool meets the common quota of three. Lists are frozen before revealing the second readings.
+
+Each of 196 distinct snapshots supplies 20 paired futures with a common root context, first reading and subsequent innovations. Policies sharing a snapshot reuse its futures. The 3,920 pairs yield 7,840 branches. We average within snapshot, pool and model in turn.
+
+\begin{table}[H]
+\centering
+\caption{Transitions by pre-read controller action. Denominators count futures with that action.}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Transition & Random, all (A) & Random, tailored (B) & Risk, tailored (C)\\
+\midrule
+Mismatched to matched & $4/40$ & $3/60$ & $26/120$ \\
+Mismatched to wait & $19/40$ & $29/60$ & $52/120$ \\
+Matched to mismatched & $2/780$ & $2/1180$ & $7/820$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\newpage
+\section{Action Changes and Episode-Level Accounting}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,trim={0pt 4pt 0pt 0pt},clip]{figures/fig4_actions_by_p.pdf}\par\nointerlineskip
+\caption{Action changes on the 3,006 queried decisions in batch 1. Columns group the initial posterior $p$. The top row shows proposals and the bottom row shows executed actions. Hatching denotes the fraction of all decisions in each bin that switched into an action. Percentages pool five models. No generic reminders occurred at these decisions.}
+\label{fig:actions}
+\end{figure}
+
+\paragraph{Counting switches.}
+The controller switched from context 0 to 1 on 347 queries and from 1 to 0 on 269. A further 166 proposals for context 0 and 82 for context 1 became waits. Thus $616+248=864$ actions changed. Scoring against the hidden context partitions the 616 direction changes into 562 corrections and 54 newly mismatched reminders. Of the 248 switches to waiting, 138 replaced a mismatch. This accounting uses context for evaluation only.
+
+\paragraph{When return accrues.}
+Let $L=\min(T_R,T_N)$ be the shorter executed episode length within a pair. Pad each reward sequence with zeros after termination. The following components sum to the paired return difference.
+\[
+\Delta_{\rm overlap}=\sum_{t=0}^{L-1}(r_t^R-r_t^N),\qquad
+\Delta_{\rm tail}=\sum_{t=L}^{50}(r_t^R-r_t^N).
+\]
+The respective means are $69.738$ $[55.463,84.013]$ and $40.702$ $[2.338,79.066]$. The risk gate runs longer in 36 pairs, no query runs longer in two and 962 have equal lengths. This post hoc partition conditions on realized episode lengths. It cannot separate the effects of earlier actions from those of extra time.
+
+\section{Uncertainty, Read Charges and Reproduction}
+For model means $\bar\delta_i$ we report the equally weighted mean plus or minus $t_{0.975,4}s/\sqrt{5}$, where $s$ is the sample standard deviation of the five estimates. The bands in Figure~2 are pointwise. Repeated decisions, shared scenarios and paired futures do not increase the count of model replicates.
+
+Charging $\lambda$ steps per read changes the paired planner contrast to $\delta-\lambda(M_{\rm planner}-M_{\rm risk})$, with $M$ the number of actual reads. For caps one and three, $\lambda=5$ yields $+0.216$ $[-17.013,17.444]$ and $\lambda=10$ yields $-1.134$ $[-17.963,15.694]$. Both calculations hold policies and trajectories fixed.
+
+\paragraph{Reproduction.}
+Download the \reprozip{} from \href{https://github.com/fx2216-Aurelia/6885figure}{github.com/fx2216-Aurelia/6885f\/{}igure}. In the extracted folder, run \filecmd{python3 verify.py} with Python 3.9 or later. Nine offline checks use saved records to recompute the contrasts, reconcile read counts and verify the bounds and rollout labels. See \filecmd{REPRODUCE.md} for the data sources, figure scripts and optional \href{https://github.com/fx2216-Aurelia/6885figure/releases/download/v6.0.0/NeuroSync_E6885_Research_Logs.zip}{simulation logs}. The checks require no training or simulator installation.
+
+\newpage
+\section{Learning Acquisition Values from Counterfactual Rollouts}
+\label{sec:value}
+\setlength{\intextsep}{6pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{0pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\noindent\textbf{One-read comparison.}
+With $B=1$, the dynamic baseline retains the tailored-proposal filter of $\mathrm R$ and replaces $\theta_i$ by $\operatorname{clip}_{[0,1]}(\theta_i+\alpha_i-\beta_i(b_t/B-\tau_t))$, where $\alpha=(.1,.1,-.1,.1,-.1)$ and $\beta=(.3,.3,.3,.2,.3)$ in model order. All arms use Fixed95 with true $\rho_\star=.40$. The learned gate can query at any feasible decision, including a proposed wait.
+
+\smallskip\noindent\textbf{Sampling and labels.}
+We sampled 589 snapshots from 200 no-query trajectories. The configuration lists $t=5,25,45$. In execution the first time rotated as $1+(\text{episode}\bmod 5)$, followed by 25 and 45 if reached. We held out 20 whole trajectories (four per model, 60 snapshots), leaving 529 for training. Each target is
+\begin{equation}
+\widehat\Delta(s_j)=\frac{1}{K}\sum_{k=1}^{K}\left(G_{j,k}^{\rm query}-G_{j,k}^{\rm skip}\right),\qquad K=16 .
+\end{equation}
+Both branches start from the same latent context, share exogenous draws and generate readings at $\rho_\star$. They then follow dynamic $\mathrm R$ with their remaining budgets. The gate sees neither the latent context nor the second reading.
+
+\smallskip\noindent\textbf{Regression and calibration.}
+Features $\phi_j$ comprise standardized $p,H,D,\tau$, a one-hot vector for the pre-read Fixed95 action $a_j^0$ and its product with raw $p$. The ablation zeros both action blocks. On each model's training set $\mathcal T_i$ we fit
+\begin{equation}
+(\hat c_i,\hat w_i)=\arg\min_{c,w}\;\sum_{j\in\mathcal T_i}
+\left(c+w^\top\phi_j-\widehat\Delta(s_j)\right)^2+\|w\|_2^2 .
+\end{equation}
+The gate queries when $\hat c_i+\hat w_i^\top\phi$ exceeds a threshold. Using 30 development episodes per model, we maximized return within 0.10 reads of dynamic $\mathrm R$ and froze thresholds for 50 paired test episodes per model.
+
+\begin{table}[H]
+\centering
+\caption{Per-episode outcomes for dynamic $\mathrm R$ ($D$), the learned gate ($L$) and its action ablation ($A$).}
+\label{tab:value}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Mean return} &\multicolumn{3}{c}{Mean reads} &\multicolumn{2}{c}{$L-D$} &\multicolumn{2}{c}{$L-A$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+Model & $D$ & $L$ & $A$ & $D$ & $L$ & $A$ & Return & Reads & Return & Reads\\
+\midrule
+M0 & 2893.24 & 2886.71 & 2879.45 & 1.000 & 1.000 & 1.000 & $-6.53$ & 0.00 & $+7.25$ & 0.00 \\
+M1 & 2930.31 & 2812.65 & 2807.07 & 1.000 & 0.920 & 1.000 & $-117.66$ & $-0.08$ & $+5.58$ & $-0.08$ \\
+M2 & 2919.97 & 2922.77 & 2891.26 & 1.000 & 1.000 & 1.000 & $+2.80$ & 0.00 & $+31.50$ & 0.00 \\
+M3 & 2877.26 & 2869.43 & 2875.67 & 0.960 & 1.000 & 1.000 & $-7.82$ & $+0.04$ & $-6.24$ & 0.00 \\
+M4 & 2774.00 & 2772.58 & 2769.78 & 1.000 & 1.000 & 0.780 & $-1.42$ & 0.00 & $+2.80$ & $+0.22$ \\
+\midrule
+Mean & 2878.95 & 2852.83 & 2844.65 & 0.992 & 0.984 & 0.956 & $-26.13$ & $-0.008$ & $+8.18$ & $+0.028$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+\noindent
+Mean differences (95\% intervals) are $-26.13$ $[-89.88,37.62]$ for $L-D$ and $+8.18$ $[-9.25,25.61]$ for $L-A$. Only one model favors $L$ over $D$. The $L-A$ read gap exceeds 0.10 only for M4, limiting attribution to action features. Early exit rates for $D,L,A$ are $3.6\%,4.8\%,5.2\%$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/figS2_value_gate.pdf}
+\small\caption{\textbf{Reliability of counterfactual acquisition values.} (a) Two independent batches of 16 pairs per held-out snapshot. Both axes use the same inverse hyperbolic sine scale in steps. Filled dots agree in sign (28 negative, 4 positive), rings have opposite signs (13 positive in A, 12 in B), and crosses pair zero in A with a negative estimate in B (3). (b) Within-model rank correlations. (c) Paired return differences and the mean with its descriptive 95\% $t$ interval.}
+\label{fig:reliability}
+\end{figure}
+\end{document}

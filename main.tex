@@ -1,0 +1,293 @@
+\documentclass{article}
+\usepackage{graphicx,booktabs,amsmath,amssymb}
+\usepackage{balance,algorithm,algorithmic}
+\DeclareMathSizes{9}{9}{7}{5}
+\usepackage{hyperref}
+\usepackage[accepted]{icml2025}
+\usepackage[T1]{fontenc}
+\urlstyle{same}
+\hypersetup{pdftitle={Action-Conditioned Context Acquisition for Budgeted Adaptive Reminders},pdfauthor={Aurelia Xia},pdfsubject={ELEN E6885 Final Project}}
+\makeatletter
+\renewcommand{\ICML@appearing}{\textit{ELEN E6885 Final Project, Columbia University.}}
+\makeatother
+\icmltitlerunning{Action-Conditioned Context Acquisition for Budgeted Adaptive Reminders}
+\setcounter{dbltopnumber}{1}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\R}{\mathrm{R}}
+\newcommand{\N}{\mathrm{N}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\V}{\mathrm{V}}
+\newcommand{\VC}{\mathrm{V}_{\mathrm{custom}}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\courserepo}{\href{https://github.com/fx2216-Aurelia/6885figure}{https://github.com/fx2216-Aurelia/6885f\/{}igure}}
+
+\begin{document}
+\twocolumn[
+\icmltitle{Action-Conditioned Context Acquisition\texorpdfstring{\\}{ }for Budgeted Adaptive Reminders}
+\begin{icmlauthorlist}
+\icmlauthor{Aurelia Xia}{columbia}
+\end{icmlauthorlist}
+\icmlaffiliation{columbia}{Columbia University}
+\icmlcorrespondingauthor{Aurelia Xia}{fx2216@columbia.edu}
+\vskip .3in
+]
+\fancyhead[C]{\small\bfseries Action-Conditioned Context Acquisition for Budgeted Adaptive Reminders}
+\raggedbottom
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+With a limited sensing budget, a reminder system must decide whether to check a proposed message now or save the reading for later. We study a risk gate that checks only proposed context-specific reminders and updates the posterior using a correlation-aware Bayesian rule. In StepCountJITAI, the gate gains $110.4$ simulated steps per episode over the same controller without queries, using $3.01$ extra readings on average. Yet replacing directional risk with uncertainty on eligible proposals changes only two of $30{,}020$ logged decisions. At fixed thresholds, we bound the resulting mean return difference by $0.04$ steps on these episodes. In separate comparisons, neither online planning nor an exploratory gate trained on paired rollouts shows a clear return advantage over its respective risk baseline.
+\end{abstract}
+
+\section{Introduction}
+Consider two decisions with the same $55\%$ probability of activity context 1. In one, a mobile health app is about to send advice tailored to that context. In the other, it would wait regardless of context. A second reading could reverse the first decision. Resolving the same uncertainty in the second would consume a reading that might be useful later.
+
+The consequences can outlast a single reminder. In StepCountJITAI \citep{Karine2024}, waiting and sending advice for the wrong context earn the same immediate reward on a nonterminal step. Waiting lets habituation subside. A mismatch increases disengagement and can end the episode early.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth,trim={0pt 1pt 0pt 0pt},clip]{figures/architecture_v2.pdf}\par\nointerlineskip
+\caption{One decision in StepCountJITAI. The gate sees a posterior and a proposed action. A query updates the posterior and debits one read before the controller acts. Only the simulator sees the context. The contours and Q values are schematic. The fusion equation assumes equal noise variances, and the gain shown comes from the independent-read comparison.}
+\label{fig:architecture}
+\end{figure*}
+
+A proposed action can inform sensing in two ways. Its \emph{type} determines whether the message depends on context. Its \emph{direction} determines which context would make the message wrong. These roles are easy to conflate. A gate that checks only tailored reminders can improve return even if it almost never uses direction to change its decision. To see why, suppose the proposed reminder always targets the more probable context. Its probability of being wrong is then exactly the probability of the less likely context. In that case, a threshold on mismatch risk is an uncertainty threshold applied only to tailored proposals.
+
+\section{Related Work and Contributions}
+\paragraph{Adaptive interventions.}
+Just-in-time interventions trade immediate benefit against future receptivity \citep{NahumShani2018,Liao2020}. \citet{Karine2023} show how errors in context inference affect learned intervention policies. We freeze the reminder controller within each active comparison and vary when it receives more evidence.
+
+\paragraph{Active observation.}
+\citet{Krale2023} study noiseless observation of a successor state. In \citet{Gao2025}, a measurement can reveal latent state and impose delayed costs. Here the reading is noisy and arrives before the current action. Its errors can correlate with those of the first reading.
+
+In active feature acquisition, \citet{Valancius2024} use a selection oracle and \citet{Meng2026} distill a teacher that ranks features by their effect on prediction error. \citet{Li2025} learn acquisition and task policies jointly. We study which features of a frozen policy's proposal matter when the sensing budget must last an entire episode.
+
+\paragraph{Our contributions.}
+\begin{enumerate}
+\item \textbf{Sensing value (RQ1).} We measure how the return from a second reading changes with its noise and correlation with the first.
+\item \textbf{Action conditioning (RQ2).} We characterize when direction changes a query, bound its return effect on logged episodes and test ranking at equal use in replay.
+\item \textbf{Acquisition value (RQ3).} We test online planning under shared caps and examine how reliably paired rollouts label examples for a learned gate.
+\end{enumerate}
+
+\section{Budgeted Context Acquisition}
+\subsection{Sensing Under a Hard Budget}
+At each decision $t=0,\ldots,50$, a controller can wait, send a generic message, or tailor one to context 0 or 1 (actions $0,1,2,3$). It observes
+$o_t=(p_t,\mathbf{1}[p_t>1/2],H_t,D_t,\tau_t)$,
+where $p_t$ is the posterior for context 1, $H_t$ is habituation, $D_t$ is disengagement and $\tau_t$ is the fraction of time remaining. At reset, $p_0=1/2$ is a placeholder. At $t\geq1$ it can request one additional reading if $b_t>0$. A query $m_t=1$ reduces the remaining budget to $b_{t+1}=b_t-m_t$, with $b_0=B$.
+
+A matched message earns four times the activity bonus of a generic one. Both bonuses decay with habituation. A mismatch increases disengagement by $0.4$ up to a ceiling of one. Reaching $0.99$ ends the episode.
+
+At belief state $s$, let $F_t(s,b)$ be the optimal value of acting now, with $b$ reads available from the next decision onward. Write $s^+$ for the belief state after a second reading. Its net value at a feasible decision is
+\begin{align}
+\Delta_t(s,b)
+ &= \underbrace{\E[F_t(s^+,b)]-F_t(s,b)}_{\text{value of the additional information}}\nonumber\\
+ &\quad-\underbrace{\E[F_t(s^+,b)-F_t(s^+,b-1)]}_{\text{value of retaining one read}}-\lambda .
+\label{eq:budget}
+\end{align}
+Both expectations condition on the current state. The first term holds capacity fixed. The second prices the lost opportunity to query later. The experiments impose a hard cap and set the direct charge $\lambda=0$. The planner approximates the net gain under a fixed continuation policy. Mismatch risk is a heuristic for deciding when a read might change the action.
+
+\subsection{Correlation-Aware Bayesian Updating}
+For $t\geq1$, context $C_t$ is binary with prior $1/2$. Given $C_t=c$, readings $x_1,x_2$ are jointly Gaussian with mean $(c,c)$ and error correlation $\rho_\star$. When both noise standard deviations equal $\sigma=0.4$, an updater assuming correlation $\rho$ uses
+\begin{equation}
+\logit p_t^+=\logit p_t+
+\frac{x_2-\rho x_1-(1-\rho)/2}{\sigma^2(1+\rho)}.
+\label{eq:fusion}
+\end{equation}
+For fixed readings, larger $\rho$ discounts shared evidence. The quality sweep uses the correct likelihood for each channel, including unequal variances (Supplement, Section~S1).
+
+\begin{table*}[!t]
+\centering\small
+\caption{Paired online results. Differences are first minus second, in reads and simulated steps per episode. Rows within a batch share scenarios. Intervals are descriptive 95\% $t$ intervals over five model means. For contrasts calibrated to match use, the last column counts models within 0.25 reads per episode. Batch 5 averages caps 1 and 3 within model.}
+\label{tab:contrasts}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}cllrrrc@{}}
+\toprule
+Batch & Contrast & Selection comparison & Pairs/model & $\Delta$ reads & $\Delta G$ [95\% interval] & Matched\\
+\midrule
+1 & $\R-\N$ & Risk gate vs.\ no query & 200 & $+3.01$ & $+110.4\ [63.3,157.6]$ & -- \\
+2 & $\V-\U$ & Q score vs.\ uncertainty & 200 & $+0.02$ & $+72.2\ [39.8,104.5]$ & $4/5$ \\
+3 & $\R-\V$ & Risk gate vs.\ Q score & 200 & $+0.05$ & $+13.2\ [4.9,21.4]$ & $4/5$ \\
+\midrule
+4 & $\R-\V$ & Risk vs.\ Q, three-arm batch & 200 & $+0.08$ & $+11.8\ [-8.9,32.6]$ & -- \\
+4 & $\VC-\V$ & Tailored vs.\ unrestricted Q & 200 & $+0.02$ & $+13.2\ [2.7,23.8]$ & -- \\
+4 & $\VC-\R$ & Q score vs.\ risk on tailored actions & 200 & $-0.06$ & $+1.4\ [-11.3,14.1]$ & $5/5$ \\
+\midrule
+5 & Planner $-\R$ & Shared Fixed95, caps 1 and 3 & 100/cap & $+0.27$ & $+1.6\ [-16.1,19.2]$ & -- \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Eligibility and Directional Risk}
+A frozen deep Q-network (DQN) proposes $a_g=\arg\max_a Q_g(o_t,a)$. The gate $\R$ admits only tailored proposals. At a feasible time it queries if $q(p_t,a_g)>\theta_i$, where
+\begin{equation}
+q(p,a_g)=
+\begin{cases}
+p,& a_g=2\ \text{(target 0)},\\
+1-p,& a_g=3\ \text{(target 1)}.
+\end{cases}
+\label{eq:risk}
+\end{equation}
+The controller $Q_c$ acts greedily on the original observation or its updated probability and label (Figure~\ref{fig:architecture}, Algorithm~\ref{alg:risk}). Neither DQN observes $C_t$ or $b_t$. At $p=0.9$ and $\theta_i=0.14$, a proposal targeting context 0 triggers a query, while one targeting context 1 does not.
+
+\begin{table}[!t]
+\centering\small
+\caption{Main comparisons. Online rules appear above the line. $\U_T$ is a post hoc diagnostic. A--C use saved snapshots. Section~S8 defines the exploratory gates.}
+\label{tab:key}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Rule & Candidates & Query or selection rule\\
+\midrule
+$\N$ & None & Same DQN, no read\\
+$\U$ & All & $|p-0.5|\leq\delta_i$\\
+$\V$ & All & Q score $S>\eta_i$\\
+$\VC$ & Tailored & Q score $S>\eta_i^{T}$\\
+$\R$ & Tailored & Risk $q>\theta_i$\\
+Planner & All & Mean rollout gain $>0$\\
+Passive & None & Separate dueling DQN\\
+\midrule
+$\U_T$ & Tailored & Uncertainty $u>\theta_i$\\
+A & All reached & Uniform sample\\
+B & Tailored & Uniform sample\\
+C & Tailored & Highest risk first\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{When direction changes the decision.}
+On tailored proposals, $\U_T$ thresholds $u=\min(p,1-p)$ at $\theta_i$. Risk equals $u$ for the more likely target and $1-u$ for the other. Since $\theta_i<1/2$, the triggers differ exactly when
+\begin{equation}
+q(p,a_g)>1/2 \quad\text{and}\quad u(p)\leq\theta_i .
+\label{eq:disagree}
+\end{equation}
+$\U$ also admits waits and generic proposals (Table~\ref{tab:key}).
+
+\begin{algorithm}[H]
+\caption{Risk-gated acquisition at decision $t$}
+\label{alg:risk}
+\begin{algorithmic}[1]
+\STATE $a_g\gets\arg\max_a Q_g(o_t,a)$, $\tilde o_t\gets o_t$, $m_t\gets0$
+\IF{$t\geq 1$ and $b_t>0$ and $a_g\in\{2,3\}$}
+  \IF{$q(p_t,a_g)>\theta_i$}
+  \STATE Acquire $x_2$, update $p_t$ and its label in $\tilde o_t$
+  \STATE $m_t\gets 1$
+  \ENDIF
+\ENDIF
+\STATE Execute $\arg\max_a Q_c(\tilde o_t,a)$, carry $b_t-m_t$ forward
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Q-based selection.}
+Draw $L=32$ independent pairs $C'\sim\operatorname{Bernoulli}(p)$ and $x'_2\mid C'\sim\mathcal N(C',0.4^2)$.
+\par\noindent
+For the updated observations $o'_j$, the score is
+\begin{equation}
+S(o)=\frac{1}{L}\sum_{j=1}^L
+\left[\max_a Q(o'_j,a)-Q(o'_j,a_g)\right].
+\label{eq:score}
+\end{equation}
+This values changing the action but omits the cost of losing a future read.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth,trim={0pt 6pt 0pt 0pt},clip]{figures/fig5_return_gap.pdf}\par\nointerlineskip
+\caption{When the gain accrues. (a) Cumulative paired return gap, holding each trajectory's return fixed after termination. Thin lines denote models. (b) Share of episodes reaching each decision. Bands show pointwise descriptive 95\% intervals across models.}
+\label{fig:return_gap}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth,trim={0pt 7pt 0pt 0pt},clip]{figures/fig3_quality_budget.pdf}\par\nointerlineskip
+\caption{Value and use of extra readings. (a--b) Risk gate minus no query as noise or error correlation varies. Both panels share the independent-read reference. (c) Planner minus risk gate under Fixed95. (d) Actual reads versus the cap (dashed). Faint dots show individual models. Bars and bands give descriptive 95\% intervals across five models.}
+\label{fig:tradeoffs}
+\end{figure*}
+
+\section{Experimental Design}
+\paragraph{Controller and calibration.}
+We freeze five DQNs trained for 10,000 steps each \citep{Mnih2015,Raffin2021}. Independent-read comparisons use $Q_g=Q_c$ and $B=5$. For each model we match $\R$ to $\V$ on mean reads over 100 development episodes. These thresholds stay fixed in the budget sweep.
+
+\paragraph{Planning control.}
+The planner and $\R$ share a separately trained Fixed95 controller and assume $\rho=0.95$ when $\rho_\star=0.40$. The planner compares query and skip over 32 paired futures at each feasible step. Each branch follows $\R$ with its remaining budget. The planner knows the dynamics but sees no hidden context or future draws.
+
+\paragraph{Paired evaluation.}
+Policies share contexts and sensor innovations by scenario and time. For a trajectory of length $T$, let $G=\sum_{t<T}r_t$. We average paired differences in $G$ within model. All five models receive equal weight regardless of realized use (Table~\ref{tab:contrasts}).
+
+\section{Results}
+\subsection{Sensing Gains Fall as Readings Degrade}
+\paragraph{Access to a second reading (RQ1).}
+Across 1,000 pairs, $\R$ raises return from 2,848.9 to 2,959.3 simulated steps per episode. All five models gain. Of 3,006 queries, 864 change the action, including 248 switches to waiting (Supplementary Figure~S1). Against the true simulated context, 562 changes correct a mismatch and 54 introduce one.
+
+The gate sends 32.24 reminders per episode versus 31.70 without queries. Rates per 100 decisions are similar (63.6 vs.\ 63.7), while early exit falls from 4.4\% to 1.0\%. Of the 110.4 additional steps, 69.7 accrue while both arms remain active and 40.7 after the earlier exit (Figure~\ref{fig:return_gap}). This post hoc split locates the gain in time. The effect of extending an episode cannot be isolated from the actions leading up to exit.
+
+\paragraph{Noise and shared errors.}
+A separate sweep uses 1,000 new scenarios. With independent errors, doubling the second reading's standard deviation from 0.4 to 0.8 reduces the gain from 98.5 to 53.5 steps, a paired change of $-45.0$ $[-77.6,-12.4]$. Holding both standard deviations at 0.4 and raising $\rho_\star$ from zero to 0.8 reduces the gain to 33.4 steps, a change of $-65.2$ $[-101.5,-28.9]$. All five models show a decline at each increment of either sweep (Figure~\ref{fig:tradeoffs}a--b). Mean use stays between 2.85 and 2.92 reads at these endpoints.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/figS1_single_query_v3.pdf}\par\nointerlineskip
+\caption{One extra reading on frozen trajectories. Each rule selects 75 snapshots. A samples from all reached points, B from tailored proposals, and C takes the highest-risk tailored proposals. (a) Dots show model-level paired differences in incremental return. Diamonds and bars give means and descriptive 95\% intervals. (b) The reminder controller's pre-read choices, scored against the simulated context.}
+\label{fig:replay}
+\end{figure*}
+
+\subsection{Eligibility and the Value of Direction}
+\paragraph{Online comparisons (RQ2).}
+$\V$ gains 72.2 steps over unrestricted $\U$. The advantage of $\R$ over $\V$ is 13.2 in batch 3 and 11.8 in batch 4, where the interval includes zero. In batch 4, restricting Q scoring to tailored proposals and recalibrating its threshold saves 17 of 46 score evaluations per episode. The restricted rule gains $1.4$ $[-11.3,14.1]$ steps over $\R$. These comparisons change both thresholds and selection rules.
+
+\paragraph{Trigger agreement.}
+In batch 1, just 115 of 30,020 eligible tailored proposals target the less probable context. In 113 cases both scores exceed the threshold. Applying Eq.~\eqref{eq:disagree} to the logged histories leaves two disagreements, at $t=48$ and $50$ in separate episodes. The cross-budget logs contain no disagreements at any cap.
+
+\paragraph{From disagreement to return.}
+Couple the two deterministic policies on the same random draws. Their histories coincide until their first different query at $d_j$ in episode $j$. Let $\mathcal D$ contain the episodes with a disagreement. Since $r_t\in[0,200.1]$ and $r_{50}=0$, the mean gap over $n$ episodes obeys
+\begin{equation}
+\left|\bar G(\R)-\bar G(\U_T)\right|
+\leq \frac{200.1}{n}\sum_{j\in\mathcal D}(50-d_j).
+\label{eq:bound}
+\end{equation}
+Only the disagreement at $t=48$ can affect return. The horizon alone bounds the gap by $0.4002$ steps. At $t=48$, both policies send, but only $\R$ matches the context. At $t=49$, $\R$ waits. Even a matched reminder under $\U_T$ would earn ten fewer bonus steps than $\R$ earned at $t=48$. These constraints narrow $\bar G(\R)-\bar G(\U_T)$ to $[0.0100,0.0363]$ steps (Supplement, Section~S4). Thus both gains over $\N$ round to 110.4. These are deterministic bounds for this batch at fixed thresholds, derived without running $\U_T$.
+
+\paragraph{Equal-use replay.}
+On no-query trajectories we sample at $t\in\{10,25,40\}$. Each rule selects three snapshots per pool across 25 pools, without a threshold. At each of 196 distinct snapshots, 20 paired futures compare a single query with skipping. Neither branch queries again.
+
+Mean one-read gains are $-1.3$, $-4.8$ and $-3.5$ steps for A, B and C (Figure~\ref{fig:replay}). Risk ranking gains $1.3$ $[-14.7,17.3]$ over random tailored selection. Before the read, the Fixed95 controller would have waited on 28 of C's 75 selections versus 13 for B. A risky proposal need not imply an imminent mismatch.
+
+Replay fixes use on no-query histories. Online, the gate can save reads and change the states it visits.
+
+\subsection{Planning and Learning Acquisition Values}
+\paragraph{Online rollout planning (RQ3).}
+Averaging caps 1 and 3 equally, the planner uses 1.99 reads versus 1.72 for fixed $\R$ and gains $1.6$ $[-16.1,19.2]$ steps. At five steps per read the gain falls to 0.2. At cap 5, the gap is $11.0$ $[-21.0,43.1]$ with 4.72 versus 3.28 reads (Figure~\ref{fig:tradeoffs}c--d).
+
+At cap 3, $\R$ with Fixed95 exceeds a passive Karine-style dueling DQN \citep{Karine2023,Wang2016} by $220.9$ $[80.8,361.0]$ steps. This comparison changes training and representation as well as sensing access.
+
+\paragraph{Learning from paired rollouts.}
+In an exploratory study, we fit one ridge regressor per model on 529 snapshots in total. Each label averages 16 paired futures comparing a query now with saving the read. At cap 1, the mean return difference was $-26.1$ $[-89.9,37.6]$ steps for the value gate versus dynamic $\R$, whose threshold varies with time and budget. Use averaged 0.984 versus 0.992 reads, within 0.10 for each model. The planner study used different scenarios and fixed $\R$.
+
+\paragraph{Reliability of acquisition targets.}
+Across 60 snapshots from 20 held-out trajectories, two independent batches of 16 paired futures agreed on the sign of the estimated gain in 32 cases (53.3\%). This measures label stability. Whether sampling noise explains the return gap remains open (Figure~S2).
+
+\section{Discussion and Conclusion}
+\paragraph{The role of the proposed action.}
+The gate is action-conditioned because waits and generic proposals rule out a query even at maximum uncertainty. Among eligible proposals, direction rarely changes the decision. The gain over no queries establishes the value of a second reading under this policy. The role of eligibility remains open.
+
+A direct test would match $\U$, $\U_T$ and $\R$ on development read counts and freeze thresholds. On fresh episodes, $\U_T-\U$ would test eligibility and $\R-\U_T$ would test direction.
+
+\paragraph{A practical implication.}
+The gate spends 45 of 3,006 reads at the terminal decision. Skipping these would save $1.5\%$ of reads with no change in raw return.
+
+\paragraph{Limitations.}
+The intervals describe five model indices in one simulator. Queries carry no direct charge, and user burden is unmeasured. Both policies in the planning study assume an incorrect error correlation. The planner also uses it to simulate readings, which can distort its estimated query values.
+
+\paragraph{Reproducibility.}
+Download the \href{https://github.com/fx2216-Aurelia/6885figure/releases/download/v6.0.0/NeuroSync_E6885_Course_v6_LaTeX_and_Reproduction.zip}{course archive} and run \textit{python3 verify.py} in the extracted folder to recompute results from saved records.\par
+\noindent\courserepo
+
+\clearpage
+\balance
+\bibliography{references}
+\bibliographystyle{icml2025}
+\section*{Statement of Contributions}
+Aurelia Xia is the sole author. She directed the study, selected the comparisons and is responsible for the analysis and conclusions.
+
+\paragraph{Use of AI tools.}
+OpenAI Codex assisted with implementation, analysis, literature checks, drafting and typesetting. The numerical results were checked against saved trajectories and recomputed from the archived records. The archived simulations use trained DQNs and explicit acquisition rules.
+\end{document}

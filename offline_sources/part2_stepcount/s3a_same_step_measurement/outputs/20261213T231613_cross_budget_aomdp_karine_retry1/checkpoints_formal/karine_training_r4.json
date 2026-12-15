@@ -1,0 +1,20 @@
+{
+  "repeat": 4,
+  "init_seed": 2031241265,
+  "first_reset": {
+    "repeat": 4,
+    "episode_index": 0,
+    "requested_seed": 2031241265,
+    "expected_derived_seed": 2031221262,
+    "actual_upstream_seed": 2031221262,
+    "sb3_seed": 2031241265
+  },
+  "reset_count": 304,
+  "environment_seed_base": 2031221262,
+  "timesteps": 10000,
+  "updates": 2250,
+  "elapsed_seconds": 3.1837286250000005,
+  "checkpoint": "Karine_style_PHD_r4.zip",
+  "checkpoint_sha256": "a943458169265c31773a2032c85a2ed540f3f355073935f9ecf75cd20f3f71fd",
+  "zero_measurements": true
+}

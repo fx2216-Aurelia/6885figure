@@ -1,0 +1,7 @@
+{
+  "head": "HEAD",
+  "index_sha256": "2fc717c217cdf200a6ebc31bd7d8e511d437ec387d3c2f72fb1dd2654da0f9c2",
+  "staged_patch_sha256": "4fcbb4748add626321daf61968fdc284422803fd4a7c9c21402a6d66a778f750",
+  "staged_status": " .idea/.gitignore       | 10 ++++++++++\n .idea/misc.xml         |  6 ++++++\n .idea/modules.xml      |  8 ++++++++\n .idea/vcs.xml          |  6 ++++++\n neurosync_v5_clean.iml | 11 +++++++++++\n 5 files changed, 41 insertions(+)\n",
+  "status_short_after_design_files": "A  .idea/.gitignore\nA  .idea/misc.xml\nA  .idea/modules.xml\nA  .idea/vcs.xml\nA  neurosync_v5_clean.iml\n?? .gitignore\n?? README.md\n?? configs/\n?? docs/\n?? hardware_handoff/\n?? integration_replay/\n?? outputs/\n?? part2_stepcount/\n?? pytest.ini\n?? reminder_control/\n?? remote_inference_handoff/\n?? requirements.txt\n?? scripts/\n?? src/\n?? tests/\n?? website_reminder_rl/\n"
+}

@@ -1,0 +1,59 @@
+{
+  "included_csv_sha256": "0600880c84f37d78195cbddb3755c58bea4b98e5e37b26c7551476c975053d73",
+  "sources": {
+    "R_minus_N": {
+      "episode_csv": "part2_stepcount/s3a_same_step_measurement/outputs/20261213T1800_r_vs_n_formal/formal_episodes.csv",
+      "sha256": "76c7c9c8306a049a089beebe36dcc8fc89cf721da726c7fe6699375a1de40bc5",
+      "paired_rows": 1000,
+      "methods_a_b": [
+        "R",
+        "N"
+      ]
+    },
+    "V_minus_U": {
+      "episode_csv": "part2_stepcount/s3a_same_step_measurement/outputs/20261213T0855_nfuv_matched_use_retry2/formal_episodes.csv",
+      "sha256": "c66d019f899c15d2c3751920ff7b8c8700d24b429e6e4ae3017fe9482229bc5a",
+      "paired_rows": 1000,
+      "methods_a_b": [
+        "V",
+        "U"
+      ]
+    },
+    "R_minus_V": {
+      "episode_csv": "part2_stepcount/s3a_same_step_measurement/outputs/20261213T1015_vr_full_episode/formal_episodes.csv",
+      "sha256": "1d40ce6792d640a049d13c43d45fa576298b50a2a909d83f7d527eddde83e9df",
+      "paired_rows": 1000,
+      "methods_a_b": [
+        "R",
+        "V"
+      ]
+    },
+    "Vcustom_minus_R": {
+      "episode_csv": "part2_stepcount/s3a_same_step_measurement/outputs/20261213T1315_vcustom_r_v_formal/formal_episodes.csv",
+      "sha256": "daae219f8cfc6cdd923b5401cdcffa5e549e3d64b989eddc781adf0369f24435",
+      "paired_rows": 1000,
+      "methods_a_b": [
+        "V_custom",
+        "R"
+      ]
+    },
+    "AOMDP_minus_R": {
+      "episode_csv": "part2_stepcount/s3a_same_step_measurement/outputs/20261213T231613_cross_budget_aomdp_karine_retry1/formal_episodes.csv",
+      "sha256": "bfb3d7cb44c67acb07a9538155cb4f1d57b5fcc6a783872a586c755ff4b84839",
+      "paired_rows": 1500,
+      "methods_a_b": [
+        "AOMDP_inspired_Fixed95",
+        "R_Fixed95"
+      ]
+    },
+    "R_minus_Karine": {
+      "episode_csv": "part2_stepcount/s3a_same_step_measurement/outputs/20261213T231613_cross_budget_aomdp_karine_retry1/formal_episodes.csv",
+      "sha256": "bfb3d7cb44c67acb07a9538155cb4f1d57b5fcc6a783872a586c755ff4b84839",
+      "paired_rows": 500,
+      "methods_a_b": [
+        "R_Fixed95",
+        "Karine_style_PHD_Dueling_DQN"
+      ]
+    }
+  }
+}

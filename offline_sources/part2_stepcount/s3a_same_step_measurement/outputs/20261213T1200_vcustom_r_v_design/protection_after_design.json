@@ -1,0 +1,23 @@
+{
+  "status": "design_only_waiting_confirmation",
+  "file_sha256": {
+    "PLAN.md": "051bdceb8f0ed779d1cc1e8f44d48fdb52915de53db6a8234b3ea6d47a9561a5",
+    "CONFIG_DRAFT.json": "968c95e12d709fc6a06d25aea91a260b9b0bc44ed09d105cc2828bb8b833f7bd",
+    "seed_manifest_proposed.csv": "c084ed1ec0e35ff03118473f7b4cfe5be5dcefb9b922bdef279e28e6cb80a3a3",
+    "seed_overlap_audit_proposed.json": "0775412ba7fc8809ebb10c5ec057dfd7e3c4566b3214a6a7548ca6082d6913cd",
+    "source_audit.json": "9312b98e8f629acdaea2b1825a38b38d44edc8e70fba0836c69a12e8918b3c2e",
+    "protection_start.json": "4b7a43e64ef4125542f8caf9332d1dbae2d439ac33b02f9b73fc0fbea4f4e1c5",
+    "REPORT.md": "9c171504da29f53617d8b7cb1f652c5029ae699c3bc48070f4aff382c1fe0cc5"
+  },
+  "seed_rows": 154604,
+  "seed_unique_count": 154604,
+  "seed_audit_status": "passed",
+  "seed_overlap_count": 0,
+  "protected_file_count": 34,
+  "protected_changed": [],
+  "protected_missing": [],
+  "git_index_unchanged": true,
+  "staged_patch_unchanged": true,
+  "git_status_short_after_design": "A  .idea/.gitignore\nA  .idea/misc.xml\nA  .idea/modules.xml\nA  .idea/vcs.xml\nA  neurosync_v5_clean.iml\n?? .gitignore\n?? README.md\n?? configs/\n?? docs/\n?? hardware_handoff/\n?? integration_replay/\n?? outputs/\n?? part2_stepcount/\n?? pytest.ini\n?? reminder_control/\n?? remote_inference_handoff/\n?? requirements.txt\n?? scripts/\n?? src/\n?? tests/\n?? website_reminder_rl/\n",
+  "implementation_or_smoke_started": false
+}

@@ -1,0 +1,17 @@
+{
+  "repeat": 0,
+  "train_fusion": "Fixed95",
+  "env_steps": 10000,
+  "updates": 2250,
+  "seconds": 2.955575165999999,
+  "buffer_transitions": 10000,
+  "buffer_dones": 294,
+  "final_exploration_rate": 0.05,
+  "initial_fingerprint": "0d7c6f2913175c1f52f9a53616490ec633599593ba51cdd665a1397fae5eb6bf",
+  "final_fingerprint": "c2e1dce60c34bd50211b4e25f89a22e3e82dbde71bef812193441c1833676f2c",
+  "parameters_changed": true,
+  "episode_count": 295,
+  "episode_seed_first": 274668643,
+  "episode_seed_first_reset_actual": 274668643,
+  "calibration_batch_episode_service_counts": {}
+}

@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "proposed_count": 52530,
+  "unique_count": 52530,
+  "historical_distinct_seed_values": 753074,
+  "historical_source_files": 801,
+  "overlap": [],
+  "unreadable_sources": [],
+  "note": "new seeds reserved after preserved smoke failure; excludes this design directory from historical proposal scan"
+}

@@ -1,0 +1,89 @@
+{
+  "primary_name": "按池平均的选点收益差",
+  "primary": "C−B",
+  "C_minus_B_pool_average_selection_gain": {
+    "per_checkpoint": [
+      -13.463369624643226,
+      0.8749977949597753,
+      17.69518618256796,
+      -8.614473033872645,
+      10.040893921923267
+    ],
+    "ci95": {
+      "n_models": 5,
+      "mean": 1.3066470481870258,
+      "sd": 12.861178218641651,
+      "ci95_low": -14.662614920382762,
+      "ci95_high": 17.275909016756813,
+      "df": 4
+    }
+  },
+  "B_minus_A_pool_average_selection_gain": {
+    "per_checkpoint": [
+      -3.4991879585859755,
+      6.21317154476093,
+      7.371845955456591,
+      -5.642858484293638,
+      -21.736327905233562
+    ],
+    "ci95": {
+      "n_models": 5,
+      "mean": -3.458671369579131,
+      "sd": 11.722731062651203,
+      "ci95_low": -18.01436449069811,
+      "ci95_high": 11.097021751539849,
+      "df": 4
+    }
+  },
+  "C_minus_A_pool_average_selection_gain": {
+    "per_checkpoint": [
+      -16.962557583229206,
+      7.088169339720705,
+      25.06703213802455,
+      -14.257331518166282,
+      -11.695433983310298
+    ],
+    "ci95": {
+      "n_models": 5,
+      "mean": -2.152024321392106,
+      "sd": 17.91106668542685,
+      "ci95_low": -24.39155099411349,
+      "ci95_high": 20.08750235132928,
+      "df": 4
+    }
+  },
+  "per_measurement_weighted": {
+    "A_any_snapshot_random": -1.3358337259027864,
+    "B_custom_random": -4.794505095481918,
+    "C_custom_risk_ranked": -3.487858047294892
+  },
+  "total_measurements_by_group": {
+    "A_any_snapshot_random": 75,
+    "B_custom_random": 75,
+    "C_custom_risk_ranked": 75
+  },
+  "k_zero_pool_count": 0,
+  "pool_count": 25,
+  "selected_unique_snapshots_replayed": 196,
+  "paired_future_replays_per_snapshot": 20,
+  "stats_unit": "five independent frozen checkpoint identities; pools equal-weighted within checkpoint; 20 futures nested within snapshot; descriptive paired t CI df=4",
+  "groups": [
+    "A_any_snapshot_random",
+    "B_custom_random",
+    "C_custom_risk_ranked"
+  ],
+  "measurement_accounting": {
+    "selected_snapshot_opportunities_by_group": {
+      "A_any_snapshot_random": 75,
+      "B_custom_random": 75,
+      "C_custom_risk_ranked": 75
+    },
+    "counterfactual_second_read_draws_by_group": {
+      "A_any_snapshot_random": 1500,
+      "B_custom_random": 1500,
+      "C_custom_risk_ranked": 1500
+    },
+    "unique_measurement_branch_draws_over_union": 3920,
+    "note": "A/B/C each select 75 distinct decision snapshots (75 intended extra-measurement opportunities). Each selected snapshot has 20 counterfactual futures, so each group has 1,500 group-membership second-read draws. When groups share a snapshot, its replay is computed once; the union has 196×20=3,920 unique measurement-branch draws."
+  }
+}

@@ -1,0 +1,8 @@
+# Part 2 独立环境（part2_stepcount/.venv，Python 3.9.6）。与 Part 1 的 .venv 无关，不要装进那里。
+# gymnasium、numpy 取官方 quickstart 在 Colab 上的输出中可见的版本；scipy、scikit-learn 是上游 envs.py 实际需要但其 requirements.txt 未列出的依赖。
+gymnasium==1.0.0
+numpy==1.26.4
+scipy==1.13.1
+scikit-learn==1.6.1
+matplotlib==3.9.4
+pytest==8.4.2

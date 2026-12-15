@@ -1,0 +1,468 @@
+{
+  "primary": "V-R paired full-episode raw cumulative simulated step reward",
+  "contrasts": {
+    "V-R": {
+      "per_model_return_difference": [
+        -16.897743307117665,
+        -2.1355984286258423,
+        -12.560820462572263,
+        -19.190102239440556,
+        -15.17011742136556
+      ],
+      "return_ci95": {
+        "n": 5,
+        "mean": -13.190876371824377,
+        "sd": 6.638243545339953,
+        "ci95_low": -21.433344393381528,
+        "ci95_high": -4.948408350267226,
+        "df": 4
+      },
+      "mean_measurement_difference": -0.053000000000000026,
+      "mean_message_difference": 0.12100000000000008
+    }
+  },
+  "checkpoint_results": [
+    {
+      "repeat": 0,
+      "checkpoint_sha256": "bee647b5a1ef939876202f8aee0378e4562d41d5b9b39144a27e3ca8c059d467",
+      "groups": {
+        "V": {
+          "mean_return": 2918.420008106432,
+          "mean_measurements": 2.495,
+          "mean_messages": 32.585,
+          "mean_steps": 50.645,
+          "strict_early_exit_rate": 0.01,
+          "disengaged_at_step_51_rate": 0.0,
+          "customized_correct": 6294,
+          "customized_total": 6517,
+          "customized_match_rate": 0.9657818014423815,
+          "actual_measurement_total": 499,
+          "measurement_count_distribution": {
+            "0": 14,
+            "1": 43,
+            "2": 56,
+            "3": 35,
+            "4": 21,
+            "5": 31
+          },
+          "pre_measurement_raw_action_distribution_at_actual_measurement": {
+            "0": 96,
+            "1": 0,
+            "2": 271,
+            "3": 132
+          },
+          "q_score_calls": 9296,
+          "correction_counts": {
+            "correction_wrong_custom_to_correct": 86,
+            "correction_wrong_custom_to_wait": 16,
+            "correction_correct_custom_to_wrong": 4
+          },
+          "correction_per_100_actual_measurements": {
+            "correction_wrong_custom_to_correct": 17.23446893787575,
+            "correction_wrong_custom_to_wait": 3.2064128256513027,
+            "correction_correct_custom_to_wrong": 0.8016032064128257
+          },
+          "threshold": 0.1475
+        },
+        "R": {
+          "mean_return": 2935.31775141355,
+          "mean_measurements": 2.71,
+          "mean_messages": 32.49,
+          "mean_steps": 50.56,
+          "strict_early_exit_rate": 0.02,
+          "disengaged_at_step_51_rate": 0.0,
+          "customized_correct": 6306,
+          "customized_total": 6498,
+          "customized_match_rate": 0.9704524469067405,
+          "actual_measurement_total": 542,
+          "measurement_count_distribution": {
+            "0": 12,
+            "1": 39,
+            "2": 39,
+            "3": 46,
+            "4": 33,
+            "5": 31
+          },
+          "pre_measurement_raw_action_distribution_at_actual_measurement": {
+            "0": 0,
+            "1": 0,
+            "2": 414,
+            "3": 128
+          },
+          "q_score_calls": 0,
+          "correction_counts": {
+            "correction_wrong_custom_to_correct": 104,
+            "correction_wrong_custom_to_wait": 21,
+            "correction_correct_custom_to_wrong": 4
+          },
+          "correction_per_100_actual_measurements": {
+            "correction_wrong_custom_to_correct": 19.18819188191882,
+            "correction_wrong_custom_to_wait": 3.874538745387454,
+            "correction_correct_custom_to_wrong": 0.7380073800738007
+          },
+          "threshold": 0.16
+        }
+      },
+      "V_minus_R_return": -16.897743307118162,
+      "V_minus_R_measurements_per_episode": -0.21499999999999986,
+      "usage_match_within_0_25": true,
+      "V_threshold": 0.1475,
+      "R_threshold": 0.16
+    },
+    {
+      "repeat": 1,
+      "checkpoint_sha256": "2fafdd651ab18a06bcdbb3b09b2e4101a0790a562c68ced3e4d8b5fa42230219",
+      "groups": {
+        "V": {
+          "mean_return": 3036.743859227611,
+          "mean_measurements": 3.085,
+          "mean_messages": 31.74,
+          "mean_steps": 50.845,
+          "strict_early_exit_rate": 0.02,
+          "disengaged_at_step_51_rate": 0.0,
+          "customized_correct": 6124,
+          "customized_total": 6348,
+          "customized_match_rate": 0.9647132955261499,
+          "actual_measurement_total": 617,
+          "measurement_count_distribution": {
+            "0": 10,
+            "1": 31,
+            "2": 32,
+            "3": 41,
+            "4": 31,
+            "5": 55
+          },
+          "pre_measurement_raw_action_distribution_at_actual_measurement": {
+            "0": 169,
+            "1": 0,
+            "2": 225,
+            "3": 223
+          },
+          "q_score_calls": 8880,
+          "correction_counts": {
+            "correction_wrong_custom_to_correct": 66,
+            "correction_wrong_custom_to_wait": 11,
+            "correction_correct_custom_to_wrong": 8
+          },
+          "correction_per_100_actual_measurements": {
+            "correction_wrong_custom_to_correct": 10.696920583468396,
+            "correction_wrong_custom_to_wait": 1.7828200972447326,
+            "correction_correct_custom_to_wrong": 1.2965964343598055
+          },
+          "threshold": 0.13
+        },
+        "R": {
+          "mean_return": 3038.8794576562373,
+          "mean_measurements": 3.04,
+          "mean_messages": 31.33,
+          "mean_steps": 50.5,
+          "strict_early_exit_rate": 0.025,
+          "disengaged_at_step_51_rate": 0.0,
+          "customized_correct": 6078,
+          "customized_total": 6266,
+          "customized_match_rate": 0.969996808171082,
+          "actual_measurement_total": 608,
+          "measurement_count_distribution": {
+            "0": 8,
+            "1": 31,
+            "2": 29,
+            "3": 52,
+            "4": 37,
+            "5": 43
+          },
+          "pre_measurement_raw_action_distribution_at_actual_measurement": {
+            "0": 0,
+            "1": 0,
+            "2": 302,
+            "3": 306
+          },
+          "q_score_calls": 0,
+          "correction_counts": {
+            "correction_wrong_custom_to_correct": 89,
+            "correction_wrong_custom_to_wait": 28,
+            "correction_correct_custom_to_wrong": 12
+          },
+          "correction_per_100_actual_measurements": {
+            "correction_wrong_custom_to_correct": 14.638157894736842,
+            "correction_wrong_custom_to_wait": 4.605263157894737,
+            "correction_correct_custom_to_wrong": 1.9736842105263157
+          },
+          "threshold": 0.13
+        }
+      },
+      "V_minus_R_return": -2.1355984286260536,
+      "V_minus_R_measurements_per_episode": 0.04499999999999993,
+      "usage_match_within_0_25": true,
+      "V_threshold": 0.13,
+      "R_threshold": 0.13
+    },
+    {
+      "repeat": 2,
+      "checkpoint_sha256": "f55cacddf9e64744ff70716552baf20e2a5858befa7e37195361cfc54a6c2274",
+      "groups": {
+        "V": {
+          "mean_return": 2854.481838976081,
+          "mean_measurements": 2.965,
+          "mean_messages": 33.11,
+          "mean_steps": 50.575,
+          "strict_early_exit_rate": 0.025,
+          "disengaged_at_step_51_rate": 0.0,
+          "customized_correct": 6340,
+          "customized_total": 6622,
+          "customized_match_rate": 0.9574146783449109,
+          "actual_measurement_total": 593,
+          "measurement_count_distribution": {
+            "0": 7,
+            "1": 21,
+            "2": 58,
+            "3": 44,
+            "4": 26,
+            "5": 44
+          },
+          "pre_measurement_raw_action_distribution_at_actual_measurement": {
+            "0": 21,
+            "1": 0,
+            "2": 205,
+            "3": 367
+          },
+          "q_score_calls": 9211,
+          "correction_counts": {
+            "correction_wrong_custom_to_correct": 127,
+            "correction_wrong_custom_to_wait": 13,
+            "correction_correct_custom_to_wrong": 17
+          },
+          "correction_per_100_actual_measurements": {
+            "correction_wrong_custom_to_correct": 21.41652613827993,
+            "correction_wrong_custom_to_wait": 2.1922428330522767,
+            "correction_correct_custom_to_wrong": 2.866779089376054
+          },
+          "threshold": 0.1575
+        },
+        "R": {
+          "mean_return": 2867.0426594386536,
+          "mean_measurements": 2.805,
+          "mean_messages": 33.21,
+          "mean_steps": 50.73,
+          "strict_early_exit_rate": 0.015,
+          "disengaged_at_step_51_rate": 0.0,
+          "customized_correct": 6377,
+          "customized_total": 6642,
+          "customized_match_rate": 0.9601023788015658,
+          "actual_measurement_total": 561,
+          "measurement_count_distribution": {
+            "0": 7,
+            "1": 36,
+            "2": 44,
+            "3": 49,
+            "4": 30,
+            "5": 34
+          },
+          "pre_measurement_raw_action_distribution_at_actual_measurement": {
+            "0": 0,
+            "1": 0,
+            "2": 182,
+            "3": 379
+          },
+          "q_score_calls": 0,
+          "correction_counts": {
+            "correction_wrong_custom_to_correct": 139,
+            "correction_wrong_custom_to_wait": 22,
+            "correction_correct_custom_to_wrong": 18
+          },
+          "correction_per_100_actual_measurements": {
+            "correction_wrong_custom_to_correct": 24.777183600713013,
+            "correction_wrong_custom_to_wait": 3.9215686274509802,
+            "correction_correct_custom_to_wrong": 3.2085561497326203
+          },
+          "threshold": 0.19
+        }
+      },
+      "V_minus_R_return": -12.560820462572792,
+      "V_minus_R_measurements_per_episode": 0.1599999999999997,
+      "usage_match_within_0_25": true,
+      "V_threshold": 0.1575,
+      "R_threshold": 0.19
+    },
+    {
+      "repeat": 3,
+      "checkpoint_sha256": "b0a2e403ba26fdf3c0ba828e2bda86570f63793d630ebc0af8dcaf517081b16e",
+      "groups": {
+        "V": {
+          "mean_return": 2905.140415384552,
+          "mean_measurements": 2.615,
+          "mean_messages": 32.935,
+          "mean_steps": 50.95,
+          "strict_early_exit_rate": 0.01,
+          "disengaged_at_step_51_rate": 0.0,
+          "customized_correct": 6342,
+          "customized_total": 6587,
+          "customized_match_rate": 0.9628055260361318,
+          "actual_measurement_total": 523,
+          "measurement_count_distribution": {
+            "0": 16,
+            "1": 33,
+            "2": 49,
+            "3": 43,
+            "4": 32,
+            "5": 27
+          },
+          "pre_measurement_raw_action_distribution_at_actual_measurement": {
+            "0": 119,
+            "1": 0,
+            "2": 208,
+            "3": 196
+          },
+          "q_score_calls": 9599,
+          "correction_counts": {
+            "correction_wrong_custom_to_correct": 94,
+            "correction_wrong_custom_to_wait": 12,
+            "correction_correct_custom_to_wrong": 8
+          },
+          "correction_per_100_actual_measurements": {
+            "correction_wrong_custom_to_correct": 17.97323135755258,
+            "correction_wrong_custom_to_wait": 2.294455066921606,
+            "correction_correct_custom_to_wrong": 1.5296367112810707
+          },
+          "threshold": 0.1175
+        },
+        "R": {
+          "mean_return": 2924.330517623993,
+          "mean_measurements": 2.915,
+          "mean_messages": 32.86,
+          "mean_steps": 50.985,
+          "strict_early_exit_rate": 0.005,
+          "disengaged_at_step_51_rate": 0.0,
+          "customized_correct": 6367,
+          "customized_total": 6572,
+          "customized_match_rate": 0.9688070602556299,
+          "actual_measurement_total": 583,
+          "measurement_count_distribution": {
+            "0": 10,
+            "1": 28,
+            "2": 45,
+            "3": 40,
+            "4": 40,
+            "5": 37
+          },
+          "pre_measurement_raw_action_distribution_at_actual_measurement": {
+            "0": 0,
+            "1": 0,
+            "2": 359,
+            "3": 224
+          },
+          "q_score_calls": 0,
+          "correction_counts": {
+            "correction_wrong_custom_to_correct": 129,
+            "correction_wrong_custom_to_wait": 32,
+            "correction_correct_custom_to_wrong": 9
+          },
+          "correction_per_100_actual_measurements": {
+            "correction_wrong_custom_to_correct": 22.126929674099486,
+            "correction_wrong_custom_to_wait": 5.4888507718696395,
+            "correction_correct_custom_to_wrong": 1.5437392795883362
+          },
+          "threshold": 0.14
+        }
+      },
+      "V_minus_R_return": -19.190102239440876,
+      "V_minus_R_measurements_per_episode": -0.2999999999999998,
+      "usage_match_within_0_25": false,
+      "V_threshold": 0.1175,
+      "R_threshold": 0.14
+    },
+    {
+      "repeat": 4,
+      "checkpoint_sha256": "79f6df3960c620fc73556e56bc9ae6e8bafd1b9af85e07cfc0b0520898679a7f",
+      "groups": {
+        "V": {
+          "mean_return": 3021.463049826116,
+          "mean_measurements": 3.245,
+          "mean_messages": 31.845,
+          "mean_steps": 51.0,
+          "strict_early_exit_rate": 0.0,
+          "disengaged_at_step_51_rate": 0.005,
+          "customized_correct": 6160,
+          "customized_total": 6369,
+          "customized_match_rate": 0.9671848013816926,
+          "actual_measurement_total": 649,
+          "measurement_count_distribution": {
+            "0": 5,
+            "1": 20,
+            "2": 40,
+            "3": 45,
+            "4": 36,
+            "5": 54
+          },
+          "pre_measurement_raw_action_distribution_at_actual_measurement": {
+            "0": 176,
+            "1": 0,
+            "2": 279,
+            "3": 194
+          },
+          "q_score_calls": 9098,
+          "correction_counts": {
+            "correction_wrong_custom_to_correct": 64,
+            "correction_wrong_custom_to_wait": 15,
+            "correction_correct_custom_to_wrong": 8
+          },
+          "correction_per_100_actual_measurements": {
+            "correction_wrong_custom_to_correct": 9.861325115562403,
+            "correction_wrong_custom_to_wait": 2.3112480739599386,
+            "correction_correct_custom_to_wrong": 1.2326656394453004
+          },
+          "threshold": 0.13
+        },
+        "R": {
+          "mean_return": 3036.6331672474807,
+          "mean_measurements": 3.2,
+          "mean_messages": 31.72,
+          "mean_steps": 51.0,
+          "strict_early_exit_rate": 0.0,
+          "disengaged_at_step_51_rate": 0.0,
+          "customized_correct": 6151,
+          "customized_total": 6344,
+          "customized_match_rate": 0.969577553593947,
+          "actual_measurement_total": 640,
+          "measurement_count_distribution": {
+            "0": 4,
+            "1": 20,
+            "2": 36,
+            "3": 56,
+            "4": 40,
+            "5": 44
+          },
+          "pre_measurement_raw_action_distribution_at_actual_measurement": {
+            "0": 0,
+            "1": 0,
+            "2": 408,
+            "3": 232
+          },
+          "q_score_calls": 0,
+          "correction_counts": {
+            "correction_wrong_custom_to_correct": 80,
+            "correction_wrong_custom_to_wait": 25,
+            "correction_correct_custom_to_wrong": 7
+          },
+          "correction_per_100_actual_measurements": {
+            "correction_wrong_custom_to_correct": 12.5,
+            "correction_wrong_custom_to_wait": 3.90625,
+            "correction_correct_custom_to_wrong": 1.09375
+          },
+          "threshold": 0.12
+        }
+      },
+      "V_minus_R_return": -15.170117421364921,
+      "V_minus_R_measurements_per_episode": 0.04499999999999993,
+      "usage_match_within_0_25": true,
+      "V_threshold": 0.13,
+      "R_threshold": 0.12
+    }
+  ],
+  "usage_match_threshold_per_checkpoint": 0.25,
+  "models_within_usage_threshold": 4,
+  "formal_episode_rows": 2000,
+  "formal_step_rows": 101558,
+  "training": false,
+  "model_updates": 0,
+  "statistical_unit": "5 frozen DQN checkpoints; average 200 paired episodes within each checkpoint"
+}

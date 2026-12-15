@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "checks": {
+    "25_pool_lists": true,
+    "all_group_sizes_match_k": true,
+    "selected_unique_snapshot_count_matches": true,
+    "branch_episode_rows_match": true,
+    "step_level_rewards_sum_to_each_branch": true,
+    "independent_main_matches_report": true,
+    "independent_BA_matches_report": true,
+    "independent_CA_matches_report": true,
+    "smoke_passed": true,
+    "protected_files_and_git_stage_passed": true
+  },
+  "source_rows": {
+    "snapshots": 196,
+    "branch_episodes": 7840,
+    "branch_step_returns": 7840,
+    "selection_pools": 25
+  },
+  "independent_stats": {
+    "C_minus_B": {
+      "n_models": 5,
+      "mean": 1.3066470481870258,
+      "sd": 12.861178218641651,
+      "ci95_low": -14.662614920382762,
+      "ci95_high": 17.275909016756813,
+      "df": 4
+    },
+    "B_minus_A": {
+      "n_models": 5,
+      "mean": -3.458671369579131,
+      "sd": 11.722731062651203,
+      "ci95_low": -18.01436449069811,
+      "ci95_high": 11.097021751539849,
+      "df": 4
+    },
+    "C_minus_A": {
+      "n_models": 5,
+      "mean": -2.152024321392106,
+      "sd": 17.91106668542685,
+      "ci95_low": -24.39155099411349,
+      "ci95_high": 20.08750235132928,
+      "df": 4
+    },
+    "per_model": [
+      {
+        "C_minus_B": -13.463369624643226,
+        "B_minus_A": -3.4991879585859755,
+        "C_minus_A": -16.962557583229206
+      },
+      {
+        "C_minus_B": 0.8749977949597753,
+        "B_minus_A": 6.21317154476093,
+        "C_minus_A": 7.088169339720705
+      },
+      {
+        "C_minus_B": 17.69518618256796,
+        "B_minus_A": 7.371845955456591,
+        "C_minus_A": 25.06703213802455
+      },
+      {
+        "C_minus_B": -8.614473033872645,
+        "B_minus_A": -5.642858484293638,
+        "C_minus_A": -14.257331518166282
+      },
+      {
+        "C_minus_B": 10.040893921923267,
+        "B_minus_A": -21.736327905233562,
+        "C_minus_A": -11.695433983310298
+      }
+    ]
+  },
+  "k_zero_pools": 0,
+  "per_group_selected_counts": {
+    "A_any_snapshot_random": 75,
+    "B_custom_random": 75,
+    "C_custom_risk_ranked": 75
+  },
+  "selection_lists_sha256": "5a5e2df6dc29ff6fbc56e6865402a9c2d3c4c845ac78b00e0d942a5309bff7ae",
+  "branch_steps_sha256": "95b5c8616ea727d6135a580b4bee09b348a92ae4296b2e043edef50e195a3f5b",
+  "branch_results_sha256": "751601f2a4070fb5beaa1a399a81b576f152c1bf38d59140f2025b0284356da5"
+}

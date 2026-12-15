@@ -1,0 +1,16 @@
+{
+  "budget_tradeoff_by_model.csv": {
+    "historical_inputs": {
+      "part2_stepcount/s3a_same_step_measurement/outputs/20261213T231613_cross_budget_aomdp_karine_retry1/formal_contrasts_by_model.csv": "5ca08e8e63b4a1a6b5b07d1202fad491a0a63c0223dede6b4866def1f2ab84f1",
+      "part2_stepcount/s3a_same_step_measurement/outputs/20261213T231613_cross_budget_aomdp_karine_retry1/formal_episodes.csv": "bfb3d7cb44c67acb07a9538155cb4f1d57b5fcc6a783872a586c755ff4b84839"
+    },
+    "sha256": "1fdd267bd83abb5cb2c67f41c7a2c52565461a027d5f1bfb1ac9a7d4ab70aa97"
+  },
+  "reading_quality_by_model.csv": {
+    "historical_inputs": {
+      "part2_stepcount/s3a_same_step_measurement/outputs/20261214T1030_rn_quality_formal_retry1/checkpoint_condition_summary_reconciled.csv": "6f15d544a1252b7e0d31496368e55eb5ae53a68b64e362f3113cc79e4bd1f217",
+      "part2_stepcount/s3a_same_step_measurement/outputs/20261214T1030_rn_quality_formal_retry1/formal_episodes.csv": "d3fc79258bfcde2ded53786c7bd4f44754bfcebe9589eb4337e5c961e58815a3"
+    },
+    "sha256": "cf973e7b272be1ac9eecba6d2964964ecdc27bb54f9ef0c6c192613eaa07378b"
+  }
+}

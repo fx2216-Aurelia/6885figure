@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "historical_source_file_count": 1747,
+  "historical_seed_value_count": 1499829,
+  "historical_sources_sha256": "1f5674f080832355832c44b63450c37d152b601bfc8a79ca9cba1f50cf856a17",
+  "unreadable_sources": [],
+  "manifest_rows": 1041236,
+  "unique_seed_count": 1041236,
+  "historical_overlap_count": 0,
+  "internal_overlap_count": 0,
+  "all_values_within_uint32": true,
+  "karine_sb3_seeds": [
+    1800020060,
+    2031241261,
+    2031241262,
+    2031241263,
+    2031241264,
+    2031241265
+  ],
+  "karine_sb3_seed_range_valid": true,
+  "block_allocations": {
+    "smoke_environment": {
+      "base": 1800010030,
+      "count": 30,
+      "sharing": "30 isolated hand-authored smoke scenarios"
+    },
+    "smoke_karine_sb3": {
+      "base": 1800020060,
+      "count": 1,
+      "sharing": "SB3-valid smoke model init/exploration seed"
+    },
+    "development_environment": {
+      "base": 1800030061,
+      "count": 100,
+      "sharing": "20 scenes per model; shared across eta candidates and active methods"
+    },
+    "development_actual_read_innovation": {
+      "base": 1800040161,
+      "count": 5100,
+      "sharing": "scene/time indexed; shared across eta candidates and R/AOMDP"
+    },
+    "development_planner_rollout": {
+      "base": 1800055261,
+      "count": 160000,
+      "sharing": "scene/t/rollout indexed; one seed per paired rollout; branch omitted"
+    },
+    "formal_environment": {
+      "base": 1800225261,
+      "count": 500,
+      "sharing": "100 scenes per model; shared across strategies and all budgets"
+    },
+    "formal_actual_read_innovation": {
+      "base": 1800235761,
+      "count": 25500,
+      "sharing": "scene/time indexed; shared when R/AOMDP both measure"
+    },
+    "formal_planner_rollout": {
+      "base": 2030311261,
+      "count": 800000,
+      "sharing": "scene/t/rollout indexed; shared by both branches and budgets; branch omitted"
+    },
+    "karine_training_environment": {
+      "base": 2031181261,
+      "count": 50000,
+      "sharing": "up to 10,000 reset seeds per model; first reset is independently derived"
+    },
+    "karine_sb3_initialization": {
+      "base": 2031241261,
+      "count": 5,
+      "sharing": "one SB3 initialization/exploration seed per independent Karine model"
+    }
+  },
+  "manifest_path": "seed_manifest_frozen.csv.gz",
+  "manifest_sha256": "4287cf3f397e3adae674acafdc4c2acaa50ce909212b84d53f49212b80e9a249",
+  "limitations": "Audit scanned repository text/CSV/JSON/JSONL/GZip artifacts and seed-key fields; seed keys are frozen for this run. No randomness was executed by this preparation step."
+}

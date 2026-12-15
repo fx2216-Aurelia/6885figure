@@ -1,0 +1,75 @@
+{
+  "verified_files": [
+    "part2_stepcount/s3a_same_step_measurement/scripts/run_nfuv_full_episode.py",
+    "part2_stepcount/s3a_same_step_measurement/scripts/run_nfuv_matched_use.py",
+    "part2_stepcount/s3a_same_step_measurement/scripts/run_round1_same_step.py",
+    "part2_stepcount/s3a_same_step_measurement/scripts/run_round2_same_budget.py",
+    "part2_stepcount/s3a_wait_for_reading/scripts/run_wait_for_reading_pilot.py",
+    "part2_stepcount/configs/s3a.json",
+    "part2_stepcount/upstream/StepCountJITAI/StepCountJITAI/envs.py",
+    "part2_stepcount/upstream/StepCountJITAI/requirements.txt",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261213T0855_nfuv_matched_use_retry2/REPORT.md",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261213T0855_nfuv_matched_use_retry2/summary.json",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261213T0855_nfuv_matched_use_retry2/formal_episodes.csv",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261213T0855_nfuv_matched_use_retry2/formal_steps.csv.gz",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261213T0855_nfuv_matched_use_retry2/checkpoint_summary.csv",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261213T0855_nfuv_matched_use_retry2/thresholds_frozen.json",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261213T0855_nfuv_matched_use_retry2/seed_manifest.csv",
+    "part2_stepcount/s3a_same_step_measurement/outputs/20261213T0855_nfuv_matched_use_retry2/runtime_manifest.json",
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r0.zip",
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r1.zip",
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r2.zip",
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r3.zip",
+    "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r4.zip"
+  ],
+  "v_thresholds_by_repeat": {
+    "0": 0.1475,
+    "1": 0.13,
+    "2": 0.1575,
+    "3": 0.1175,
+    "4": 0.13
+  },
+  "previous_run": "20261213T0855_nfuv_matched_use_retry2",
+  "previous_run_primary_V_minus_U": {
+    "n": 5,
+    "mean": 72.1559307900019,
+    "sd": 26.030218946110136,
+    "ci95_low": 39.83514505925536,
+    "ci95_high": 104.47671652074845,
+    "df": 4
+  },
+  "previous_run_runtime": {
+    "elapsed_seconds": 857.2571478330001,
+    "python": "3.9.6",
+    "numpy": "1.26.4",
+    "torch": "2.5.1",
+    "runner_sha256": "62e92e95c283cfb28027139b9c02a1f1b6287c028bde92658a28f1a7c476dc12",
+    "core_nfuv_runner_sha256": "85c78be7bdeae6d3c462748396bbcbcbfeda23989d1c73f7e2085766d96b3f64",
+    "checkpoint_hashes": [
+      "bee647b5a1ef939876202f8aee0378e4562d41d5b9b39144a27e3ca8c059d467",
+      "2fafdd651ab18a06bcdbb3b09b2e4101a0790a562c68ced3e4d8b5fa42230219",
+      "f55cacddf9e64744ff70716552baf20e2a5858befa7e37195361cfc54a6c2274",
+      "b0a2e403ba26fdf3c0ba828e2bda86570f63793d630ebc0af8dcaf517081b16e",
+      "79f6df3960c620fc73556e56bc9ae6e8bafd1b9af85e07cfc0b0520898679a7f"
+    ],
+    "upstream": {
+      "root": "/path/to/project/part2_stepcount/upstream/StepCountJITAI",
+      "head": "1a31610d701e2db1fa4e0ca5221f355c5b2b409e",
+      "commit_matches": true,
+      "worktree_clean": true,
+      "sha256": {
+        "StepCountJITAI/envs.py": "9751725e120ed50b848f7b0dcfae436150ac60a58da70c35c3d3f11dd2621d2a",
+        "StepCountJITAI/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "requirements.txt": "c263c99270f54c6a82480038c54b3a2a96d8c6684d036421fa70119d699ec76e",
+        "README.md": "e0c915a0f09372036f603392eaea20cbc2c2afd003f2eee78628f00e3ba8da87",
+        "examples/StepCountJITAI_quickstart.ipynb": "a20dac7dce33c144a162d0312602353133a7c56415dc02b2bf162c636618fe44"
+      },
+      "sha256_matches": true
+    },
+    "threshold_freeze_sha256": "2f7e449d88e14fbb727f4e53d140a5264e19c1d1798a7be085a465220e3b77e6",
+    "development_Q_score_cache_entries": 97581,
+    "training_steps": 0,
+    "model_updates": 0
+  },
+  "R_source_status": "R is a new comparator specified in this design; it does not yet exist as an executable policy implementation."
+}

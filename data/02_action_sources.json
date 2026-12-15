@@ -1,0 +1,32 @@
+{
+  "source": "part2_stepcount/s3a_same_step_measurement/outputs/20261213T1800_r_vs_n_formal/formal_steps.csv.gz",
+  "source_sha256": "6c9b12356b7cf93c0a272c44e07407f4dc2a85c163a7bc4663119a3a737b71e4",
+  "csv_sha256": "47cdf22c649b7c9d5b516e48a63c9fdb8e351eccb6744a8e03e00d0118d10474",
+  "filters": {
+    "group": "R",
+    "measurement_taken": "True"
+  },
+  "pair_key": [
+    "repeat",
+    "env_seed",
+    "decision_index"
+  ],
+  "before_action": "pre_measurement_raw_action",
+  "after_action": "executed_action",
+  "bin_variable": "P_before_measure",
+  "bin_edges": [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+  ],
+  "bin_convention": "left-inclusive, right-exclusive, last bin includes 1",
+  "labels_by_action_id": [
+    "Wait",
+    "Generic reminder",
+    "Tailor to context 0",
+    "Tailor to context 1"
+  ]
+}

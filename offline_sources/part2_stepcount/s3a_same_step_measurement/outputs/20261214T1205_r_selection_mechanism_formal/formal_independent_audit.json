@@ -1,0 +1,27 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "all_25_pools_present": true,
+    "same_k_for_A_B_C": true,
+    "k_definition": true,
+    "C_subset_of_B_candidate_definition": true,
+    "selection_lists_hash_stable": true,
+    "selection_happened_before_replays": true,
+    "branch_pair_rows_complete": true,
+    "all_measure_and_skip_paired_streams": true,
+    "20_futures_each_selected_snapshot": true,
+    "branch_measurement_once_and_skip_zero": true,
+    "no_R_risk_threshold_applied": true,
+    "independent_step_sum_matches_episode_returns": true,
+    "independent_snapshot_gain_matches": true,
+    "model_weights_unchanged": true,
+    "git_index_unchanged": true,
+    "staged_patch_unchanged": true
+  },
+  "candidate_snapshots": 727,
+  "not_reached": 23,
+  "selected_snapshots_unique": 196,
+  "branch_episodes": 7840,
+  "paired_future_count": 3920,
+  "independent_step_reward_recompute": "performed from branch_steps.csv.gz"
+}

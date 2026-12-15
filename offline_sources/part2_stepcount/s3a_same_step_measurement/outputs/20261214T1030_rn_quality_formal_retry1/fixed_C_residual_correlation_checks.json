@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "n_per_fixed_context_condition": 200000,
+  "absolute_tolerance": 0.01,
+  "checks": [
+    {
+      "condition": "R_ref",
+      "C": 0,
+      "n_pairs": 200000,
+      "target_rho": 0.0,
+      "empirical_residual_correlation": 0.00020829467832564493,
+      "absolute_tolerance": 0.01,
+      "passed": true,
+      "seed": 2883000000
+    },
+    {
+      "condition": "R_ref",
+      "C": 1,
+      "n_pairs": 200000,
+      "target_rho": 0.0,
+      "empirical_residual_correlation": -0.0043425412820401405,
+      "absolute_tolerance": 0.01,
+      "passed": true,
+      "seed": 2883000001
+    },
+    {
+      "condition": "R_sigma06",
+      "C": 0,
+      "n_pairs": 200000,
+      "target_rho": 0.0,
+      "empirical_residual_correlation": 0.0026238207400491797,
+      "absolute_tolerance": 0.01,
+      "passed": true,
+      "seed": 2883000002
+    },
+    {
+      "condition": "R_sigma06",
+      "C": 1,
+      "n_pairs": 200000,
+      "target_rho": 0.0,
+      "empirical_residual_correlation": -0.0024394898393007357,
+      "absolute_tolerance": 0.01,
+      "passed": true,
+      "seed": 2883000003
+    },
+    {
+      "condition": "R_sigma08",
+      "C": 0,
+      "n_pairs": 200000,
+      "target_rho": 0.0,
+      "empirical_residual_correlation": 0.0027158873428340035,
+      "absolute_tolerance": 0.01,
+      "passed": true,
+      "seed": 2883000004
+    },
+    {
+      "condition": "R_sigma08",
+      "C": 1,
+      "n_pairs": 200000,
+      "target_rho": 0.0,
+      "empirical_residual_correlation": 0.0003332310016141851,
+      "absolute_tolerance": 0.01,
+      "passed": true,
+      "seed": 2883000005
+    },
+    {
+      "condition": "R_rho05",
+      "C": 0,
+      "n_pairs": 200000,
+      "target_rho": 0.5,
+      "empirical_residual_correlation": 0.5017705210831187,
+      "absolute_tolerance": 0.01,
+      "passed": true,
+      "seed": 2883000006
+    },
+    {
+      "condition": "R_rho05",
+      "C": 1,
+      "n_pairs": 200000,
+      "target_rho": 0.5,
+      "empirical_residual_correlation": 0.4989520964902007,
+      "absolute_tolerance": 0.01,
+      "passed": true,
+      "seed": 2883000007
+    },
+    {
+      "condition": "R_rho08",
+      "C": 0,
+      "n_pairs": 200000,
+      "target_rho": 0.8,
+      "empirical_residual_correlation": 0.8008706570662735,
+      "absolute_tolerance": 0.01,
+      "passed": true,
+      "seed": 2883000008
+    },
+    {
+      "condition": "R_rho08",
+      "C": 1,
+      "n_pairs": 200000,
+      "target_rho": 0.8,
+      "empirical_residual_correlation": 0.7996727508660981,
+      "absolute_tolerance": 0.01,
+      "passed": true,
+      "seed": 2883000009
+    }
+  ]
+}

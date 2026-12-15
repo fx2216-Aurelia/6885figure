@@ -1,0 +1,13 @@
+{
+  "run_id": "20261214T1147_r_selection_mechanism_design",
+  "sha256": {
+    "PLAN.md": "f96d2000309b7704c389d45c4520892822ea8cc33189fa6cf3057fb69fe7ba4a",
+    "CONFIG_DRAFT.json": "dfc3c031d3be2661e886bde3ffbcbd33c7114d4332c0b7f07c81d8bf92da11e9",
+    "DESIGN_REPORT.md": "e23f285d590b3a6dd4409e7381218ea05d7bd5b23618a86865cb7419ffde80e4",
+    "SOURCE_AUDIT.json": "851c540ed4c745e9e9ae7638f840f59aec4eb525d54ff61a7553e3de27919879",
+    "SEED_AUDIT_PROPOSED.json": "f91fe77e7f0b72b89f17729d9156bf094def7352ae061a95de31efb88bf999ce",
+    "GIT_DESIGN_AUDIT.json": "5b1c7206a52f44f208634253b17465c14837d069da4df25247cbf91c68d99d74",
+    "seed_manifest_proposed.csv": "007e10132cb54c14879d89d637525ae885c0c0a31721d1d2de575e1a511798c8",
+    "prepare_seed_proposal.py": "ec31d99b3ebdc83d8ccc1d4c5eb0cc4a01538de935034d52ba34a70d49aa5678"
+  }
+}

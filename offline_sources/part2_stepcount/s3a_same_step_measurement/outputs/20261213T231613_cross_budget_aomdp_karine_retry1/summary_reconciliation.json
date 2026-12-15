@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "checks": {
+    "primary_mean": true,
+    "primary_ci95_low": true,
+    "primary_ci95_high": true,
+    "budget1_mean": true,
+    "budget1_ci95_low": true,
+    "budget1_ci95_high": true,
+    "budget3_mean": true,
+    "budget3_ci95_low": true,
+    "budget3_ci95_high": true,
+    "budget5_mean": true,
+    "budget5_ci95_low": true,
+    "budget5_ci95_high": true
+  },
+  "independent_source": "formal_episodes.csv + independent_audit.json",
+  "production_aggregate_source": "formal_contrasts_summary.csv + formal_primary_summary.json"
+}

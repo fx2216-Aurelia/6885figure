@@ -1,0 +1,269 @@
+{
+  "status": "completed_and_audited",
+  "experiment": "s3a_cross_budget_aomdp_inspired_karine_phd",
+  "execution_authorized": true,
+  "implementation": true,
+  "smoke": "passed: smoke_attempt13.json",
+  "training": true,
+  "formal_evaluation": true,
+  "new_run_id_if_later_approved": "20261213T231613_cross_budget_aomdp_karine_retry1",
+  "source_reuse": {
+    "frozen_cross_training_run": "part2_stepcount/s3a_same_step_measurement/outputs/20261214T0405_bayes_fixed95_cross_training_retry3",
+    "reminder_checkpoints": [
+      "checkpoints/Fixed95_train_r0.zip",
+      "checkpoints/Fixed95_train_r1.zip",
+      "checkpoints/Fixed95_train_r2.zip",
+      "checkpoints/Fixed95_train_r3.zip",
+      "checkpoints/Fixed95_train_r4.zip"
+    ],
+    "gate_checkpoint_dir": "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints",
+    "R_thresholds": [
+      0.16,
+      0.13,
+      0.19,
+      0.14,
+      0.12
+    ],
+    "frozen_model_changes": false
+  },
+  "environment": {
+    "name": "StepCountJITAI S3A P_medium_noise",
+    "upstream_commit": "1a31610d701e2db1fa4e0ca5221f355c5b2b409e",
+    "true_rho": 0.4,
+    "sigma_first": 0.4,
+    "sigma_second": 0.4,
+    "delta_h": 0.1,
+    "epsilon_h": 0.05,
+    "delta_d": 0.1,
+    "epsilon_d": 0.4,
+    "D_threshold": 0.99,
+    "max_action_index": 50,
+    "decisions_per_episode": 51,
+    "reward": "unchanged S3A raw reward; learning reward divided by 100",
+    "actions": {
+      "0": "wait",
+      "1": "generic_message",
+      "2": "custom_context_0",
+      "3": "custom_context_1"
+    }
+  },
+  "methods": {
+    "R_Fixed95": {
+      "reminder_model": "frozen Fixed95-trained checkpoint by repeat",
+      "gate_model": "frozen B_continuous_P gate checkpoint by repeat",
+      "thresholds": [
+        0.16,
+        0.13,
+        0.19,
+        0.14,
+        0.12
+      ],
+      "measurement_eligibility": "t>=1, actual_measurements < budget, and gate proposal in {2,3}",
+      "measure_if": "action2 risk=P, action3 risk=1-P; strictly greater than repeat threshold",
+      "fusion": "Fixed95 conditional Gaussian posterior, assumed rho=0.95",
+      "budget_caps": [
+        1,
+        3,
+        5
+      ]
+    },
+    "AOMDP_inspired_Fixed95": {
+      "label": "AOMDP-inspired; noisy measurement adaptation, not AOMDP reproduction",
+      "root_information": [
+        "P",
+        "H",
+        "D",
+        "decision_index",
+        "remaining_time",
+        "remaining_budget"
+      ],
+      "root_choices": [
+        "skip_now",
+        "measure_now"
+      ],
+      "structural_eligibility": "t>=1, remaining_budget>0, no prior measurement at this decision point",
+      "hypothetical_measurement": {
+        "latent_context_draw": "Csim ~ Bernoulli(P)",
+        "assumed_rho": 0.95,
+        "sigma": 0.4,
+        "conditional_second_read": "Normal(Csim + 0.95*(x1-Csim), sigma^2*(1-0.95^2))",
+        "posterior": "same Fixed95 update as R",
+        "rollouts_per_root_branch": 32,
+        "rollout_horizon": "root decision through natural termination or t=50",
+        "continuation_policy": "frozen R+Fixed95 gate/control policy; planner re-evaluates at each actual future decision",
+        "comparison": "mean raw cumulative reward measure_now minus skip_now using paired rollout randomness",
+        "decision": "measure iff estimated difference > eta; tie skips",
+        "eta_candidates_raw_reward_units": [
+          0,
+          5,
+          10
+        ],
+        "eta_tuning": "independent budget-5 development only; one global eta; maximize equal-weight five-model development return; ties fewer measurements then larger eta",
+        "formal_tuning": false,
+        "formal_quotas": [
+          1,
+          3,
+          5
+        ],
+        "true_rho_hidden": true,
+        "formal_rng_hidden": true,
+        "paired_rollout_current_context": "draw C_sim once from Bernoulli(P) per rollout and share it across skip/measure branches",
+        "common_random_key": "(phase,repeat,scene,t,rollout_index); branch omitted",
+        "shared_rollout_random_table": [
+          "future simulated contexts by t",
+          "first-reading noise by t",
+          "possible second-reading innovation by t"
+        ],
+        "branch_budget": "initialize each branch at b; decrement once for each simulated measurement; skip leaves quota available",
+        "horizon_end": "allow root decision t=50; match upstream final-step zero reward and termination",
+        "current_context": "sample once C_sim~Bernoulli(P) per rollout and share for both branches",
+        "future_shared_random_table": [
+          "C by simulated time",
+          "first-read noise by simulated time",
+          "possible second-read innovations by simulated time"
+        ],
+        "branch_quota": "each branch starts at b; each simulated measurement consumes one; skip consumes zero",
+        "terminal_semantics": "t=50 is a legal root decision; horizon or D-threshold terminal step reward is zero like upstream",
+        "development_actual_read_stream": "separate frozen scene/time indexed stream shared by all eta candidates"
+      }
+    },
+    "Karine_style_PHD_Dueling_DQN": {
+      "label": "Karine-style same-environment adaptation baseline",
+      "measurements_per_episode": 0,
+      "observation": [
+        "P0=1-P",
+        "H",
+        "D",
+        "one_hot_t_0_to_50"
+      ],
+      "observation_dimension": 54,
+      "actions": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "dueling_architecture": {
+        "value_stream_hidden_layers": [
+          128,
+          128
+        ],
+        "advantage_stream_hidden_layers": [
+          128,
+          128
+        ],
+        "activation": "ReLU",
+        "aggregation": "Q=V+A-mean(A over four actions)"
+      },
+      "training": {
+        "from_scratch": true,
+        "independent_models": 5,
+        "environment_steps_per_model": 10000,
+        "gamma": 1.0,
+        "optimizer": "Adam",
+        "learning_rate": 0.0005,
+        "batch_size": 64,
+        "replay_buffer": 100000,
+        "learning_starts": 1000,
+        "train_frequency": 4,
+        "gradient_steps": 1,
+        "target_update_interval": 1000,
+        "epsilon_schedule": "linear 1.0 to 0.01 over first 30% of 10000 interactions; then 0.01",
+        "evaluation_exploration": false,
+        "first_reset": "per-episode environment seed independently derived from SB3 model initialization seed and asserted at upstream reset"
+      },
+      "training_pairing": "model IDs 0..4 pair for test only; independent initialization, training env seeds, and trajectories"
+    }
+  },
+  "development": {
+    "episodes_per_model": 20,
+    "budget": 5,
+    "total_scenes": 100,
+    "use": "select AOMDP eta only",
+    "formal_overlap": false,
+    "actual_measurement_innovation_stream": "independent addendum stream; same scene/time draws shared by all eta candidates"
+  },
+  "analysis": {
+    "primary": "equal-weight mean of AOMDP-inspired minus R raw cumulative reward at budgets 1 and 3",
+    "budget_5": "separate reference to original cap",
+    "statistical_unit": "five checkpoint/model pairs",
+    "aggregation": "within each repeat and budget, average paired differences over 100 scenes; then paired t interval across five repeat-level values",
+    "interval": "descriptive two-sided 95% paired t, df=4",
+    "secondary": [
+      "AOMDP-R at each budget",
+      "AOMDP-Karine at each budget",
+      "R-Karine at each budget"
+    ],
+    "metrics": [
+      "raw cumulative reward",
+      "measurements per episode",
+      "messages per episode",
+      "messages per 100 actual decisions",
+      "custom match numerator and denominator",
+      "episode length",
+      "exit rate",
+      "planner calls and elapsed time"
+    ],
+    "measurement_cost_sensitivity": {
+      "costs_per_measurement_raw_reward_units": [
+        0,
+        5,
+        10,
+        20
+      ],
+      "formula": "raw_return - cost * actual_measurements",
+      "status": "hypothetical sensitivity only; not calibrated user cost"
+    }
+  },
+  "candidate_seed_plan": {
+    "base_manifest": "seed_manifest_frozen.csv.gz",
+    "addendum_manifest": "seed_manifest_addendum.csv.gz",
+    "status": "frozen_and_audited",
+    "combined_rows": 1090766,
+    "combined_unique_seed_count": 1090766,
+    "base_sha256": "4287cf3f397e3adae674acafdc4c2acaa50ce909212b84d53f49212b80e9a249",
+    "addendum_sha256": "b1cf533bebb5969a62ba44e748b55409394ee6a1f801f32fa572cd1096100f6f",
+    "historical_overlap_count": 0,
+    "internal_overlap_count": 0,
+    "uint32_valid": true,
+    "karine_sb3_initialization_seeds": [
+      1800020060,
+      2031241261,
+      2031241262,
+      2031241263,
+      2031241264,
+      2031241265
+    ],
+    "training_episode_environment_seeds": "50,000 reserved; episode zero per model is derived independently and asserted against first upstream reset"
+  },
+  "required_smoke_after_authorization": [
+    "budget zero and t=0 imply no extra measurement",
+    "one quota decrement per actual second reading; no measurement above cap",
+    "shared actual reading for paired active groups when both measure at same scene-time",
+    "no planner access to true C, true rho, formal future RNG, or unseen actual reading",
+    "Karine performs zero measurements; P0 direction and t=0..50 one-hot verified",
+    "episode summaries and paired model contrasts independently reproduce from raw logs"
+  ],
+  "planning_runtime_gate": "small-sample timing estimate must fit available compute window; otherwise stop and request approval before changing budget or rollout count",
+  "smoke_seeds": "separate frozen addendum streams; not part of development or formal outcomes",
+  "selected_global_eta_after_development": 0.0,
+  "formal_frozen_at_utc": "2026-12-14T04:54:16Z",
+  "effective_seed_manifest": "seed_manifest_execution.csv.gz",
+  "effective_seed_manifest_sha256": "504bc0b9d7b5fbc9be328c00a0b4d69f83f8241f6d8e6a5a75ea6f6caa9fa01e",
+  "effective_seed_audit": "seed_audit_execution.json",
+  "karine_training_env_formula": "environment master + 1 + repeat*10000 + episode_index; the unused base seed was consumed by failed smoke attempt 9 and is permanently excluded",
+  "smoke_passed": "smoke_attempt11.json",
+  "aggregation_smoke_passed": "aggregation_smoke_attempt2.json",
+  "planning_timing": "timing_estimate_attempt2.json",
+  "aggregation_smoke": "passed: aggregation_smoke_attempt3.json",
+  "formal_run_summary": "3500 episodes; 173949 step rows",
+  "formal_primary_result": "AOMDP-R equal weight budgets 1&3: +1.565601249743, descriptive 95% CI [-16.104379553164, 19.235582052650]",
+  "formal_audit": "independent_audit.json passed",
+  "protection_audit": "protection_check_delivery.json",
+  "seed_manifest_execution_sha256": "504bc0b9d7b5fbc9be328c00a0b4d69f83f8241f6d8e6a5a75ea6f6caa9fa01e",
+  "selected_eta": 0.0,
+  "independent_summary_reconciliation": "summary_reconciliation.json",
+  "mechanism_audit": "mechanism_audit.json",
+  "inputs_manifest": "INPUTS_MANIFEST.json",
+  "artifact_hashes": "ARTIFACT_HASHES.json"
+}

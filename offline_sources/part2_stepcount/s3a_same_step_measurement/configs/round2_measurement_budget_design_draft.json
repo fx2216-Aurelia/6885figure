@@ -1,0 +1,75 @@
+{
+  "status": "design_draft_waiting_for_same_budget_selection_replay_results_and_user_confirmation_do_not_run",
+  "depends_on": "review and user confirmation after the same-budget U-vs-V paired replay; this is only a full-episode design update",
+  "policy": "same five frozen B checkpoints; no retraining; all groups use unchanged S3A P_medium_noise and original reward/termination",
+  "environment": "same S3A P_medium_noise, four actions, reward, transitions, and termination",
+  "per_episode_measurement_cap": 5,
+  "groups": {
+    "N_no_measurement": {
+      "rule": "always use ordinary current P; never request extra measurement",
+      "measurement_count": 0
+    },
+    "F_fixed_interval": {
+      "rule": "request at zero-based t in [1,11,21,31,41] while quota remains",
+      "first_allowed_t": 1,
+      "cap": 5,
+      "schedule": "proposed design value; confirm after U-vs-V replay"
+    },
+    "U_near_half": {
+      "rule": "from t>=1 request when abs(P-0.5) <= delta_U and quota remains",
+      "threshold": "delta_U selected only on independent development episodes; not set in this draft",
+      "cap": 5
+    },
+    "V_expected_Q_improvement": {
+      "rule": "from t>=1 request when 32-draw expected Q improvement > theta_V and quota remains",
+      "score": "mean_j(max_a Q(o_prime_j,a)-Q(o_prime_j,a0)); a0=argmax_a Q(o,a)",
+      "threshold": "theta_V selected only on independent development episodes; not set in this draft",
+      "cap": 5
+    }
+  },
+  "proposed_budgets_pending_confirmation": {
+    "development_episodes_per_checkpoint": "to confirm after U-vs-V paired replay",
+    "formal_test_episodes_per_checkpoint": "to confirm after U-vs-V paired replay",
+    "threshold_candidates": "to preregister after review",
+    "main_comparisons": [
+      "V_minus_N",
+      "V_minus_F",
+      "V_minus_U"
+    ],
+    "status": "draft only; no budget or thresholds frozen"
+  },
+  "seed_policy": "new disjoint development, test, actual-reading and hypothetical-reading streams; exact manifest and overlap audit required before any round-2 run",
+  "measurement_time_or_reward_cost": "none in the current simulator; report measurement counts as resource use",
+  "formal_execution_authorized": false,
+  "common_eligibility": {
+    "measurement_enabled_groups": [
+      "F_fixed_interval",
+      "U_near_half",
+      "V_expected_q_improvement"
+    ],
+    "all_start_at_decision_index_0": true,
+    "meaning": "all measurement-enabled methods may request the first extra reading at the first decision step; the N group is the no-measurement reference",
+    "per_episode_cap_proposed": 5,
+    "cap_status": "provisional; reconfirm after round-1 results"
+  },
+  "measurement_eligibility": {
+    "all_measurement_groups_first_allowed_zero_based_t": 1,
+    "reason": "reset t=0 contains initialization P=0.5; first noisy observation appears after the first environment transition",
+    "N_no_measurement_is_exempt": true
+  },
+  "common_rules": {
+    "same_model_and_environment": true,
+    "measurement_groups_share_cap": 5,
+    "cap_is_max_not_target": true,
+    "report_actual_measurement_count_and_message_count": true,
+    "same_extra_read_model_as_round1": true,
+    "no_measurement_at_t0": true,
+    "measurement_is_time_and_reward_cost_free_only_in_simulator": true
+  },
+  "threshold_development": {
+    "U_and_V_thresholds": "choose on a separate development seed block only",
+    "objective": "recommend maximize raw cumulative simulator reward; tie-break fewer measurements, then a deterministic threshold order; confirm criterion before implementation",
+    "formal_test_seeds": "new, disjoint, frozen before test"
+  },
+  "note": "Do not run this full-episode four-group design in the current round. It is separate from the U-vs-V same-budget snapshot-selection replay."
+}

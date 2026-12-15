@@ -1,0 +1,11 @@
+{
+  "source_run": "part2_stepcount/s3a_same_step_measurement/outputs/20261213T1800_r_vs_n_formal",
+  "source_files_sha256": {
+    "formal_steps.csv.gz": "6c9b12356b7cf93c0a272c44e07407f4dc2a85c163a7bc4663119a3a737b71e4",
+    "paired_episode_comparisons.csv": "42a127906e3c8d1d739f34a43d15d590136c460054f8bbc4cdad4da8204842ab"
+  },
+  "paired_reference_file": "data/paired_episode_evidence.csv",
+  "paired_reference_sha256": "0600880c84f37d78195cbddb3755c58bea4b98e5e37b26c7551476c975053d73",
+  "evidence_file": "data/return_decomposition_pairs.csv",
+  "evidence_sha256": "3465169ee749148a71498ad6f1685f126ac7bf016bfbc19b65c01a3be82c8f9d"
+}

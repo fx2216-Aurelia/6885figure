@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "method": "single-pass keyed reconciliation from existing CSVs; no model loading, policy execution, or simulation",
+  "counts": {
+    "episodes": 3000,
+    "unique_episode_pairs": 1000,
+    "step_keys": 3000,
+    "step_rows": 152004,
+    "measurement_events": 8782,
+    "paired_rows": 1000
+  },
+  "checks": {
+    "formal_episode_rows_3000": true,
+    "formal_pair_rows_1000": true,
+    "all_five_repeats_and_200_episodes_present": true,
+    "exactly_three_groups_per_episode": true,
+    "step_reward_and_measurement_reconcile": true,
+    "paired_keys_match_episode_keys": true,
+    "protection_record_passed": true,
+    "no_training_or_model_updates": true
+  },
+  "pairwise_model_level_ci_recomputed_from_saved_pair_csv": {
+    "V_custom-R": {
+      "per_repeat_mean_differences": [
+        -9.14556142369844,
+        2.383093039879768,
+        6.620687024027397,
+        15.228490188418892,
+        -8.08541847295659
+      ],
+      "mean": 1.4002580711342052,
+      "ci95": [
+        -11.332569049970509,
+        14.13308519223892
+      ]
+    },
+    "V_custom-V": {
+      "per_repeat_mean_differences": [
+        16.946002522915286,
+        22.20410223574352,
+        0.9561352347581146,
+        8.42943163945981,
+        17.70847948340001
+      ],
+      "mean": 13.248830223255348,
+      "ci95": [
+        2.7112900456145557,
+        23.78637040089614
+      ]
+    },
+    "V-R": {
+      "per_repeat_mean_differences": [
+        -26.091563946613743,
+        -19.82100919586375,
+        5.664551789269283,
+        6.7990585489590805,
+        -25.793897956356606
+      ],
+      "mean": -11.848572152121147,
+      "ci95": [
+        -32.58230055355901,
+        8.885156249316712
+      ]
+    }
+  }
+}

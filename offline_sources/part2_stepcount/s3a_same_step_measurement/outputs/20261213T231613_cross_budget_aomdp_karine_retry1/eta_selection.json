@@ -1,0 +1,65 @@
+{
+  "status": "frozen_after_development",
+  "criterion": "maximize equal-weight mean raw return across five models; ties within exact floating equality resolved by fewer measurements then larger eta",
+  "candidates": [
+    {
+      "eta": 0.0,
+      "return_equal_weight_model_mean": 2921.452906023027,
+      "measurements_per_episode": 4.79,
+      "per_model_return_means": [
+        2925.4241401379313,
+        2985.25338620013,
+        2900.8870249148345,
+        2869.0023376220265,
+        2926.6976412402137
+      ],
+      "per_model_measurements": [
+        4.65,
+        4.8,
+        5.0,
+        5.0,
+        4.5
+      ]
+    },
+    {
+      "eta": 5.0,
+      "return_equal_weight_model_mean": 2882.283026634594,
+      "measurements_per_episode": 2.2399999999999998,
+      "per_model_return_means": [
+        2956.705351223791,
+        2814.6476917123055,
+        2907.258408382115,
+        2815.741402839119,
+        2917.0622790156394
+      ],
+      "per_model_measurements": [
+        1.3,
+        2.2,
+        3.05,
+        2.55,
+        2.1
+      ]
+    },
+    {
+      "eta": 10.0,
+      "return_equal_weight_model_mean": 2878.9800559859978,
+      "measurements_per_episode": 1.06,
+      "per_model_return_means": [
+        2936.9853205645077,
+        2819.1646527478524,
+        2913.1277996431736,
+        2818.738946283048,
+        2906.8835606914063
+      ],
+      "per_model_measurements": [
+        0.8,
+        0.85,
+        1.1,
+        0.95,
+        1.6
+      ]
+    }
+  ],
+  "selected_eta": 0.0,
+  "formal_data_used": false
+}

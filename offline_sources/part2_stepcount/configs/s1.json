@@ -1,0 +1,162 @@
+{
+  "config_version": "part2-s1-v1",
+  "spec": "part2_stepcount/docs/S1_SPEC.md",
+  "upstream": {
+    "url": "https://github.com/reml-lab/StepCountJITAI",
+    "commit": "1a31610d701e2db1fa4e0ca5221f355c5b2b409e",
+    "path": "upstream/StepCountJITAI",
+    "sha256": {
+      "StepCountJITAI/envs.py": "9751725e120ed50b848f7b0dcfae436150ac60a58da70c35c3d3f11dd2621d2a",
+      "StepCountJITAI/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "requirements.txt": "c263c99270f54c6a82480038c54b3a2a96d8c6684d036421fa70119d699ec76e",
+      "README.md": "e0c915a0f09372036f603392eaea20cbc2c2afd003f2eee78628f00e3ba8da87",
+      "examples/StepCountJITAI_quickstart.ipynb": "a20dac7dce33c144a162d0312602353133a7c56415dc02b2bf162c636618fe44"
+    }
+  },
+  "env_configs": {
+    "paper_appendix_c_deterministic": {
+      "role": "primary",
+      "source": "论文附录 C 的默认参数与确定性动力学；观测 [C,H,D] 同 quickstart 1.3.2；种子 0 为上游默认",
+      "kwargs": {
+        "sigma": 0.4,
+        "chosen_obs_names": [
+          "C",
+          "H",
+          "D"
+        ],
+        "chosen_context_for_P": 1,
+        "seed": 0,
+        "max_episode_length": 50,
+        "n_context": 2,
+        "n_actions": 4,
+        "δh": 0.1,
+        "εh": 0.05,
+        "δd": 0.1,
+        "εd": 0.4,
+        "µs": [
+          0.1,
+          0.1
+        ],
+        "ρ1": 50.0,
+        "ρ2": 200.0,
+        "ρ3": 0.0,
+        "D_threshold": 0.99,
+        "b_add_time_inhomogeneous": false,
+        "b_display": false,
+        "b_gymnasium": true,
+        "n_version": 0
+      }
+    },
+    "quickstart_uniform": {
+      "role": "secondary",
+      "source": "官方 quickstart 第 1.3.2 节：StepCountJITAI(sigma=0.4, chosen_obs_names=['C','H','D'], n_version=1, b_using_uniform=True, chosen_a=0.01, σs=10.)，其余为代码默认值",
+      "kwargs": {
+        "sigma": 0.4,
+        "chosen_obs_names": [
+          "C",
+          "H",
+          "D"
+        ],
+        "chosen_context_for_P": 1,
+        "seed": 0,
+        "max_episode_length": 50,
+        "n_context": 2,
+        "n_actions": 4,
+        "δh": 0.1,
+        "εh": 0.05,
+        "δd": 0.1,
+        "εd": 0.4,
+        "µs": [
+          0.1,
+          0.1
+        ],
+        "ρ1": 50.0,
+        "ρ2": 200.0,
+        "ρ3": 0.0,
+        "D_threshold": 0.99,
+        "b_add_time_inhomogeneous": false,
+        "b_display": false,
+        "b_gymnasium": true,
+        "n_version": 1,
+        "b_using_uniform": true,
+        "chosen_a": 0.01,
+        "σs": 10.0
+      }
+    }
+  },
+  "trajectories": {
+    "A_never_send": {
+      "description": "一直不发消息",
+      "actions": "constant",
+      "action": 0
+    },
+    "B_always_generic": {
+      "description": "一直发通用消息",
+      "actions": "constant",
+      "action": 1
+    },
+    "C_always_tailored_context0": {
+      "description": "一直发情境 0 定制消息",
+      "actions": "constant",
+      "action": 2
+    },
+    "D_always_tailored_context1": {
+      "description": "一直发情境 1 定制消息",
+      "actions": "constant",
+      "action": 3
+    },
+    "E_generic_then_stop": {
+      "description": "前 4 步发通用消息，随后不发",
+      "actions": "prefix_then",
+      "prefix_action": 1,
+      "prefix_steps": 4,
+      "then_action": 0
+    }
+  },
+  "max_steps_per_trajectory": 12,
+  "time_limit_check": {
+    "name": "F_never_send_until_done",
+    "action": 0,
+    "safety_cap_steps": 200
+  },
+  "seed_check": {
+    "other_seed": 1,
+    "second_episode_trajectory": "A_never_send"
+  },
+  "hand_computed_single_step": {
+    "initial": {
+      "c": 0,
+      "h": 0.1,
+      "d": 0.1
+    },
+    "expected": {
+      "0": {
+        "h": 0.09,
+        "d": 0.1,
+        "s": 0.1
+      },
+      "1": {
+        "h": 0.15,
+        "d": 0.09,
+        "s": 42.6
+      },
+      "2": {
+        "h": 0.15,
+        "d": 0.09,
+        "s": 170.1
+      },
+      "3": {
+        "h": 0.15,
+        "d": 0.5,
+        "s": 0.1
+      }
+    },
+    "abs_tolerance": 1e-12
+  },
+  "action_names": {
+    "0": "no_message",
+    "1": "generic_message",
+    "2": "tailored_to_context_0",
+    "3": "tailored_to_context_1"
+  }
+}

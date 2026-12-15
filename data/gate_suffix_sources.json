@@ -1,0 +1,36 @@
+{
+  "path": "part2_stepcount/configs/s3a.json",
+  "sha256": "770a5873c66e2e3575c4853ce5d1190c9638666ae1352b05cd11f733947c4075",
+  "parameters": {
+    "chosen_obs_names": [
+      "C",
+      "P",
+      "H",
+      "D"
+    ],
+    "chosen_context_for_P": 1,
+    "seed": 0,
+    "max_episode_length": 50,
+    "n_context": 2,
+    "n_actions": 4,
+    "δh": 0.1,
+    "εh": 0.05,
+    "δd": 0.1,
+    "εd": 0.4,
+    "µs": [
+      0.1,
+      0.1
+    ],
+    "ρ1": 50.0,
+    "ρ2": 200.0,
+    "ρ3": 0.0,
+    "D_threshold": 0.99,
+    "b_add_time_inhomogeneous": false,
+    "b_display": false,
+    "b_gymnasium": true,
+    "n_version": 0
+  },
+  "source_reference": "gate_sources.json: simulator and R-N step log, frozen run configuration and SHA-256 digests",
+  "selection": "R steps 48, 49, 50 for the two episodes with first disagreements. Remaining budget is reconstructed from earlier R queries. No counterfactual outcomes are exported.",
+  "included_csv_sha256": "4655f7a9a71449958ae6b457df02e08865228d1db0dd7a1281beb22db1086db2"
+}

@@ -1,0 +1,184 @@
+{
+  "status": "formal_frozen",
+  "run_id": "20261214T1147_r_selection_mechanism_design",
+  "question": "Within one-shot replay on no-measure reference trajectories, how much incremental return comes from (1) restricting candidate times to custom-action proposals and (2) ranking those candidates by estimated custom-error risk?",
+  "environment": {
+    "name": "StepCountJITAI S3A P_medium_noise",
+    "upstream_commit": "1a31610d701e2db1fa4e0ca5221f355c5b2b409e",
+    "true_rho": 0.4,
+    "fixed_update_assumed_rho": 0.95,
+    "sigma_first": 0.4,
+    "sigma_second": 0.4,
+    "probability_clip_epsilon": 1e-06,
+    "delta_h": 0.1,
+    "epsilon_h": 0.05,
+    "delta_d": 0.1,
+    "epsilon_d": 0.4,
+    "D_threshold": 0.99,
+    "horizon_steps": 51,
+    "reward_and_termination": "unchanged upstream S3A raw reward and termination; no added measurement reward/cost",
+    "actions": {
+      "0": "wait",
+      "1": "generic",
+      "2": "custom_context_0",
+      "3": "custom_context_1"
+    },
+    "policy_observation": [
+      "P",
+      "L=1[P>0.5]",
+      "H",
+      "D",
+      "tau"
+    ]
+  },
+  "models": {
+    "repeats": 5,
+    "gate_selector": "frozen B_continuous_P_r{repeat} checkpoint from 20261212T1905_continuous_p_pilot_retry2",
+    "reminder_controller": "frozen Fixed95_train_r{repeat} checkpoint from 20261214T0405_bayes_fixed95_cross_training_retry3",
+    "deterministic_inference": true,
+    "training_or_updates": false,
+    "role_rule": "The gate DQN provides the selection proposal a_gate; the Fixed95-trained reminder DQN generates the no-measure reference path and chooses both counterfactual branch actions. Never conflate gate proposal with executed controller action."
+  },
+  "candidate_pools": {
+    "pools_per_model": 5,
+    "reference_episodes_per_pool": 30,
+    "target_t_allocation": {
+      "10": 10,
+      "25": 10,
+      "40": 10
+    },
+    "zero_based_t": true,
+    "no_measure_reference_policy": "Fixed95-trained reminder controller receives raw single-reading P; no extra measurements",
+    "gate_proposal_recorded_at_each_reached_target": true,
+    "not_reached": "retain target episode as not_reached; do not replace",
+    "snapshot_at_most_one_per_reference_episode": true,
+    "eligible_candidate_snapshot": "a reached action-before snapshot at the episode's preassigned t in {10,25,40}",
+    "custom_candidate": "gate DQN proposal a_gate in {2,3}",
+    "risk": {
+      "a_gate_2": "P_policy_float32",
+      "a_gate_3": "1-P_policy_float32"
+    },
+    "R_historical_thresholds_by_repeat": [
+      0.16,
+      0.13,
+      0.19,
+      0.14,
+      0.12
+    ],
+    "threshold_use_in_this_ablation": "not applied to selection; user-fixed equal k=min(3, custom candidate count) isolates selection-set restriction and ranking rather than the original threshold/quota gate"
+  },
+  "groups": {
+    "A_any_snapshot_random": "uniform seeded sample of k without replacement from every reached candidate snapshot in the pool; may include gate action 0 or 1",
+    "B_custom_random": "uniform seeded sample of the same k without replacement from gate-action {2,3} candidates",
+    "C_custom_risk_ranked": "take k from that same custom candidate set, sorted risk descending, then stable snapshot ID ascending for exact ties",
+    "k": "min(3, custom candidate count); identical across A/B/C within a pool",
+    "no_custom_candidates": "all groups select zero; record pool, group per-read gain as N/A and pool contrast as zero because no group takes a reading"
+  },
+  "replay": {
+    "selected_union_deduplication": "replay each unique snapshot in union(A,B,C) once; group membership references shared result",
+    "futures_per_unique_snapshot": 20,
+    "branches": [
+      "measure_once_at_snapshot",
+      "skip_at_snapshot"
+    ],
+    "measure_update": "x1=0.5+sigma^2*logit(clip(P_source,eps,1-eps)); x2=C+rho_true*(x1-C)+sigma*sqrt(1-rho_true^2)*z; Fixed95 posterior uses original P_policy and conditional x2|x1,C likelihood under rho_assumed=.95; clip posterior to [eps,1-eps] and recalculate L",
+    "time": "measurement does not advance environment time; the branch executes one controller action at snapshot t",
+    "continuation": "after root action both branches use the same frozen Fixed95-trained reminder DQN on raw single-read observations; no further measurements",
+    "paired_randomness": "same snapshot/current C and same indexed future contexts/first-reading noise per future across both branches; measurement innovation independently indexed by snapshot/future; branch and group omitted from random key",
+    "hidden_information": "C and rho_true used only by simulator and after-the-fact diagnostics; never passed to selectors, model inputs, or selection code",
+    "measurement_cost": "none, matching current simulator; interpret as value of information under the existing zero-direct-cost assumption"
+  },
+  "selection_action_diagnostics": {
+    "gate_action_distribution": "0/1/2/3 at selected snapshots",
+    "gate_custom_vs_P_map": "for a_gate=2 proposed context is 0, for a_gate=3 proposed context is 1; compare to argmax P(C=1) only when P != 0.5; report numerator/denominator and ties",
+    "correction_transitions": "for each selected read replication compare controller action before measurement (on raw P) with controller action after Fixed95 update: wrong-custom-to-correct-custom, wrong-custom-to-wait, correct-custom-to-wrong-custom; C is diagnostic only",
+    "denominators": "report eligible baseline action counts for each transition and all paired replay draws; never report a rate without its denominator"
+  },
+  "analysis": {
+    "snapshot_gain": "mean over its 20 paired futures of (measure branch raw return from t to termination minus skip branch raw return from t to termination)",
+    "pool_group_value": "mean snapshot_gain over the k selected unique snapshots; if k=0, group per-read value is N/A and all pool contrasts are defined as 0",
+    "primary": "C minus B pool-level mean incremental raw return per selected read",
+    "secondary": [
+      "B minus A",
+      "C minus A"
+    ],
+    "aggregation": "average pool contrasts within each frozen checkpoint; report five checkpoint-level values, mean, and descriptive paired t 95% CI (df=4)",
+    "nested_units": "20 future rollouts are Monte Carlo repeats nested within snapshot; five pools are nested within checkpoint; neither is a model-level replicate",
+    "no_unadjusted_snapshot_return_comparison": true
+  },
+  "budget": {
+    "formal_reference_episodes": 750,
+    "maximum_unique_selected_snapshots": 225,
+    "maximum_paired_future_replays": 4500,
+    "maximum_branch_episodes": 9000,
+    "smoke_is_separate": true
+  },
+  "seed_proposal": {
+    "file": "seed_manifest_proposed.csv",
+    "audit": "SEED_AUDIT_PROPOSED.json",
+    "rows": 9885,
+    "sha256": "007e10132cb54c14879d89d637525ae885c0c0a31721d1d2de575e1a511798c8",
+    "historical_overlap_count_at_design": 0,
+    "seed_range": "1..2^32-1",
+    "must_reaudit_before_execution": true
+  },
+  "authorization": {
+    "implementation": false,
+    "smoke": false,
+    "replay": false,
+    "training": false,
+    "wait_for_user_confirmation": true
+  },
+  "execution_run_id": "20261214T1205_r_selection_mechanism_formal",
+  "seed_manifest_frozen_sha256": "7981755783e56175bc4dfad5805cb1284a983b99162fac6925ef23a2524109dd",
+  "seed_audit_prerun_sha256": "5ae892e88bf7d4920c62de92a154ad8a107e942aa97fa1140f7591ba2f9cc972",
+  "checkpoint_manifest": [
+    {
+      "repeat": 0,
+      "fixed_checkpoint": "part2_stepcount/s3a_same_step_measurement/outputs/20261214T0405_bayes_fixed95_cross_training_retry3/checkpoints/Fixed95_train_r0.zip",
+      "fixed_sha256": "0f09c276b13857167f347e47b5c8432431ff4d18f8c509b81edfd40559399f01",
+      "fixed_fingerprint": "c2e1dce60c34bd50211b4e25f89a22e3e82dbde71bef812193441c1833676f2c",
+      "gate_checkpoint": "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r0.zip",
+      "gate_sha256": "bee647b5a1ef939876202f8aee0378e4562d41d5b9b39144a27e3ca8c059d467",
+      "gate_fingerprint": "57bf935fde96fb82cb0fa31a4d05d09999a70cf06d287a0de0780c691de85898"
+    },
+    {
+      "repeat": 1,
+      "fixed_checkpoint": "part2_stepcount/s3a_same_step_measurement/outputs/20261214T0405_bayes_fixed95_cross_training_retry3/checkpoints/Fixed95_train_r1.zip",
+      "fixed_sha256": "9aa754fb3960258e7aebe1b00ce1bd9b68cc1b78ab73bdb79e5b5a33dbca1eb3",
+      "fixed_fingerprint": "93ae19dad092e3432e680868fd40e16af4a5a13d38b63a21612017e940e479be",
+      "gate_checkpoint": "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r1.zip",
+      "gate_sha256": "2fafdd651ab18a06bcdbb3b09b2e4101a0790a562c68ced3e4d8b5fa42230219",
+      "gate_fingerprint": "e3b9d8864bdcee7e7bc1bd80e5f68c89b3676595875de87f8fbdd3e4f2a8585e"
+    },
+    {
+      "repeat": 2,
+      "fixed_checkpoint": "part2_stepcount/s3a_same_step_measurement/outputs/20261214T0405_bayes_fixed95_cross_training_retry3/checkpoints/Fixed95_train_r2.zip",
+      "fixed_sha256": "cdbe66a0a6db1cdde0a8d481a6c5c5b35ce4b9815511a71a1c1d47f296d48e74",
+      "fixed_fingerprint": "1e2bd2dfbd01de04896ba45719b2b126b18464cf1a4a1f17183b8008c701ba65",
+      "gate_checkpoint": "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r2.zip",
+      "gate_sha256": "f55cacddf9e64744ff70716552baf20e2a5858befa7e37195361cfc54a6c2274",
+      "gate_fingerprint": "b3bac64246a7593776a02821793f8013e5144f11ab91805687e84a349e5dca38"
+    },
+    {
+      "repeat": 3,
+      "fixed_checkpoint": "part2_stepcount/s3a_same_step_measurement/outputs/20261214T0405_bayes_fixed95_cross_training_retry3/checkpoints/Fixed95_train_r3.zip",
+      "fixed_sha256": "a7924d8da4a78ec697a9af92630e8c55923d555014cb070d2f4d6d2bab916819",
+      "fixed_fingerprint": "b411bc159715f835c8ab0a8e27437771ce693e51448af0e306206b81fc956e58",
+      "gate_checkpoint": "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r3.zip",
+      "gate_sha256": "b0a2e403ba26fdf3c0ba828e2bda86570f63793d630ebc0af8dcaf517081b16e",
+      "gate_fingerprint": "2553fca78f92c70946ab785ba53fdc7a7e228122b787c200d2621039fbe83104"
+    },
+    {
+      "repeat": 4,
+      "fixed_checkpoint": "part2_stepcount/s3a_same_step_measurement/outputs/20261214T0405_bayes_fixed95_cross_training_retry3/checkpoints/Fixed95_train_r4.zip",
+      "fixed_sha256": "de0b5fb93cbcd0d4ffc1914c1d91eb4b0b9b57b524277a66cd074d869f24d2e8",
+      "fixed_fingerprint": "8a54bd38478be941c6f213c62ac99c35eab3c28d5bb5dcb23a258990a6886995",
+      "gate_checkpoint": "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r4.zip",
+      "gate_sha256": "79f6df3960c620fc73556e56bc9ae6e8bafd1b9af85e07cfc0b0520898679a7f",
+      "gate_fingerprint": "b269d49cd8aca97105ea5d3d4bbf678a5439278a5d3ebb92bfcc115ad359f242"
+    }
+  ],
+  "roles_checked_in_smoke": true,
+  "extra_rng_stream": "replay_future_transition (independent rng1; paired branches share seed)"
+}

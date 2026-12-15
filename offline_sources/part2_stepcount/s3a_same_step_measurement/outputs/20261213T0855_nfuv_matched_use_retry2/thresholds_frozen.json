@@ -1,0 +1,80 @@
+{
+  "status": "frozen_before_formal_test",
+  "thresholds_by_checkpoint": {
+    "0": {
+      "repeat": 0,
+      "U_threshold": 0.11,
+      "V_threshold": 0.1475,
+      "U_dev_mean_measurements": 2.89,
+      "V_dev_mean_measurements": 2.9,
+      "absolute_development_use_gap": 0.009999999999999787,
+      "both_in_development_target_band": true,
+      "selection_rule": "both_in_band:min_gap_then_closeness_to_3_then_lower_combined_use_then_conservative_thresholds",
+      "qualifying_pairs": 18,
+      "candidate_pairs": 645,
+      "U_candidates": 15,
+      "V_candidates": 43
+    },
+    "1": {
+      "repeat": 1,
+      "U_threshold": 0.1,
+      "V_threshold": 0.13,
+      "U_dev_mean_measurements": 2.96,
+      "V_dev_mean_measurements": 2.94,
+      "absolute_development_use_gap": 0.020000000000000018,
+      "both_in_development_target_band": true,
+      "selection_rule": "both_in_band:min_gap_then_closeness_to_3_then_lower_combined_use_then_conservative_thresholds",
+      "qualifying_pairs": 9,
+      "candidate_pairs": 645,
+      "U_candidates": 15,
+      "V_candidates": 43
+    },
+    "2": {
+      "repeat": 2,
+      "U_threshold": 0.1,
+      "V_threshold": 0.1575,
+      "U_dev_mean_measurements": 3.02,
+      "V_dev_mean_measurements": 3.0,
+      "absolute_development_use_gap": 0.020000000000000018,
+      "both_in_development_target_band": true,
+      "selection_rule": "both_in_band:min_gap_then_closeness_to_3_then_lower_combined_use_then_conservative_thresholds",
+      "qualifying_pairs": 12,
+      "candidate_pairs": 645,
+      "U_candidates": 15,
+      "V_candidates": 43
+    },
+    "3": {
+      "repeat": 3,
+      "U_threshold": 0.11,
+      "V_threshold": 0.1175,
+      "U_dev_mean_measurements": 2.76,
+      "V_dev_mean_measurements": 2.75,
+      "absolute_development_use_gap": 0.009999999999999787,
+      "both_in_development_target_band": true,
+      "selection_rule": "both_in_band:min_gap_then_closeness_to_3_then_lower_combined_use_then_conservative_thresholds",
+      "qualifying_pairs": 14,
+      "candidate_pairs": 405,
+      "U_candidates": 15,
+      "V_candidates": 27
+    },
+    "4": {
+      "repeat": 4,
+      "U_threshold": 0.11,
+      "V_threshold": 0.13,
+      "U_dev_mean_measurements": 3.09,
+      "V_dev_mean_measurements": 3.09,
+      "absolute_development_use_gap": 0.0,
+      "both_in_development_target_band": true,
+      "selection_rule": "both_in_band:min_gap_then_closeness_to_3_then_lower_combined_use_then_conservative_thresholds",
+      "qualifying_pairs": 16,
+      "candidate_pairs": 645,
+      "U_candidates": 15,
+      "V_candidates": 43
+    }
+  },
+  "selection_input": "development mean actual measurement counts only; no development reward used",
+  "formal_data_used": false,
+  "candidate_file_sha256": "4aa3e4a306e4421457465c699610174fb822b6c637b50a1e2cf56d6a03ece89b",
+  "episode_count_file_sha256": "ea7ee91b06b1deca97a9b21a1c53562eab7eeb29f834549398e9d8bccba4c934",
+  "selection_rule_sha256": "5f2b56efeaf5d9b48167a5d828ecb71d034a224797b021f03191da5f278d85a8"
+}

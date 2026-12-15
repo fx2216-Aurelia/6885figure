@@ -1,0 +1,89 @@
+{
+  "status": "passed",
+  "source": "formal_episodes.csv + formal_steps.csv.gz, independently grouped by repeat/episode/method",
+  "formal_episode_count": 750,
+  "formal_step_count": 37028,
+  "per_model": [
+    {
+      "repeat": 0,
+      "value_minus_R": -6.53042734200817,
+      "value_minus_no_action": 7.252852533331188,
+      "value_measurement_delta_vs_R": 0.0,
+      "value_measurement_delta_vs_no_action": 0.0
+    },
+    {
+      "repeat": 1,
+      "value_minus_R": -117.65947472752883,
+      "value_minus_no_action": 5.576684754172647,
+      "value_measurement_delta_vs_R": -0.08,
+      "value_measurement_delta_vs_no_action": -0.08
+    },
+    {
+      "repeat": 2,
+      "value_minus_R": 2.7973252982410757,
+      "value_minus_no_action": 31.504423357805678,
+      "value_measurement_delta_vs_R": 0.0,
+      "value_measurement_delta_vs_no_action": 0.0
+    },
+    {
+      "repeat": 3,
+      "value_minus_R": -7.824407362603288,
+      "value_minus_no_action": -6.238967362592748,
+      "value_measurement_delta_vs_R": 0.04,
+      "value_measurement_delta_vs_no_action": 0.0
+    },
+    {
+      "repeat": 4,
+      "value_minus_R": -1.422927463871183,
+      "value_minus_no_action": 2.798218652795813,
+      "value_measurement_delta_vs_R": 0.0,
+      "value_measurement_delta_vs_no_action": 0.22
+    }
+  ],
+  "primary_value_minus_dynamic_R": {
+    "n_models": 5,
+    "mean": -26.127982319554082,
+    "sd": 51.34226396435049,
+    "ci95_low": -89.87782307036268,
+    "ci95_high": 37.62185843125451,
+    "df": 4
+  },
+  "secondary_value_minus_no_action": {
+    "n_models": 5,
+    "mean": 8.178642387102517,
+    "sd": 14.04043944046379,
+    "ci95_low": -9.25486578508161,
+    "ci95_high": 25.612150559286643,
+    "df": 4
+  },
+  "methods": {
+    "Dynamic_R": {
+      "episodes": 250,
+      "mean_return": 2878.9538282899875,
+      "measurements_per_episode": 0.992,
+      "messages_per_episode": 31.376,
+      "messages_per_100_decisions": 63.44497132983975,
+      "mean_steps": 49.752,
+      "strict_early_exit_rate": 0.036
+    },
+    "Value_gate": {
+      "episodes": 250,
+      "mean_return": 2852.8258459704334,
+      "measurements_per_episode": 0.984,
+      "messages_per_episode": 31.08,
+      "messages_per_100_decisions": 63.73843538212733,
+      "mean_steps": 49.256,
+      "strict_early_exit_rate": 0.048
+    },
+    "Value_gate_no_action": {
+      "episodes": 250,
+      "mean_return": 2844.647203583331,
+      "measurements_per_episode": 0.956,
+      "messages_per_episode": 30.988,
+      "messages_per_100_decisions": 63.78487501061031,
+      "mean_steps": 49.104,
+      "strict_early_exit_rate": 0.052
+    }
+  },
+  "failures": []
+}

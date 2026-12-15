@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "execution_manifest_rows": 1090766,
+  "unique_seed_count": 1090766,
+  "historical_seed_value_count": 1499829,
+  "historical_source_file_count": 1747,
+  "unreadable_sources": [],
+  "historical_overlap_count": 0,
+  "uint32_valid": true,
+  "execution_manifest_sha256": "504bc0b9d7b5fbc9be328c00a0b4d69f83f8241f6d8e6a5a75ea6f6caa9fa01e",
+  "training_environment_seed_count": 50000,
+  "training_environment_seed_min": 2031181262,
+  "training_environment_seed_max": 2031231261,
+  "training_base_seed_reserved_from_model0_index0": "2031181261 was consumed by failed smoke attempt 9 and excluded from executed training seeds",
+  "karine_training_seed_formula": "frozen_environment_master + 1 + repeat*10000 + episode_index; episode_index=0 first reset",
+  "failed_smoke_attempt9_seed_is_not_reused": true,
+  "smoke_environment_seed_1_used_for_retry10": 1800010031
+}

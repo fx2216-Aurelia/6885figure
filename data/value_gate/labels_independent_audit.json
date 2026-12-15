@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "snapshots": 589,
+  "chunks": 589,
+  "training_labels": 529,
+  "future_pairs": 10384,
+  "fit_future_pairs": 8464,
+  "diagnostic_future_pairs": 1920,
+  "label_means_recomputed_from_pair_rows": 529,
+  "label_mismatch_count": 0,
+  "quota_violation_count": 0,
+  "pair_completeness_or_shared_state_issue_count": 0,
+  "failures": [],
+  "source_snapshot_sha256": "f9c6353d40398841c8f2704e42d4fe62e654980171b74f5bd2b94762d61bfe02",
+  "labels_sha256": "be7e9f2e9c452890466b1687a60b0dbab72671cf4fb3500f17421633c00ee0c5",
+  "pairs_sha256": "49965c84fe8216dba157bf0fd94d350f8459172f5be89e58e8f4704bfaa8912c"
+}

@@ -1,0 +1,14 @@
+{
+  "source_file": "part2_stepcount/s3a_same_step_measurement/outputs/20261214T1030_rn_quality_formal_retry1/formal_episodes.csv",
+  "source_sha256": "d3fc79258bfcde2ded53786c7bd4f44754bfcebe9589eb4337e5c961e58815a3",
+  "included_csv_sha256": "61604b36cf0b918077b7ac2dae31751f8154035aa162eda371f859e538da2089",
+  "paired_scenarios": 1000,
+  "conditions": [
+    "N",
+    "R_ref",
+    "R_sigma06",
+    "R_sigma08",
+    "R_rho05",
+    "R_rho08"
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "run_id": "20261214T2111_measurement_value_gate_run1",
+  "status": "frozen_after_seed_audit_before_smoke",
+  "experiment": "measurement_value_regression_gate",
+  "scope": {
+    "environment": "StepCountJITAI S3A P_medium_noise",
+    "budget_per_episode": 1,
+    "rho_true": 0.4,
+    "sigma_first": 0.4,
+    "sigma_second": 0.4,
+    "updater": "Fixed95 assumed rho=0.95",
+    "eligibility": "t>=1 and remaining_quota>0; at most one measurement per decision",
+    "reward_and_termination": "unchanged from frozen S3A environment",
+    "actions": {
+      "0": "wait",
+      "1": "generic",
+      "2": "custom_context_0",
+      "3": "custom_context_1"
+    },
+    "tau": "(51-t)/51, includes current decision"
+  },
+  "frozen_models": {
+    "reminder_dqn_pattern": "part2_stepcount/s3a_same_step_measurement/outputs/20261214T0405_bayes_fixed95_cross_training_retry3/checkpoints/Fixed95_train_r{0..4}.zip",
+    "measurement_gate_dqn_pattern": "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r{0..4}.zip",
+    "train_new_models": false,
+    "hashes_are_read_only_reference": "see SOURCE_AUDIT.json; verify again after authorization"
+  },
+  "dynamic_R": {
+    "theta_by_model": [
+      0.16,
+      0.13,
+      0.19,
+      0.14,
+      0.12
+    ],
+    "alpha_by_model": [
+      0.1,
+      0.1,
+      -0.1,
+      0.1,
+      -0.1
+    ],
+    "beta_by_model": [
+      0.3,
+      0.3,
+      0.3,
+      0.2,
+      0.3
+    ],
+    "threshold": "clip(theta_i + alpha_i - beta_i*(b/B - tau), 0, 1)",
+    "risk": {
+      "gate_action_2": "P_policy",
+      "gate_action_3": "1-P_policy"
+    },
+    "strict_measure_rule": "risk > threshold",
+    "candidate_actions": [
+      2,
+      3
+    ]
+  },
+  "snapshot_label_generation": {
+    "reference_policy": "same frozen reminder DQN; no measurement",
+    "episodes_per_model": 40,
+    "snapshot_t": [
+      5,
+      25,
+      45
+    ],
+    "max_snapshots_per_episode": 3,
+    "futures_per_training_snapshot": 16,
+    "diagnostic_snapshots_per_model": 12,
+    "diagnostic_future_batches": 2,
+    "futures_per_diagnostic_batch": 16,
+    "diagnostic_snapshots_excluded_from_fit": true,
+    "target": "mean(raw return_measure_now - raw return_skip_now), snapshot to natural termination",
+    "continuation_both_branches": "same frozen reminder DQN and same frozen per-model dynamic R",
+    "pairing": "common indexed exogenous context, first-reading noise and shared measurement innovation; branch excluded from common RNG key",
+    "max_training_snapshots_total": 600,
+    "max_fit_snapshots_total": 540,
+    "max_training_paired_futures": 8640,
+    "max_label_diagnostic_paired_futures": 1920
+  },
+  "regression_gate": {
+    "fit_per_model": true,
+    "model": "ridge_regression_with_intercept",
+    "lambda": 1.0,
+    "penalize_intercept": false,
+    "continuous_features": [
+      "P_policy_float32",
+      "H",
+      "D",
+      "tau"
+    ],
+    "continuous_standardization": "training snapshots only; zero scale becomes 1",
+    "action_features": [
+      "one_hot(a0), a0 in 0..3",
+      "P_policy_float32 x one_hot(a0)"
+    ],
+    "action_ablation": "same design width; action and interaction slots are all zero",
+    "measurement_decision": "t>=1 and b>0 and predicted_delta_G > frozen_threshold",
+    "forbidden_inputs": [
+      "true_C",
+      "rho_true",
+      "second_reading",
+      "future_randomness",
+      "future_return",
+      "original_gate_proposal"
+    ]
+  },
+  "threshold_selection": {
+    "development_episodes_per_model": 30,
+    "formal_episodes_per_model": 50,
+    "target_measurement_use": "same model Dynamic R development mean",
+    "tolerance_per_episode": 0.1,
+    "candidates": "unique {-inf, 0, training-score q10,q25,q50,q75,q90,q100, +inf}",
+    "decision_boundary": "predicted_delta_G strictly greater than threshold",
+    "selection_if_match": [
+      "highest development mean raw return",
+      "smallest use mismatch",
+      "fewer measurements",
+      "higher numeric threshold"
+    ],
+    "selection_if_no_match": [
+      "smallest absolute use mismatch",
+      "highest development mean raw return",
+      "fewer measurements",
+      "higher numeric threshold"
+    ],
+    "formal_result_may_change_threshold": false,
+    "end_of_episode_top_up": false
+  },
+  "arms": [
+    "Dynamic_R",
+    "Value_gate",
+    "Value_gate_no_action"
+  ],
+  "formal_strategy_episodes": 750,
+  "statistical_unit": "five frozen model pairs; average paired test-episode difference within model first",
+  "primary": "Value_gate - Dynamic_R raw episode cumulative reward",
+  "secondary": "Value_gate - Value_gate_no_action",
+  "confidence_interval": "descriptive paired t 95%, df=4",
+  "engineering_screening_delta": 10.0,
+  "seed_plan": {
+    "status": "provisional_scheme_not_audited",
+    "derivation": "SHA-256 keyed uint32 seeds from a new master namespace and phase/repeat/episode/t/future/draw keys; collision checked before freeze",
+    "trajectory_split": "train_reference, label_replay, label_diagnostic, development, formal, smoke use disjoint namespaces",
+    "common_random_keys_exclude_branch": true,
+    "actual_seed_manifest_created_after_authorization": true
+  },
+  "do_not_execute_before_confirmation": [
+    "seed audit",
+    "model loading",
+    "inference",
+    "smoke",
+    "label generation",
+    "ridge fitting",
+    "threshold development",
+    "formal evaluation"
+  ],
+  "source_design": "part2_stepcount/s3a_same_step_measurement/outputs/20261214T2046_measurement_value_regression_design",
+  "seed_manifest_sha256": "3c8a1542e9eb88b14b68626cfbe2325d6a34f8e4b1c749dd3b256430d4b64e35"
+}

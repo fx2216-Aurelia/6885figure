@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "proposed_count": 154604,
+  "unique_count": 154604,
+  "historical_distinct_seed_values": 338816,
+  "historical_source_files": 801,
+  "overlap": [],
+  "unreadable_sources": [],
+  "method": "9-10 digit scan of text/code files outside this task (virtualenv/build data excluded), plus parsing every existing task seed CSV including reserved proposals; only this new design manifest excluded",
+  "note": "This is a design-time audit. Re-run unchanged after user confirmation before any smoke or inference."
+}

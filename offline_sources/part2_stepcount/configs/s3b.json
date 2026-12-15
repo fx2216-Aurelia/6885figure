@@ -1,0 +1,274 @@
+{
+  "config_version": "part2-s3b-v1",
+  "spec": "part2_stepcount/docs/S3B_SPEC.md",
+  "upstream": {
+    "url": "https://github.com/reml-lab/StepCountJITAI",
+    "commit": "1a31610d701e2db1fa4e0ca5221f355c5b2b409e",
+    "path": "upstream/StepCountJITAI",
+    "sha256": {
+      "StepCountJITAI/envs.py": "9751725e120ed50b848f7b0dcfae436150ac60a58da70c35c3d3f11dd2621d2a",
+      "StepCountJITAI/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "requirements.txt": "c263c99270f54c6a82480038c54b3a2a96d8c6684d036421fa70119d699ec76e",
+      "README.md": "e0c915a0f09372036f603392eaea20cbc2c2afd003f2eee78628f00e3ba8da87",
+      "examples/StepCountJITAI_quickstart.ipynb": "a20dac7dce33c144a162d0312602353133a7c56415dc02b2bf162c636618fe44"
+    }
+  },
+  "s3a_reference": {
+    "config": "configs/s3a.json",
+    "formal_run": "outputs/s3a/20261203T162752_formal",
+    "condition": "P_medium_noise"
+  },
+  "s2_reference": {
+    "config": "configs/s2.json",
+    "formal_run": "outputs/s2/20261203T150328_formal"
+  },
+  "env": {
+    "source": "S3A 的 P_medium_noise：S2 主配置 + sigma 0.4 + 上游观测 ['C','P','H','D']",
+    "kwargs": {
+      "chosen_obs_names": [
+        "C",
+        "P",
+        "H",
+        "D"
+      ],
+      "chosen_context_for_P": 1,
+      "seed": 0,
+      "max_episode_length": 50,
+      "n_context": 2,
+      "n_actions": 4,
+      "δh": 0.1,
+      "εh": 0.05,
+      "δd": 0.1,
+      "εd": 0.4,
+      "µs": [
+        0.1,
+        0.1
+      ],
+      "ρ1": 50.0,
+      "ρ2": 200.0,
+      "ρ3": 0.0,
+      "D_threshold": 0.99,
+      "b_add_time_inhomogeneous": false,
+      "b_display": false,
+      "b_gymnasium": true,
+      "n_version": 0,
+      "sigma": 0.4
+    },
+    "context_view": "P"
+  },
+  "conditions": {
+    "B0_P_H_D": {
+      "features": [
+        "P",
+        "H",
+        "D",
+        "tau",
+        "PH"
+      ],
+      "hidden": []
+    },
+    "B1_P_H": {
+      "features": [
+        "P",
+        "H",
+        "tau",
+        "PH"
+      ],
+      "hidden": [
+        "D"
+      ]
+    },
+    "B2_P": {
+      "features": [
+        "P",
+        "tau"
+      ],
+      "hidden": [
+        "H",
+        "D",
+        "PH"
+      ]
+    }
+  },
+  "expected_model_sizes": {
+    "dqn_q_net_parameters": {
+      "B0_P_H_D": 4804,
+      "B1_P_H": 4740,
+      "B2_P": 4612
+    },
+    "ts_weights_per_action": {
+      "B0_P_H_D": 6,
+      "B1_P_H": 5,
+      "B2_P": 3
+    }
+  },
+  "reward_scale": 100.0,
+  "methods": [
+    "no_reminder",
+    "random",
+    "ts_greedy",
+    "dqn_greedy"
+  ],
+  "ts": {
+    "prior_precision_lambda": 1.0,
+    "noise_sigma": 0.5,
+    "intercept": true,
+    "tie_break": "lowest action index"
+  },
+  "dqn": {
+    "library": "stable-baselines3==2.4.1",
+    "policy": "MlpPolicy",
+    "net_arch": [
+      64,
+      64
+    ],
+    "gamma": 1.0,
+    "learning_rate": 0.0005,
+    "buffer_size": 100000,
+    "learning_starts": 1000,
+    "batch_size": 64,
+    "train_freq": 4,
+    "gradient_steps": 1,
+    "target_update_interval": 1000,
+    "tau": 1.0,
+    "exploration_fraction": 0.3,
+    "exploration_initial_eps": 1.0,
+    "exploration_final_eps": 0.05,
+    "max_grad_norm": 10,
+    "device": "cpu",
+    "torch_threads": 1
+  },
+  "formal": {
+    "train_steps": 100000,
+    "n_repeats": 10,
+    "n_eval_episodes": 30,
+    "seeds": {
+      "train_env": {
+        "base": 21000,
+        "per_repeat": 1
+      },
+      "ts_policy": {
+        "base": 22000,
+        "per_repeat": 1
+      },
+      "dqn": {
+        "base": 23000,
+        "per_repeat": 1
+      },
+      "random_policy": {
+        "base": 24000,
+        "per_repeat": 1
+      },
+      "eval_env": {
+        "base": 800000,
+        "per_repeat": 100,
+        "per_episode": 1
+      }
+    }
+  },
+  "dev": {
+    "train_steps": 20000,
+    "n_repeats": 1,
+    "n_eval_episodes": 5,
+    "seeds": {
+      "train_env": {
+        "base": 29000,
+        "per_repeat": 1
+      },
+      "ts_policy": {
+        "base": 29100,
+        "per_repeat": 1
+      },
+      "dqn": {
+        "base": 29200,
+        "per_repeat": 1
+      },
+      "random_policy": {
+        "base": 29300,
+        "per_repeat": 1
+      },
+      "eval_env": {
+        "base": 970000,
+        "per_repeat": 100,
+        "per_episode": 1
+      }
+    }
+  },
+  "gate": {
+    "isolation_seeds": {
+      "base": 810000,
+      "n": 20
+    },
+    "isolation_random_sequence_seed": 815000,
+    "diagnostic_independence_steps": 3000,
+    "diagnostic_independence_seeds": {
+      "env": 816000,
+      "ts": 816100,
+      "dqn": 816200
+    }
+  },
+  "comparisons": {
+    "primary_dqn": [
+      [
+        "B1_P_H",
+        "B0_P_H_D"
+      ],
+      [
+        "B2_P",
+        "B1_P_H"
+      ]
+    ],
+    "secondary_ts": [
+      [
+        "B1_P_H",
+        "B0_P_H_D"
+      ],
+      [
+        "B2_P",
+        "B1_P_H"
+      ]
+    ],
+    "secondary_dqn_minus_ts": [
+      "B0_P_H_D",
+      "B1_P_H",
+      "B2_P"
+    ],
+    "exploratory": [
+      [
+        "B2_P",
+        "B0_P_H_D"
+      ]
+    ],
+    "multiplicity": "两个 DQN 主要比较若作显著性判断，用 Bonferroni：各取 97.5% 区间；其余只作描述"
+  },
+  "example_trajectories": {
+    "rule": "每个条件、每种方法取重复 0 的第 0 个评估 episode（运行前固定）",
+    "repeat": 0,
+    "episode": 0
+  },
+  "bins": {
+    "confidence": [
+      0.0,
+      0.2,
+      0.6,
+      0.9,
+      1.0000001
+    ],
+    "true_H": [
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0000001
+    ],
+    "true_D": [
+      0.0,
+      0.1,
+      0.3,
+      0.6,
+      1.0000001
+    ]
+  },
+  "max_parallel_conditions": 3
+}

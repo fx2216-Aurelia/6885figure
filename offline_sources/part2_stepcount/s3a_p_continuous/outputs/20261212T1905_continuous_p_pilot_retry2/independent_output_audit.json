@@ -1,0 +1,71 @@
+{
+  "status": "passed",
+  "failures": [],
+  "training_models": 10,
+  "training_model_errors": [],
+  "evaluation_episode_count": 300,
+  "paired_seed_mismatch_repeats": 0,
+  "eval_step_rows": 13999,
+  "common_paired_prefix_steps": 6514,
+  "common_prefix_C_or_P_mismatches": 0,
+  "policy_observation_mismatches": 0,
+  "episode_recalculation_mismatches": 0,
+  "primary": {
+    "repeat_differences": [
+      {
+        "repeat": 0,
+        "B_minus_A": 402.9154824258203
+      },
+      {
+        "repeat": 1,
+        "B_minus_A": 461.0698952214261
+      },
+      {
+        "repeat": 2,
+        "B_minus_A": 283.01547493767157
+      },
+      {
+        "repeat": 3,
+        "B_minus_A": 164.44592025205293
+      },
+      {
+        "repeat": 4,
+        "B_minus_A": 651.2936183593702
+      }
+    ],
+    "mean_B_minus_A": 392.5480782392682,
+    "ci95_low": 163.7818373722491,
+    "ci95_high": 621.3143191062873,
+    "df": 4
+  },
+  "overall_metrics": {
+    "B_continuous_P": {
+      "episodes": 150,
+      "mean_raw_return": 2840.0825992772525,
+      "mean_messages": 31.653333333333332,
+      "mean_messages_per_100_alive_steps": 64.36680257961773,
+      "mean_episode_length": 49.54,
+      "strict_early_exit_count": 8,
+      "strict_early_exit_rate": 0.05333333333333334,
+      "tailored_correct_numerator": 4516,
+      "tailored_denominator": 4748,
+      "tailored_match_rate": 0.9511373209772536
+    },
+    "A_binary_label": {
+      "episodes": 150,
+      "mean_raw_return": 2447.534521037984,
+      "mean_messages": 28.64666666666667,
+      "mean_messages_per_100_alive_steps": 67.23066456049072,
+      "mean_episode_length": 43.78666666666667,
+      "strict_early_exit_count": 40,
+      "strict_early_exit_rate": 0.26666666666666666,
+      "tailored_correct_numerator": 3864,
+      "tailored_denominator": 4297,
+      "tailored_match_rate": 0.8992320223411683
+    }
+  },
+  "notes": [
+    "C/P matching is checked only on the common alive prefix; action-dependent hidden-state and reward trajectories may differ.",
+    "Statistical unit is the five independent training pairs."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "source": "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints",
+  "checkpoints": [
+    {
+      "repeat": 0,
+      "path": "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r0.zip",
+      "sha256": "bee647b5a1ef939876202f8aee0378e4562d41d5b9b39144a27e3ca8c059d467",
+      "fingerprint": "57bf935fde96fb82cb0fa31a4d05d09999a70cf06d287a0de0780c691de85898",
+      "observation_shape": [
+        5
+      ],
+      "action_count": 4
+    },
+    {
+      "repeat": 1,
+      "path": "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r1.zip",
+      "sha256": "2fafdd651ab18a06bcdbb3b09b2e4101a0790a562c68ced3e4d8b5fa42230219",
+      "fingerprint": "e3b9d8864bdcee7e7bc1bd80e5f68c89b3676595875de87f8fbdd3e4f2a8585e",
+      "observation_shape": [
+        5
+      ],
+      "action_count": 4
+    },
+    {
+      "repeat": 2,
+      "path": "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r2.zip",
+      "sha256": "f55cacddf9e64744ff70716552baf20e2a5858befa7e37195361cfc54a6c2274",
+      "fingerprint": "b3bac64246a7593776a02821793f8013e5144f11ab91805687e84a349e5dca38",
+      "observation_shape": [
+        5
+      ],
+      "action_count": 4
+    },
+    {
+      "repeat": 3,
+      "path": "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r3.zip",
+      "sha256": "b0a2e403ba26fdf3c0ba828e2bda86570f63793d630ebc0af8dcaf517081b16e",
+      "fingerprint": "2553fca78f92c70946ab785ba53fdc7a7e228122b787c200d2621039fbe83104",
+      "observation_shape": [
+        5
+      ],
+      "action_count": 4
+    },
+    {
+      "repeat": 4,
+      "path": "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r4.zip",
+      "sha256": "79f6df3960c620fc73556e56bc9ae6e8bafd1b9af85e07cfc0b0520898679a7f",
+      "fingerprint": "b269d49cd8aca97105ea5d3d4bbf678a5439278a5d3ebb92bfcc115ad359f242",
+      "observation_shape": [
+        5
+      ],
+      "action_count": 4
+    }
+  ],
+  "training": false
+}

@@ -1,0 +1,192 @@
+{
+  "status": "draft_waiting_user_confirmation_no_implementation_or_run",
+  "experiment": "S3A full-episode per-model matched-use U/V replication",
+  "environment": {
+    "condition": "P_medium_noise",
+    "sigma": 0.4,
+    "n_version": 0,
+    "horizon": 51,
+    "reward_termination": "unchanged S3A",
+    "actions": {
+      "0": "wait",
+      "1": "generic",
+      "2": "context0_custom",
+      "3": "context1_custom"
+    },
+    "upstream_commit": "1a31610d701e2db1fa4e0ca5221f355c5b2b409e"
+  },
+  "models": {
+    "count": 5,
+    "checkpoints": "s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2/checkpoints/B_continuous_P_r0..r4.zip",
+    "frozen": true,
+    "retrain": false,
+    "deterministic": true,
+    "input": [
+      "P",
+      "L",
+      "H",
+      "D",
+      "tau"
+    ],
+    "L": "1[P>0.5]",
+    "C_policy_visible": false
+  },
+  "groups": {
+    "N": "no measurements; raw P; secondary reference",
+    "U": "t>=1, count<5, measure if abs(P-.5)<=delta_U",
+    "V": "t>=1, count<5, measure if score(o)>theta_V"
+  },
+  "measurement": {
+    "t0": "raw initialized P; no measurement",
+    "first_eligible_t": 1,
+    "per_episode_cap": 5,
+    "per_step_cap": 1,
+    "actual_y": "C+Normal(0,0.4^2)",
+    "posterior": "run_round1_same_step update_probability; epsilon=1e-6",
+    "post_measurement_input": "[Pprime,1[Pprime>0.5],H,D,tau]",
+    "time_and_direct_reward_cost": 0
+  },
+  "V_score": {
+    "notation": "score(o)",
+    "o": "full current visible observation [P,L,H,D,tau]",
+    "formula": "32 hypothetical reads; a0=argmax Q(o,a); mean(max_a Q(o_prime,a)-Q(o_prime,a0)); ties lowest action id",
+    "actual_y_generated_after_score_decision": true,
+    "hypothetical_actual_environment_rngs_independent": true
+  },
+  "development": {
+    "episodes_per_model": 100,
+    "common_scenes_and_indexed_random_streams_across_candidates": true,
+    "U_coarse_grid": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5
+    ],
+    "V_coarse_grid": [
+      0,
+      0.0025,
+      0.005,
+      0.01,
+      0.02,
+      0.04,
+      0.06,
+      0.08,
+      0.12,
+      0.2,
+      0.4,
+      0.6
+    ],
+    "refinement": "Select coarse threshold nearest 3 mean measurements (ties conservative: U smaller delta, V larger theta). Add local fine grid around center: U ±.05 step .01 clipped [0,.5]; V ±.02 step .0025 clipped [0,.6]. Keep coarse and fine candidates. Counts only drive center and selection.",
+    "target_mean": 3.0,
+    "target_band": [
+      2.75,
+      3.25
+    ],
+    "pair_selection": "First restrict to pairs where both method counts are in target band. Rank by minimum abs(U_count-V_count), then minimum sum(abs(each-3)), then lower combined use; ties within 1e-12 prefer smaller delta_U and larger theta_V. If none qualify: minimize summed distance outside band, then abs count gap, then distance to 3, lower combined use, conservative threshold tie-break. Never use reward to select thresholds.",
+    "log_all_candidate_use_counts": true,
+    "development_reward_diagnostic_only": true
+  },
+  "formal_test": {
+    "episodes_per_model": 200,
+    "groups": [
+      "N",
+      "U",
+      "V"
+    ],
+    "same_episode_env_seed": true,
+    "shared_actual_extra_y_at_same_episode_t": true,
+    "thresholds_frozen_before_test": true,
+    "no_test_tuning_or_exclusions": true
+  },
+  "usage_match_rule": "Per model, abs(mean U actual measurements - mean V actual measurements)<=0.25 per episode; report all models even if outside.",
+  "statistics": {
+    "primary": "V-U paired full-episode raw cumulative simulated reward",
+    "secondary": [
+      "V-N",
+      "U-N"
+    ],
+    "unit": "five frozen checkpoints",
+    "aggregation": "average paired episode differences within model over 200, then descriptive paired t 95% interval over five model differences (df=4)"
+  },
+  "metrics": [
+    "per-model reward, measurement count, message count differences",
+    "0-5 actual measurement count distribution",
+    "early exit and episode length",
+    "tailored match correct/total/rate",
+    "wrong custom to correct per 100 actual reads (count and denominator)",
+    "wrong custom to wait and correct custom to wrong counts"
+  ],
+  "seeds": {
+    "manifest": "seed_manifest_proposed.csv",
+    "count": 154504,
+    "unique": true,
+    "blocks": {
+      "smoke": {
+        "base": 2300000000,
+        "count": 4
+      },
+      "development_env": {
+        "base": 2310000000,
+        "count": 500
+      },
+      "formal_env": {
+        "base": 2320000000,
+        "count": 1000
+      },
+      "development_actual_read": {
+        "base": 2330000000,
+        "count": 25500
+      },
+      "formal_actual_read": {
+        "base": 2340000000,
+        "count": 51000
+      },
+      "development_V_hypothetical": {
+        "base": 2350000000,
+        "count": 25500
+      },
+      "formal_V_hypothetical": {
+        "base": 2360000000,
+        "count": 51000
+      }
+    },
+    "per_step_seed_formula": "base + (model*episodes_per_split + episode)*51 + decision_t, t=0..50",
+    "must_reaudit_before_run": true
+  },
+  "smoke": [
+    "t=0 no measurement, t=1 eligible",
+    "max 5 reads and max 1 per decision",
+    "N replay equals no-measure baseline",
+    "same episode/t actual read shared across groups that measure",
+    "V score(o) uses full input and precedes actual read",
+    "separate env, actual read, hypothetical RNG streams",
+    "Pprime/L threshold boundary, reward and termination audit",
+    "common C/P stream matches for shared alive prefix",
+    "checkpoint hashes unchanged"
+  ],
+  "authorization": {
+    "design_only": true,
+    "implementation": false,
+    "smoke": false,
+    "development": false,
+    "formal": false,
+    "wait_for_user_confirmation": true
+  },
+  "prior_result": {
+    "run": "20261213T0515_nfuv_formal_retry1",
+    "V_minus_U": 78.3063560368154,
+    "ci95": [
+      27.102476251984655,
+      129.51023582164615
+    ],
+    "aggregate_use_gap": -0.124,
+    "models_outside_0_25": 4
+  }
+}

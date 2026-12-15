@@ -1,0 +1,225 @@
+{
+  "status": "draft_waiting_user_confirmation_design_only",
+  "experiment": "S3A full-episode R versus N measurement-quality sensitivity",
+  "run_id_reservation": "20261213T1930_rn_reading_quality_design",
+  "scope": "design only; no simulation or policy execution",
+  "environment": {
+    "name": "StepCountJITAI S3A P_medium_noise",
+    "upstream_commit": "1a31610d701e2db1fa4e0ca5221f355c5b2b409e",
+    "sigma1": 0.4,
+    "n_version": 0,
+    "horizon": 51,
+    "actions": {
+      "0": "wait",
+      "1": "generic",
+      "2": "context0_custom",
+      "3": "context1_custom"
+    },
+    "observation": [
+      "P",
+      "L",
+      "H",
+      "D",
+      "tau"
+    ],
+    "L": "1[P>0.5]",
+    "reward_termination": "unchanged",
+    "C_strategy_visible": false
+  },
+  "models": {
+    "source_run": "part2_stepcount/s3a_p_continuous/outputs/20261212T1905_continuous_p_pilot_retry2",
+    "count": 5,
+    "frozen": true,
+    "training_or_updates": false,
+    "observation_shape": [
+      5
+    ],
+    "action_count": 4
+  },
+  "R_policy": {
+    "thresholds_model_0_to_4": [
+      0.16,
+      0.13,
+      0.19,
+      0.14,
+      0.12
+    ],
+    "threshold_source": "part2_stepcount/s3a_same_step_measurement/outputs/20261213T1015_vr_full_episode/R_thresholds_frozen.json",
+    "thresholds_reselected": false,
+    "eligibility": "t>=1; original action 2 or 3 only; q_error=P for action 2 and 1-P for action 3; strict q_error>threshold; max 1 per step and 5 per episode",
+    "post_read": "existing Bayesian posterior adapter, then same frozen DQN chooses action"
+  },
+  "conditions": [
+    {
+      "name": "N",
+      "sigma2": null,
+      "rho": null,
+      "role": "single shared no-measurement reference"
+    },
+    {
+      "name": "R_ref",
+      "sigma2": 0.4,
+      "rho": 0.0,
+      "role": "reproduce prior extra-read mechanism"
+    },
+    {
+      "name": "R_sigma06",
+      "sigma2": 0.6,
+      "rho": 0.0,
+      "role": "higher second-read noise"
+    },
+    {
+      "name": "R_sigma08",
+      "sigma2": 0.8,
+      "rho": 0.0,
+      "role": "highest second-read noise; primary sensitivity condition"
+    },
+    {
+      "name": "R_rho05",
+      "sigma2": 0.4,
+      "rho": 0.5,
+      "role": "moderately correlated errors conditional on C"
+    },
+    {
+      "name": "R_rho08",
+      "sigma2": 0.4,
+      "rho": 0.8,
+      "role": "highly correlated errors conditional on C"
+    }
+  ],
+  "measurement_model": {
+    "x1_source": "reconstruct from high-precision current upstream get_P() before float32 policy conversion; x1=0.5+sigma1^2*logit(clip(P_source,epsilon,1-epsilon))",
+    "x2_generation": "C+sigma2*(rho*(x1-C)/sigma1+sqrt(1-rho^2)*z)",
+    "conditional_mean_c": "c+rho*sigma2/sigma1*(x1-c)",
+    "conditional_variance": "sigma2^2*(1-rho^2)",
+    "posterior": "logit(Pprime)=logit(P_prior)+logNormal(x2;mu1,var)-logNormal(x2;mu0,var); equal-variance normal constants cancel",
+    "epsilon": 1e-06,
+    "policy_prior_precision": "existing float32 P semantics to exactly preserve the rho=0,sigma2=0.4 baseline updater; source high-precision P separately used to recover x1",
+    "required_clip_counts": [
+      "x1 source P clipped before logit reconstruction",
+      "posterior prior clipped before logit",
+      "Pprime clipped after sigmoid"
+    ],
+    "randomness": "independent indexed standard-normal z for each model, episode, t, shared across all R conditions; independent of environment RNG",
+    "logger_semantics": "diag_P in an env.rows[-1] record is the next-state probability after env.step; it is not the current pre-action P. Log up.get_P() before env.step as P_source_before_action and log float32 model input separately.",
+    "current_probability_fields": {
+      "P_source_before_action": "high-precision get_P() before action",
+      "P_policy_float32": "the DQN input P",
+      "diag_P": "post-step next-state diagnostic only"
+    }
+  },
+  "formal": {
+    "episodes_per_model": 200,
+    "models": 5,
+    "paired_N_scenarios_per_model": 200,
+    "R_conditions": 5,
+    "N_runs_once_per_model_episode": true,
+    "same_environment_seed_across_all_six_conditions": true,
+    "same_indexed_z_across_R_conditions": true,
+    "policy_deterministic": true,
+    "exploration": false,
+    "retain_all_scenes": true
+  },
+  "statistics": {
+    "primary": "[(R_sigma08-N)-(R_ref-N)] in raw full-episode cumulative simulation reward",
+    "per_condition_secondary": "each R condition minus shared N",
+    "unit": "five frozen model-level mean paired differences after averaging 200 paired episodes within model",
+    "interval": "descriptive paired t 95% interval, df=4",
+    "metrics": [
+      "return",
+      "measurements per episode",
+      "messages per episode",
+      "messages per 100 actual decisions",
+      "strict early-exit rate",
+      "episode length",
+      "customized match numerator/denominator",
+      "three correction counts and per-100-reading rates",
+      "probability clipping counts"
+    ]
+  },
+  "smoke": {
+    "pairs_per_model": 2,
+    "check_conditions": [
+      "rho=0,sigma2=0.4 updater reproduces existing update",
+      "x1 reconstruction from high precision P",
+      "correlated generator and conditional likelihood",
+      "shared C/P environment path",
+      "indexed shared z does not consume environment RNG",
+      "caps and strict threshold",
+      "serialized small-sample summary and report"
+    ],
+    "statistical_generator_check": "predeclare empirical correlation absolute tolerance 0.08 using 200000 generated pairs per rho; analytic unit checks also required"
+  },
+  "seeds": {
+    "manifest": "seed_manifest_execution.csv",
+    "count": 52530,
+    "blocks": {
+      "smoke_environment": {
+        "base": 2874000000,
+        "count": 10,
+        "formula": "base+model*2+episode"
+      },
+      "smoke_innovation_z": {
+        "base": 2874100000,
+        "count": 510,
+        "formula": "base+(model*2+episode)*51+t"
+      },
+      "formal_environment": {
+        "base": 2875000000,
+        "count": 1000,
+        "formula": "base+model*200+episode"
+      },
+      "formal_innovation_z": {
+        "base": 2876000000,
+        "count": 51000,
+        "formula": "base+(model*200+episode)*51+t"
+      },
+      "smoke_fixed_context_residual_correlation": {
+        "base": 2874200000,
+        "count": 10,
+        "formula": "base+condition_index*2+C, condition_index=0..4, C=0/1, 200000 residual pairs per seed"
+      }
+    },
+    "status": "proposed; rerun historical overlap audit after approval",
+    "retry1_manifest": "seed_manifest_retry1.csv",
+    "retry1_note": "fresh replacement after first smoke failure; does not reuse any seed from failed run",
+    "retry1_blocks": {
+      "smoke_environment": {
+        "base": 2880000000,
+        "count": 10
+      },
+      "smoke_innovation_z": {
+        "base": 2880100000,
+        "count": 510
+      },
+      "formal_environment": {
+        "base": 2881000000,
+        "count": 1000
+      },
+      "formal_innovation_z": {
+        "base": 2882000000,
+        "count": 51000
+      },
+      "smoke_fixed_context_residual_correlation": {
+        "base": 2883000000,
+        "count": 10
+      }
+    }
+  },
+  "authorization": {
+    "design_only": true,
+    "implementation": false,
+    "smoke": false,
+    "formal": false,
+    "wait_for_user_confirmation": true
+  },
+  "parameter_sources": {
+    "sigma1_environment_actions_reward_horizon": "inherited S3A configuration; unchanged",
+    "R_thresholds_and_eligibility": "previous frozen R artifact plus user-fixed experiment constraints",
+    "sigma2_0.4_rho0": "prior R measurement mechanism reference",
+    "sigma2_0.6_0.8_rho0.5_0.8": "user-specified synthetic sensitivity values; not calibrated estimates",
+    "episodes_200_per_model": "continuity with prior R vs N formal run",
+    "epsilon_1e-6": "inherited numerical update convention",
+    "correlated_measurement_model_and_x1_reconstruction": "specified/project synthetic assumption, not empirical device noise"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "previous_run": "part2_stepcount/s3a_same_step_measurement/outputs/20261213T0515_nfuv_formal_retry1",
+  "previous_report_sha256": "6adbe957e29f64c6c380933502f7fc379b295cdb181702f18aca78bef0f5e335",
+  "previous_summary_sha256": "2ffa2a7768211e56849375de21142c83fdd5aaefebaec9a3c0b53dbb1a687e4a",
+  "previous_thresholds_sha256": "c3774e98dc4c568a36841c186b7ff9ca9c6787316e05226e24f924f8a220bb0e",
+  "runner_sha256": "85c78be7bdeae6d3c462748396bbcbcbfeda23989d1c73f7e2085766d96b3f64",
+  "formal_runner_sha256": "7b7b17868e77f541cf5c0a195029ce11177cdd5319b7f00bffa469e8b2170a89",
+  "protected_file_count": 46,
+  "seed_audit": {
+    "status": "passed",
+    "proposed_count": 154504,
+    "unique": 154504,
+    "historical_values": 184555,
+    "historical_source_files": 922,
+    "overlap": [],
+    "unreadable": []
+  },
+  "git_status_before": "A  .idea/.gitignore\nA  .idea/misc.xml\nA  .idea/modules.xml\nA  .idea/vcs.xml\nA  neurosync_v5_clean.iml\n?? .gitignore\n?? README.md\n?? configs/\n?? docs/\n?? hardware_handoff/\n?? integration_replay/\n?? outputs/\n?? part2_stepcount/\n?? pytest.ini\n?? reminder_control/\n?? remote_inference_handoff/\n?? requirements.txt\n?? scripts/\n?? src/\n?? tests/\n?? website_reminder_rl/\n",
+  "git_index_sha256": "2fc717c217cdf200a6ebc31bd7d8e511d437ec387d3c2f72fb1dd2654da0f9c2",
+  "staged_patch_sha256": "4fcbb4748add626321daf61968fdc284422803fd4a7c9c21402a6d66a778f750"
+}
